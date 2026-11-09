@@ -117,9 +117,10 @@ test.describe("profiles", () => {
     await expect(page).toHaveURL(/\/en\/doctors\/janis-liepins$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dr. Jānis Liepiņš");
     await expect(page.getByText("No verified reviews yet.")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Book appointment" })).toBeDisabled();
-    await expect(page.getByText("€85")).toBeVisible();
-    await page.getByRole("link", { name: "Demo Clinic Liepāja" }).click();
+    await expect(page.getByRole("heading", { name: "Appointments" })).toBeVisible();
+    await expect(page.getByText("Available times")).toBeVisible();
+    await expect(page.getByText("€85").first()).toBeVisible();
+    await page.getByRole("heading", { name: "Demo Clinic Liepāja" }).getByRole("link").click();
     await expect(page).toHaveURL(/\/en\/clinics\/demo-clinic-liepaja$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Demo Clinic Liepāja");
     await expect(page.getByRole("link", { name: "Open in OpenStreetMap" })).toHaveAttribute(

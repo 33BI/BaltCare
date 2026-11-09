@@ -40,14 +40,15 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   };
 }
 
-export function redirectToLogin(locale: Locale): never {
-  redirect(`/${locale}/login`);
+export function redirectToLogin(locale: Locale, nextPath?: string): never {
+  const query = nextPath ? `?next=${encodeURIComponent(nextPath)}` : "";
+  redirect(`/${locale}/login${query}`);
 }
 
-export async function requirePatient(locale: Locale): Promise<CurrentUser> {
+export async function requirePatient(locale: Locale, nextPath?: string): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user || user.role !== "patient") {
-    return redirectToLogin(locale);
+    return redirectToLogin(locale, nextPath);
   }
   return user;
 }

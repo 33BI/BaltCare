@@ -16,6 +16,7 @@ export type OfferingSeed = {
   consultationType: "in_person" | "video";
   priceCents: number;
   durationMinutes: number;
+  workingDays?: readonly number[];
 };
 
 export type DoctorSeed = {
@@ -28,13 +29,22 @@ export type DoctorSeed = {
   offerings: ReadonlyArray<OfferingSeed>;
 };
 
+export const defaultWorkingDays: readonly number[] = [1, 2, 3, 4, 5];
+
+export const workingPeriods: ReadonlyArray<{ startTime: string; endTime: string }> = [
+  { startTime: "09:00", endTime: "12:00" },
+  { startTime: "13:00", endTime: "17:00" },
+];
+
+export const rulesEffectiveFrom = "2020-01-01";
+
 export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
   {
     slug: "demo-clinic-riga",
     displayName: "Demo Clinic Riga",
     countryCode: "LV",
     citySlug: "riga",
-    address: "Demo iela 1, Rīga",
+    address: "Demo iela 1",
     latitude: 56.9512,
     longitude: 24.1131,
     contactPhone: "+371 20 000 001",
@@ -44,7 +54,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Daugavpils",
     countryCode: "LV",
     citySlug: "daugavpils",
-    address: "Demo iela 2, Daugavpils",
+    address: "Demo iela 2",
     latitude: 55.8754,
     longitude: 26.5371,
     contactPhone: "+371 20 000 002",
@@ -54,7 +64,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Liepāja",
     countryCode: "LV",
     citySlug: "liepaja",
-    address: "Demo iela 3, Liepāja",
+    address: "Demo iela 3",
     latitude: 56.5062,
     longitude: 21.0121,
     contactPhone: "+371 20 000 003",
@@ -64,7 +74,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Vilnius",
     countryCode: "LT",
     citySlug: "vilnius",
-    address: "Demo gatvė 1, Vilnius",
+    address: "Demo gatvė 1",
     latitude: 54.6891,
     longitude: 25.2811,
     contactPhone: "+370 600 00001",
@@ -74,7 +84,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Kaunas",
     countryCode: "LT",
     citySlug: "kaunas",
-    address: "Demo gatvė 2, Kaunas",
+    address: "Demo gatvė 2",
     latitude: 54.8993,
     longitude: 23.9048,
     contactPhone: "+370 600 00002",
@@ -84,7 +94,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Klaipėda",
     countryCode: "LT",
     citySlug: "klaipeda",
-    address: "Demo gatvė 3, Klaipėda",
+    address: "Demo gatvė 3",
     latitude: 55.7041,
     longitude: 21.1452,
     contactPhone: "+370 600 00003",
@@ -94,7 +104,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Tallinn",
     countryCode: "EE",
     citySlug: "tallinn",
-    address: "Demo tänav 1, Tallinn",
+    address: "Demo tänav 1",
     latitude: 59.4382,
     longitude: 24.7549,
     contactPhone: "+372 5000 0001",
@@ -104,7 +114,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Tartu",
     countryCode: "EE",
     citySlug: "tartu",
-    address: "Demo tänav 2, Tartu",
+    address: "Demo tänav 2",
     latitude: 58.3789,
     longitude: 26.7301,
     contactPhone: "+372 5000 0002",
@@ -114,7 +124,7 @@ export const clinicSeeds: ReadonlyArray<ClinicSeed> = [
     displayName: "Demo Clinic Pärnu",
     countryCode: "EE",
     citySlug: "parnu",
-    address: "Demo tänav 3, Pärnu",
+    address: "Demo tänav 3",
     latitude: 58.3868,
     longitude: 24.4983,
     contactPhone: "+372 5000 0003",
@@ -195,12 +205,14 @@ export const doctorSeeds: ReadonlyArray<DoctorSeed> = [
         consultationType: "in_person",
         priceCents: 8500,
         durationMinutes: 45,
+        workingDays: [1, 2, 3, 4],
       },
       {
         clinicSlug: "demo-clinic-liepaja",
         consultationType: "in_person",
         priceCents: 7500,
         durationMinutes: 45,
+        workingDays: [5],
       },
     ],
   },

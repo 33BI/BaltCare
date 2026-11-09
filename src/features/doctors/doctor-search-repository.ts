@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, exists, gte, inArray, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import type { Locale } from "@/i18n/routing";
+import { getNextAvailabilityByDoctor } from "@/features/booking/availability-service";
 import { euroToCents } from "@/lib/money";
 import {
   doctorLanguageCodes,
@@ -130,7 +131,7 @@ async function hydrateSummaries(
   }
   const database = getDatabase();
   const ids = ranked.map((row) => row.id);
-  const [doctorRows, specialtyRows, languageRows, offeringRows] = await Promise.all([
+  const [doctorRows, specialtyRows, languageRows, offeringRows, nextAvailable] = await Promise.all([
     database.select().from(doctors).where(inArray(doctors.id, ids)),
     database
       .select({ doctorId: doctorSpecialties.doctorId, name: specialties.localizedName })
@@ -158,6 +159,7 @@ async function hydrateSummaries(
         ),
       )
       .orderBy(asc(services.priceCents)),
+    getNextAvailabilityByDoctor(ids),
   ]);
 
   const items = ranked.flatMap((row): DoctorSummary[] => {
@@ -192,6 +194,7 @@ async function hydrateSummaries(
         fromPriceCents: row.fromPriceCents,
         isVerified: doctor.verificationStatus === "verified",
         isDemo: doctor.isDemo,
+        nextAvailable: nextAvailable.get(row.id) ?? null,
       },
     ];
   });

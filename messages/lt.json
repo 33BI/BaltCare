@@ -83,7 +83,7 @@
       },
       "book": {
         "title": "Registruokitės",
-        "text": "Registracija internetu netrukus bus galima."
+        "text": "Pasirinkite laiką ir patvirtinkite vizitą internetu."
       }
     },
     "whyHeading": "Kodėl rinktis BaltCare",
@@ -140,11 +140,12 @@
     "emptyTitle": "Nė vienas gydytojas neatitinka paieškos",
     "emptyText": "Pabandykite pašalinti filtrą arba ieškoti kažko kito. Rezultatuose yra tik BaltCare registruoti paslaugų teikėjai.",
     "viewProfile": "Peržiūrėti profilį",
-    "noAvailability": "Laisvi laikai bus rodomi čia, kai atsidarys registracija internetu.",
+    "noAvailability": "Artimiausias {days} dienas laisvų laikų nėra.",
     "paginationLabel": "Puslapiavimas",
     "previous": "Ankstesnis",
     "next": "Kitas",
-    "pageOf": "{page} puslapis iš {total}"
+    "pageOf": "{page} puslapis iš {total}",
+    "nextAvailable": "Artimiausias laisvas laikas: {when}"
   },
   "Doctor": {
     "about": "Apie gydytoją",
@@ -152,8 +153,6 @@
     "languages": "Kalbos",
     "clinics": "Klinikos ir paslaugos",
     "appointments": "Registracija",
-    "bookingUnavailable": "Registracija internetu dar neprieinama. Kai ji atsidarys, čia bus rodomos laisvos datos ir laikai.",
-    "bookButton": "Registruotis",
     "reviews": "Atsiliepimai",
     "noReviews": "Patikrintų atsiliepimų dar nėra.",
     "breadcrumbLabel": "Naršymo kelias"
@@ -167,7 +166,7 @@
     "openMap": "Atidaryti „OpenStreetMap“",
     "doctors": "Gydytojai ir konsultacijų kainos",
     "noDoctors": "Šiai klinikai dar nėra priskirtų gydytojų.",
-    "bookingUnavailable": "Registracija internetu dar neprieinama."
+    "bookingHint": "Atidarykite gydytojo profilį, kad pamatytumėte laisvus laikus ir užsiregistruotumėte."
   },
   "Specialties": {
     "title": "Medicinos specialybės",
@@ -276,18 +275,21 @@
       "welcome": "Sveiki, {name}",
       "quickSearch": "Rasti gydytoją",
       "upcoming": "Artimiausi vizitai",
-      "noUpcoming": "Vizitų neturite. Registracija internetu dar neprieinama.",
+      "noUpcoming": "Artimiausių vizitų neturite.",
       "saved": "Išsaugoti gydytojai",
       "seeAllSaved": "Visi išsaugoti gydytojai",
       "noSaved": "Dar neišsaugojote nė vieno gydytojo.",
-      "findDoctors": "Rasti gydytoją"
+      "findDoctors": "Rasti gydytoją",
+      "seeAllAppointments": "Visi vizitai"
     },
     "appointments": {
       "title": "Mano vizitai",
       "upcoming": "Artimiausi",
       "past": "Praėję",
-      "empty": "Vizitų dar nėra. Registracija internetu dar neprieinama.",
-      "policy": "Atšaukimo ir perkėlimo taisyklės bus rodomos čia, kai atsidarys registracija."
+      "policy": "Vizitą galima nemokamai atšaukti ar perkelti likus ne mažiau kaip {hours} val. iki jo.",
+      "emptyUpcoming": "Artimiausių vizitų neturite.",
+      "emptyPast": "Praėjusių vizitų dar nėra.",
+      "findDoctors": "Rasti gydytoją"
     },
     "favorites": {
       "title": "Mėgstami gydytojai",
@@ -348,6 +350,78 @@
       "greeting": "Sveiki, {name},",
       "body": "Atidarykite šią nuorodą, kad pasirinktumėte naują slaptažodį:",
       "ignore": "Jei to neprašėte, galite ignoruoti šį laišką. Slaptažodis nebus pakeistas."
+    }
+  },
+  "Booking": {
+    "slots": {
+      "none": "Artimiausias {days} dienas laisvų laikų nėra.",
+      "date": "Data",
+      "times": "Laisvi laikai",
+      "timeZone": "Laikai rodomi klinikos laiku ({zone}).",
+      "service": "Paslauga",
+      "noServices": "Šis gydytojas dar neturi paslaugų, kurioms galima registruotis."
+    },
+    "review": {
+      "title": "Peržiūrėkite savo vizitą",
+      "confirm": "Patvirtinti registraciją",
+      "confirming": "Patvirtinama…",
+      "chooseAnother": "Pasirinkti kitą laiką",
+      "policy": "Vizitą galima nemokamai atšaukti ar perkelti likus ne mažiau kaip {hours} val. iki jo."
+    },
+    "errors": {
+      "not_found": "Vizitas nerastas.",
+      "not_active": "Šis vizitas nebeaktyvus.",
+      "too_late": "Nemokamo keitimo laikotarpis ({hours} val. iki vizito) pasibaigė. Norėdami keisti, susisiekite su klinika.",
+      "same_time": "Pasirinkite kitą laiką nei dabartinis.",
+      "slot_unavailable": "Šis laikas nebeprieinamas. Pasirinkite kitą laiką.",
+      "patient_overlap": "Šiuo metu jau turite vizitą.",
+      "service_not_found": "Ši paslauga nebeprieinama.",
+      "idempotency_conflict": "Ši užklausa jau panaudota kitam laikui. Pradėkite iš naujo.",
+      "invalid": "Užklausa buvo netinkama. Bandykite dar kartą.",
+      "unauthorized": "Prisijunkite, kad galėtumėte registruotis."
+    }
+  },
+  "Appointments": {
+    "detail": {
+      "title": "Vizito informacija",
+      "back": "Atgal į mano vizitus",
+      "manage": "Valdyti vizitą",
+      "status": "Būsena",
+      "when": "Data ir laikas",
+      "doctor": "Gydytojas",
+      "clinic": "Klinika",
+      "service": "Paslauga",
+      "statuses": {
+        "pending": "Laukiama patvirtinimo",
+        "confirmed": "Patvirtintas",
+        "cancelled": "Atšauktas",
+        "completed": "Įvykęs",
+        "no_show": "Neatvyko"
+      },
+      "notices": {
+        "booked": "Jūsų vizitas patvirtintas.",
+        "rescheduled": "Jūsų vizitas perkeltas į naują laiką.",
+        "cancelled": "Jūsų vizitas atšauktas."
+      }
+    },
+    "actions": {
+      "policy": "Vizitą galima nemokamai atšaukti ar perkelti likus ne mažiau kaip {hours} val. iki jo.",
+      "tooLate": "Nemokamo keitimo laikotarpis ({hours} val. iki vizito) pasibaigė. Norėdami keisti, susisiekite su klinika.",
+      "cancelTitle": "Atšaukti šį vizitą?",
+      "cancelText": "Laikas bus atlaisvintas kitiems pacientams. Šio veiksmo atšaukti negalima.",
+      "cancelConfirm": "Taip, atšaukti vizitą",
+      "keep": "Palikti vizitą",
+      "reschedule": "Perkelti",
+      "cancel": "Atšaukti vizitą"
+    },
+    "reschedule": {
+      "title": "Perkelti vizitą",
+      "back": "Atgal į vizitą",
+      "notAllowed": "Nemokamo keitimo laikotarpis ({hours} val. iki vizito) pasibaigė. Norėdami keisti, susisiekite su klinika.",
+      "current": "Dabartinis laikas: {when}",
+      "noTimes": "Šiuo metu kitų laisvų laikų nėra.",
+      "confirmTitle": "Perkelti į šį laiką?",
+      "confirm": "Patvirtinti naują laiką"
     }
   }
 }

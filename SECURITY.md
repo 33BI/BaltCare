@@ -26,6 +26,14 @@ Reference: OWASP ASVS 5. Nothing here is a claim of legal or GDPR compliance; se
 - Account deletion requires the password and an explicit confirmation, and cascades to all personal rows.
 - Secrets come only from the environment; production refuses the development secret.
 
+## Booking security (Phase 4)
+
+- Every booking, cancellation, reschedule and appointment read is scoped to the authenticated patient's profile in the query itself; another patient's appointment returns not found.
+- Booking input is validated with Zod (UUIDs, ISO instants); the server recomputes availability and never trusts a time sent by the browser.
+- Success is only displayed after the transaction commits; notices on the detail page are shown only if the stored status matches.
+- Idempotency keys make double submits safe; overlap constraints make races safe.
+- Appointment pages are `noindex`, and URLs contain only opaque identifiers.
+
 ## Data handling
 
 The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appointment context can still reveal health information, so notification subjects and logs must not contain it. Development uses fictional data only.

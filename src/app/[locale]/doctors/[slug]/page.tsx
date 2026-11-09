@@ -4,18 +4,20 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { PageContainer } from "@/components/shared/page-container";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { DoctorAvatar } from "@/features/doctors/components/doctor-avatar";
 import { ProviderBadges } from "@/features/doctors/components/provider-badges";
 import { ServiceList } from "@/features/doctors/components/service-list";
 import { getDoctorProfile } from "@/features/doctors/doctor-profile-repository";
 import { getFavoriteContext } from "@/features/patients/favorite-context";
 import { FavoriteButton } from "@/features/patients/components/favorite-button";
+import { BookingPanel } from "@/features/booking/components/booking-panel";
+import { first, parseDateParam, parseUuid } from "@/features/booking/params";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
 
 type DoctorPageProps = {
   params: Promise<{ locale: string; slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
 export async function generateMetadata({ params }: DoctorPageProps): Promise<Metadata> {
@@ -34,8 +36,9 @@ export async function generateMetadata({ params }: DoctorPageProps): Promise<Met
   };
 }
 
-export default async function DoctorPage({ params }: DoctorPageProps) {
+export default async function DoctorPage({ params, searchParams }: DoctorPageProps) {
   const locale = await resolveLocale(params);
+  const query = await searchParams;
   const { slug } = await params;
   const [profile, t, common, search, favorites] = await Promise.all([
     getDoctorProfile(slug, locale),
@@ -89,7 +92,7 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
       ) : null}
 
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <section aria-labelledby="about-heading" className="space-y-3">
             <h2 id="about-heading" className="text-xl font-semibold text-navy">
               {t("about")}
@@ -148,15 +151,17 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
 
         <aside
           aria-labelledby="appointments-heading"
-          className="space-y-4 rounded-card border border-line bg-surface p-5 shadow-card lg:sticky lg:top-4"
+          className="min-w-0 space-y-4 rounded-card border border-line bg-surface p-5 shadow-card lg:sticky lg:top-4"
         >
           <h2 id="appointments-heading" className="text-xl font-semibold text-navy">
             {t("appointments")}
           </h2>
-          <p className="text-sm text-ink-muted">{t("bookingUnavailable")}</p>
-          <Button disabled className="w-full">
-            {t("bookButton")}
-          </Button>
+          <BookingPanel
+            doctorSlug={profile.slug}
+            clinics={profile.clinics}
+            serviceId={parseUuid(first(query["service"])) ?? undefined}
+            date={parseDateParam(first(query["date"]))}
+          />
         </aside>
       </div>
     </PageContainer>

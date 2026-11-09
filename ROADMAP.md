@@ -48,6 +48,22 @@
 - **Data export**: account deletion exists in settings; the export workflow is not built.
 - **Terms, privacy notice and consent text**: need legal review before they can be written; registration currently has no consent checkbox.
 
+## Phase 4 acceptance
+
+- All appointment data persists in PostgreSQL: verified.
+- Time zones: slots are generated in clinic local time and stored in UTC; summer, winter and both clock-change days are tested.
+- Simultaneous booking cannot create conflicting appointments: verified with parallel transactions and with direct inserts that bypass the service.
+- Cancellation and rescheduling follow the 24 hour policy: verified, including foreign and already cancelled appointments.
+- End to end booking, rescheduling, cancelling, anonymous sign in redirect and a two-patient race: verified in Playwright.
+
+### Deferred from Phase 4
+
+- **Available-date filter and next-availability sort in search**: cards now show the next available time (computed for the visible page), but filtering or sorting the whole result set by availability needs a precomputed index; planned for Phase 7.
+- **Managing schedules, exceptions and appointment status in the UI**: Phase 5. Schedules come from the seed until then.
+- **The `pending` status** exists in the model but bookings are confirmed immediately; clinics approving bookings is a product decision for Phase 5.
+- **Confirmation and reminder emails**: Phase 7 (notification module). The confirmation is shown on screen after the server commits the booking.
+- **Payments**: not part of the booking MVP.
+
 ## Notes for later phases
 
 - The reference designs include video consultations, secure messaging, test results, visit summaries with prescriptions, and stored payment cards. These exceed the approved MVP scope (no clinical data, no card data, no new health-data processing) and need a separate scope and privacy decision before being built.

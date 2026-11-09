@@ -87,3 +87,27 @@ Database storage keeps limits consistent across instances without adding Redis. 
 ## Every page checks the session
 
 `requirePatient()` runs in the account layout and again in each page and action. Pages that touch the session are rendered dynamically.
+
+## Bookings are confirmed immediately
+
+A booking is `confirmed` as soon as the transaction commits. `pending` stays in the state machine for a future clinic-approval option, but nothing creates it yet.
+
+## Slots on a grid anchored at the rule start
+
+Slots start at the beginning of each availability window and advance by the service duration, so a 20 minute video visit and a 30 minute in-person visit for the same doctor have different grids. Overlap checks are doctor-wide, so a booking in either removes any overlapping slot in the other.
+
+## The doctor, not the clinic, is the scarce resource
+
+The overlap constraint is per doctor across all clinics, and per patient across all doctors. Availability exceptions are per clinic.
+
+## Free-change window of 24 hours
+
+Cancelling and rescheduling are free up to 24 hours before the start. Inside the window the patient is told to contact the clinic; there are no cancellation charges because there are no payments yet. Minimum notice is 2 hours and the booking horizon is 60 days. All three values live in `booking/policy.ts`.
+
+## Time zone code without a date library
+
+`Intl.DateTimeFormat` is enough for clinic-local to UTC conversion in the three Baltic zones and avoids a dependency. The gap and overlap behavior is covered by unit tests; revisit if Temporal becomes available in the supported Node version.
+
+## Contrast fix
+
+The success color was darkened from #168568 to #0e6a50 because automated accessibility checks measured 4.0:1 on the mint background; the new value passes AA.

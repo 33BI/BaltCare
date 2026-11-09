@@ -1,4 +1,5 @@
 import type { CountryCode } from "@/lib/countries";
+import type { NextAvailability } from "@/features/booking/types";
 import type { ConsultationTypeValue, DoctorLanguageCode } from "@/features/search/search-criteria";
 
 export type ClinicReference = {
@@ -19,6 +20,7 @@ export type DoctorSummary = {
   fromPriceCents: number;
   isVerified: boolean;
   isDemo: boolean;
+  nextAvailable: NextAvailability | null;
 };
 
 export type DoctorSearchResult = {

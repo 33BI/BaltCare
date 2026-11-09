@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
+import { listAppointments } from "@/features/booking/booking-service";
+import { AppointmentCard } from "@/features/booking/components/appointment-card";
 import { DoctorCard } from "@/features/doctors/components/doctor-card";
 import { listFavoriteDoctors } from "@/features/patients/patient-service";
 import { HomeSearchForm } from "@/features/search/components/home-search-form";
@@ -21,10 +23,12 @@ export async function generateMetadata({ params }: AccountPageProps): Promise<Me
 export default async function AccountOverviewPage({ params }: AccountPageProps) {
   const locale = await resolveLocale(params);
   const user = await requirePatient(locale);
-  const [t, favorites] = await Promise.all([
+  const [t, favorites, appointments] = await Promise.all([
     getTranslations("Account.overview"),
     listFavoriteDoctors(user.id, locale),
+    listAppointments(user.id),
   ]);
+  const upcoming = appointments.upcoming.slice(0, 3);
   const preview = favorites.slice(0, 3);
 
   return (
@@ -42,9 +46,27 @@ export default async function AccountOverviewPage({ params }: AccountPageProps) 
         <h2 id="upcoming-heading" className="text-xl font-semibold text-navy">
           {t("upcoming")}
         </h2>
-        <p className="rounded-card border border-line bg-surface p-5 text-ink-muted shadow-card">
-          {t("noUpcoming")}
-        </p>
+        {upcoming.length === 0 ? (
+          <div className="space-y-3 rounded-card border border-line bg-surface p-5 shadow-card">
+            <p className="text-ink-muted">{t("noUpcoming")}</p>
+          </div>
+        ) : (
+          <>
+            <ul className="space-y-4">
+              {upcoming.map((appointment) => (
+                <li key={appointment.id}>
+                  <AppointmentCard appointment={appointment} />
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/account/appointments"
+              className="text-sm font-semibold text-teal-strong hover:underline"
+            >
+              {t("seeAllAppointments")}
+            </Link>
+          </>
+        )}
       </section>
 
       <section aria-labelledby="saved-heading" className="space-y-3">

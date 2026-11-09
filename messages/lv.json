@@ -83,7 +83,7 @@
       },
       "book": {
         "title": "Pierakstieties",
-        "text": "Tiešsaistes pieraksts drīzumā būs pieejams."
+        "text": "Izvēlieties laiku un apstipriniet vizīti tiešsaistē."
       }
     },
     "whyHeading": "Kāpēc izvēlēties BaltCare",
@@ -140,11 +140,12 @@
     "emptyTitle": "Neviens ārsts neatbilst meklēšanai",
     "emptyText": "Mēģiniet noņemt kādu filtru vai meklēt ko citu. Rezultātos ir tikai BaltCare reģistrētie sniedzēji.",
     "viewProfile": "Skatīt profilu",
-    "noAvailability": "Pieejamie laiki parādīsies šeit, kad tiks atvērts tiešsaistes pieraksts.",
+    "noAvailability": "Tuvāko {days} dienu laikā nav brīvu laiku.",
     "paginationLabel": "Lapošana",
     "previous": "Iepriekšējā",
     "next": "Nākamā",
-    "pageOf": "{page}. lapa no {total}"
+    "pageOf": "{page}. lapa no {total}",
+    "nextAvailable": "Tuvākais brīvais laiks: {when}"
   },
   "Doctor": {
     "about": "Par ārstu",
@@ -152,8 +153,6 @@
     "languages": "Valodas",
     "clinics": "Klīnikas un pakalpojumi",
     "appointments": "Pieraksts",
-    "bookingUnavailable": "Tiešsaistes pieraksts vēl nav pieejams. Pieejamie datumi un laiki tiks rādīti šeit, kad tas tiks atvērts.",
-    "bookButton": "Pierakstīties",
     "reviews": "Atsauksmes",
     "noReviews": "Pārbaudītu atsauksmju vēl nav.",
     "breadcrumbLabel": "Navigācijas ceļš"
@@ -167,7 +166,7 @@
     "openMap": "Atvērt OpenStreetMap",
     "doctors": "Ārsti un konsultāciju cenas",
     "noDoctors": "Šai klīnikai vēl nav pievienotu ārstu.",
-    "bookingUnavailable": "Tiešsaistes pieraksts vēl nav pieejams."
+    "bookingHint": "Atveriet ārsta profilu, lai redzētu pieejamos laikus un pierakstītos."
   },
   "Specialties": {
     "title": "Medicīnas specialitātes",
@@ -276,18 +275,21 @@
       "welcome": "Sveiki, {name}",
       "quickSearch": "Atrast ārstu",
       "upcoming": "Gaidāmās vizītes",
-      "noUpcoming": "Jums nav vizīšu. Tiešsaistes pieraksts vēl nav pieejams.",
+      "noUpcoming": "Jums nav gaidāmo vizīšu.",
       "saved": "Saglabātie ārsti",
       "seeAllSaved": "Skatīt visus saglabātos ārstus",
       "noSaved": "Jūs vēl neesat saglabājis nevienu ārstu.",
-      "findDoctors": "Atrast ārstu"
+      "findDoctors": "Atrast ārstu",
+      "seeAllAppointments": "Skatīt visas vizītes"
     },
     "appointments": {
       "title": "Manas vizītes",
       "upcoming": "Gaidāmās",
       "past": "Iepriekšējās",
-      "empty": "Vizīšu vēl nav. Tiešsaistes pieraksts vēl nav pieejams.",
-      "policy": "Atcelšanas un pārcelšanas noteikumi tiks rādīti šeit, kad tiks atvērts pieraksts."
+      "policy": "Vizīti var atcelt vai pārcelt bez maksas ne vēlāk kā {hours} stundas pirms tās.",
+      "emptyUpcoming": "Jums nav gaidāmo vizīšu.",
+      "emptyPast": "Iepriekšējo vizīšu vēl nav.",
+      "findDoctors": "Atrast ārstu"
     },
     "favorites": {
       "title": "Izlases ārsti",
@@ -348,6 +350,78 @@
       "greeting": "Sveiki, {name}!",
       "body": "Atveriet šo saiti, lai izvēlētos jaunu paroli:",
       "ignore": "Ja jūs to nepieprasījāt, varat ignorēt šo ziņojumu. Parole netiks mainīta."
+    }
+  },
+  "Booking": {
+    "slots": {
+      "none": "Tuvāko {days} dienu laikā nav brīvu laiku.",
+      "date": "Datums",
+      "times": "Pieejamie laiki",
+      "timeZone": "Laiki norādīti klīnikas laikā ({zone}).",
+      "service": "Pakalpojums",
+      "noServices": "Šim ārstam vēl nav pakalpojumu, kuriem var pierakstīties."
+    },
+    "review": {
+      "title": "Pārbaudiet savu vizīti",
+      "confirm": "Apstiprināt pierakstu",
+      "confirming": "Apstiprina…",
+      "chooseAnother": "Izvēlēties citu laiku",
+      "policy": "Vizīti var atcelt vai pārcelt bez maksas ne vēlāk kā {hours} stundas pirms tās."
+    },
+    "errors": {
+      "not_found": "Vizīte nav atrasta.",
+      "not_active": "Šī vizīte vairs nav aktīva.",
+      "too_late": "Bezmaksas izmaiņu periods ({hours} stundas pirms vizītes) ir beidzies. Lai veiktu izmaiņas, sazinieties ar klīniku.",
+      "same_time": "Izvēlieties citu laiku nekā pašreizējais.",
+      "slot_unavailable": "Šis laiks vairs nav pieejams. Lūdzu, izvēlieties citu laiku.",
+      "patient_overlap": "Jums jau ir vizīte šajā laikā.",
+      "service_not_found": "Šis pakalpojums vairs nav pieejams.",
+      "idempotency_conflict": "Šis pieprasījums jau izmantots citam laikam. Lūdzu, sāciet no jauna.",
+      "invalid": "Pieprasījums nebija derīgs. Lūdzu, mēģiniet vēlreiz.",
+      "unauthorized": "Lūdzu, pieslēdzieties, lai pierakstītos."
+    }
+  },
+  "Appointments": {
+    "detail": {
+      "title": "Vizītes informācija",
+      "back": "Atpakaļ uz manām vizītēm",
+      "manage": "Pārvaldīt vizīti",
+      "status": "Statuss",
+      "when": "Datums un laiks",
+      "doctor": "Ārsts",
+      "clinic": "Klīnika",
+      "service": "Pakalpojums",
+      "statuses": {
+        "pending": "Gaida apstiprinājumu",
+        "confirmed": "Apstiprināta",
+        "cancelled": "Atcelta",
+        "completed": "Notikusi",
+        "no_show": "Neapmeklēta"
+      },
+      "notices": {
+        "booked": "Jūsu vizīte ir apstiprināta.",
+        "rescheduled": "Jūsu vizīte ir pārcelta uz jauno laiku.",
+        "cancelled": "Jūsu vizīte ir atcelta."
+      }
+    },
+    "actions": {
+      "policy": "Vizīti var atcelt vai pārcelt bez maksas ne vēlāk kā {hours} stundas pirms tās.",
+      "tooLate": "Bezmaksas izmaiņu periods ({hours} stundas pirms vizītes) ir beidzies. Lai veiktu izmaiņas, sazinieties ar klīniku.",
+      "cancelTitle": "Atcelt šo vizīti?",
+      "cancelText": "Laiks tiks atbrīvots citiem pacientiem. To nevar atcelt.",
+      "cancelConfirm": "Jā, atcelt vizīti",
+      "keep": "Saglabāt vizīti",
+      "reschedule": "Pārcelt",
+      "cancel": "Atcelt vizīti"
+    },
+    "reschedule": {
+      "title": "Pārcelt vizīti",
+      "back": "Atpakaļ uz vizīti",
+      "notAllowed": "Bezmaksas izmaiņu periods ({hours} stundas pirms vizītes) ir beidzies. Lai veiktu izmaiņas, sazinieties ar klīniku.",
+      "current": "Pašreizējais laiks: {when}",
+      "noTimes": "Pašlaik nav citu pieejamu laiku.",
+      "confirmTitle": "Pārcelt uz šo laiku?",
+      "confirm": "Apstiprināt jauno laiku"
     }
   }
 }

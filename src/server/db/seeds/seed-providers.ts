@@ -4,6 +4,7 @@ import type { Database } from "../client";
 import {
   cities,
   clinics,
+  availabilityRules,
   doctorClinics,
   doctorLanguages,
   doctors,
@@ -12,7 +13,13 @@ import {
   specialties,
   type LocalizedText,
 } from "../schema";
-import { clinicSeeds, doctorSeeds } from "./provider-data";
+import {
+  clinicSeeds,
+  defaultWorkingDays,
+  doctorSeeds,
+  rulesEffectiveFrom,
+  workingPeriods,
+} from "./provider-data";
 import { specialtySeeds } from "./reference-data";
 
 const biographyTemplates: Record<Locale, (specialty: string) => string> = {
@@ -133,6 +140,22 @@ export async function seedProviders(database: Database): Promise<void> {
         await transaction
           .insert(doctorClinics)
           .values({ doctorId: row.id, clinicId })
+          .onConflictDoNothing();
+        const workingDays = offering.workingDays ?? defaultWorkingDays;
+        await transaction
+          .insert(availabilityRules)
+          .values(
+            workingDays.flatMap((weekday) =>
+              workingPeriods.map((period) => ({
+                doctorId: row.id,
+                clinicId,
+                weekday,
+                startTime: period.startTime,
+                endTime: period.endTime,
+                effectiveFrom: rulesEffectiveFrom,
+              })),
+            ),
+          )
           .onConflictDoNothing();
         await transaction
           .insert(services)

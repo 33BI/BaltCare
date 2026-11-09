@@ -90,7 +90,7 @@ export default async function ClinicPage({ params }: ClinicPageProps) {
               </article>
             ))
           )}
-          <p className="text-sm text-ink-muted">{t("bookingUnavailable")}</p>
+          <p className="text-sm text-ink-muted">{t("bookingHint")}</p>
         </section>
 
         <aside

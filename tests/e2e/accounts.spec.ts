@@ -287,7 +287,8 @@ test.describe("profile and settings", () => {
   test("shows empty appointments with an honest explanation", async ({ page }) => {
     await createVerifiedAccount(page, e2eEmail("appointments"));
     await page.goto("/en/account/appointments");
-    await expect(page.getByText("Online booking is not available yet.").first()).toBeVisible();
+    await expect(page.getByText("You have no upcoming appointments.")).toBeVisible();
+    await expect(page.getByText("No past appointments yet.")).toBeVisible();
   });
 
   test("navigates between account sections", async ({ page }) => {

@@ -83,7 +83,7 @@
       },
       "book": {
         "title": "Book",
-        "text": "Online booking is coming soon."
+        "text": "Pick a time and confirm your appointment online."
       }
     },
     "whyHeading": "Why choose BaltCare",
@@ -140,11 +140,12 @@
     "emptyTitle": "No doctors match your search",
     "emptyText": "Try removing a filter or searching for something else. Results only include providers listed on BaltCare.",
     "viewProfile": "View profile",
-    "noAvailability": "Appointment times will appear here once online booking opens.",
+    "noAvailability": "No available times in the next {days} days.",
     "paginationLabel": "Pagination",
     "previous": "Previous",
     "next": "Next",
-    "pageOf": "Page {page} of {total}"
+    "pageOf": "Page {page} of {total}",
+    "nextAvailable": "Next available: {when}"
   },
   "Doctor": {
     "about": "About",
@@ -152,8 +153,6 @@
     "languages": "Languages",
     "clinics": "Clinics and services",
     "appointments": "Appointments",
-    "bookingUnavailable": "Online booking is not available yet. Available dates and times will be shown here when it opens.",
-    "bookButton": "Book appointment",
     "reviews": "Reviews",
     "noReviews": "No verified reviews yet.",
     "breadcrumbLabel": "Breadcrumb"
@@ -167,7 +166,7 @@
     "openMap": "Open in OpenStreetMap",
     "doctors": "Doctors and consultation prices",
     "noDoctors": "No doctors are listed for this clinic yet.",
-    "bookingUnavailable": "Online booking is not available yet."
+    "bookingHint": "Open a doctor's profile to see available times and book."
   },
   "Specialties": {
     "title": "Medical specialties",
@@ -276,18 +275,21 @@
       "welcome": "Welcome, {name}",
       "quickSearch": "Find a doctor",
       "upcoming": "Upcoming appointments",
-      "noUpcoming": "You have no appointments. Online booking is not available yet.",
+      "noUpcoming": "You have no upcoming appointments.",
       "saved": "Saved doctors",
       "seeAllSaved": "See all saved doctors",
       "noSaved": "You have not saved any doctors yet.",
-      "findDoctors": "Find a doctor"
+      "findDoctors": "Find a doctor",
+      "seeAllAppointments": "See all appointments"
     },
     "appointments": {
       "title": "My appointments",
       "upcoming": "Upcoming",
       "past": "Past",
-      "empty": "No appointments yet. Online booking is not available yet.",
-      "policy": "Cancellation and rescheduling rules will be shown here once booking opens."
+      "policy": "You can cancel or reschedule free of charge up to {hours} hours before the appointment.",
+      "emptyUpcoming": "You have no upcoming appointments.",
+      "emptyPast": "No past appointments yet.",
+      "findDoctors": "Find a doctor"
     },
     "favorites": {
       "title": "Favorite doctors",
@@ -348,6 +350,78 @@
       "greeting": "Hello {name},",
       "body": "Open this link to choose a new password:",
       "ignore": "If you did not ask for this, you can ignore this message. Your password will not change."
+    }
+  },
+  "Booking": {
+    "slots": {
+      "none": "No available times in the next {days} days.",
+      "date": "Date",
+      "times": "Available times",
+      "timeZone": "Times are shown in clinic time ({zone}).",
+      "service": "Service",
+      "noServices": "This doctor has no bookable services yet."
+    },
+    "review": {
+      "title": "Review your appointment",
+      "confirm": "Confirm booking",
+      "confirming": "Confirming…",
+      "chooseAnother": "Choose another time",
+      "policy": "You can cancel or reschedule free of charge up to {hours} hours before the appointment."
+    },
+    "errors": {
+      "not_found": "This appointment could not be found.",
+      "not_active": "This appointment is no longer active.",
+      "too_late": "The free change period ({hours} hours before the appointment) has ended. Please contact the clinic to make changes.",
+      "same_time": "Choose a different time from the current one.",
+      "slot_unavailable": "That time is no longer available. Please choose another time.",
+      "patient_overlap": "You already have an appointment at this time.",
+      "service_not_found": "This service is no longer available.",
+      "idempotency_conflict": "This booking request was already used for a different time. Please start again.",
+      "invalid": "The request was not valid. Please try again.",
+      "unauthorized": "Please sign in to book an appointment."
+    }
+  },
+  "Appointments": {
+    "detail": {
+      "title": "Appointment details",
+      "back": "Back to my appointments",
+      "manage": "Manage appointment",
+      "status": "Status",
+      "when": "Date and time",
+      "doctor": "Doctor",
+      "clinic": "Clinic",
+      "service": "Service",
+      "statuses": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "cancelled": "Cancelled",
+        "completed": "Completed",
+        "no_show": "Missed"
+      },
+      "notices": {
+        "booked": "Your appointment is confirmed.",
+        "rescheduled": "Your appointment has been moved to the new time.",
+        "cancelled": "Your appointment has been cancelled."
+      }
+    },
+    "actions": {
+      "policy": "You can cancel or reschedule free of charge up to {hours} hours before the appointment.",
+      "tooLate": "The free change period ({hours} hours before the appointment) has ended. Please contact the clinic to make changes.",
+      "cancelTitle": "Cancel this appointment?",
+      "cancelText": "The time will be released for other patients. This cannot be undone.",
+      "cancelConfirm": "Yes, cancel appointment",
+      "keep": "Keep appointment",
+      "reschedule": "Reschedule",
+      "cancel": "Cancel appointment"
+    },
+    "reschedule": {
+      "title": "Reschedule appointment",
+      "back": "Back to appointment",
+      "notAllowed": "The free change period ({hours} hours before the appointment) has ended. Please contact the clinic to make changes.",
+      "current": "Current time: {when}",
+      "noTimes": "No other times are available right now.",
+      "confirmTitle": "Move to this time?",
+      "confirm": "Confirm new time"
     }
   }
 }

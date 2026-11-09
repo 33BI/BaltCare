@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Button } from "@/components/ui/button";
+import { AppointmentCard } from "@/features/booking/components/appointment-card";
+import { listAppointments } from "@/features/booking/booking-service";
+import { bookingPolicy } from "@/features/booking/policy";
+import type { AppointmentView } from "@/features/booking/types";
+import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
 import { requirePatient } from "@/server/auth/session";
 
@@ -13,31 +19,70 @@ export async function generateMetadata({ params }: AppointmentsPageProps): Promi
   return { title: t("appointments"), robots: { index: false } };
 }
 
+async function AppointmentSection({
+  id,
+  title,
+  emptyText,
+  appointments,
+}: {
+  id: string;
+  title: string;
+  emptyText: string;
+  appointments: AppointmentView[];
+}) {
+  return (
+    <section aria-labelledby={id} className="space-y-3">
+      <h2 id={id} className="text-xl font-semibold text-navy">
+        {title}
+      </h2>
+      {appointments.length === 0 ? (
+        <p className="rounded-card border border-line bg-surface p-5 text-ink-muted shadow-card">
+          {emptyText}
+        </p>
+      ) : (
+        <ul className="space-y-4">
+          {appointments.map((appointment) => (
+            <li key={appointment.id}>
+              <AppointmentCard appointment={appointment} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export default async function AppointmentsPage({ params }: AppointmentsPageProps) {
   const locale = await resolveLocale(params);
-  await requirePatient(locale);
-  const t = await getTranslations("Account.appointments");
+  const user = await requirePatient(locale);
+  const [t, { upcoming, past }] = await Promise.all([
+    getTranslations("Account.appointments"),
+    listAppointments(user.id),
+  ]);
 
   return (
     <>
       <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
-      <section aria-labelledby="upcoming-heading" className="space-y-3">
-        <h2 id="upcoming-heading" className="text-xl font-semibold text-navy">
-          {t("upcoming")}
-        </h2>
-        <p className="rounded-card border border-line bg-surface p-5 text-ink-muted shadow-card">
-          {t("empty")}
-        </p>
-      </section>
-      <section aria-labelledby="past-heading" className="space-y-3">
-        <h2 id="past-heading" className="text-xl font-semibold text-navy">
-          {t("past")}
-        </h2>
-        <p className="rounded-card border border-line bg-surface p-5 text-ink-muted shadow-card">
-          {t("empty")}
-        </p>
-      </section>
-      <p className="text-sm text-ink-muted">{t("policy")}</p>
+      <AppointmentSection
+        id="upcoming-heading"
+        title={t("upcoming")}
+        emptyText={t("emptyUpcoming")}
+        appointments={upcoming}
+      />
+      {upcoming.length === 0 ? (
+        <Button asChild variant="secondary" className="self-start">
+          <Link href="/doctors">{t("findDoctors")}</Link>
+        </Button>
+      ) : null}
+      <AppointmentSection
+        id="past-heading"
+        title={t("past")}
+        emptyText={t("emptyPast")}
+        appointments={past}
+      />
+      <p className="text-sm text-ink-muted">
+        {t("policy", { hours: bookingPolicy.cancellationWindowHours })}
+      </p>
     </>
   );
 }

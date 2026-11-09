@@ -43,6 +43,20 @@
       "when": 1794213001714,
       "tag": "0005_dark_skaar",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794214043304,
+      "tag": "0006_chief_ikaris",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794214043938,
+      "tag": "0007_booking_overlap_constraints",
+      "breakpoints": true
     }
   ]
 }

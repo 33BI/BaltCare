@@ -2,6 +2,8 @@ import { MapPin } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatShortDateTime } from "@/features/booking/format";
+import { bookingPolicy } from "@/features/booking/policy";
 import { FavoriteButton } from "@/features/patients/components/favorite-button";
 import { Link } from "@/i18n/navigation";
 import { formatEuroCents } from "@/lib/money";
@@ -64,7 +66,21 @@ export async function DoctorCard({ doctor, favorite }: DoctorCardProps) {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-ink-muted">{search("noAvailability")}</p>
+        {doctor.nextAvailable ? (
+          <p className="text-sm font-semibold text-success">
+            {search("nextAvailable", {
+              when: formatShortDateTime(
+                doctor.nextAvailable.startsAt,
+                locale,
+                doctor.nextAvailable.timeZone,
+              ),
+            })}
+          </p>
+        ) : (
+          <p className="text-sm text-ink-muted">
+            {search("noAvailability", { days: bookingPolicy.nextAvailabilityDays })}
+          </p>
+        )}
       </div>
       <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
         <FavoriteButton

@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 3 (Accounts) complete.** Public discovery plus registration with email verification, sign in, password reset, a patient account area and favorites work. Booking and online availability are not implemented yet. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 4 (Booking) complete.** Patients can search, see real availability, book, reschedule and cancel appointments. Clinic and administrator workspaces are not implemented yet, so schedules are currently managed through the seed. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 

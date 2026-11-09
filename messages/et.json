@@ -83,7 +83,7 @@
       },
       "book": {
         "title": "Broneeri",
-        "text": "Veebipõhine broneerimine tuleb peagi."
+        "text": "Vali aeg ja kinnita vastuvõtt veebis."
       }
     },
     "whyHeading": "Miks valida BaltCare",
@@ -140,11 +140,12 @@
     "emptyTitle": "Ükski arst ei vasta otsingule",
     "emptyText": "Proovi mõni filter eemaldada või otsi midagi muud. Tulemustes on ainult BaltCare'is registreeritud teenuseosutajad.",
     "viewProfile": "Vaata profiili",
-    "noAvailability": "Vabad ajad ilmuvad siia, kui veebipõhine broneerimine avatakse.",
+    "noAvailability": "Järgmise {days} päeva jooksul vabu aegu ei ole.",
     "paginationLabel": "Lehekülgede vahetus",
     "previous": "Eelmine",
     "next": "Järgmine",
-    "pageOf": "Lehekülg {page} / {total}"
+    "pageOf": "Lehekülg {page} / {total}",
+    "nextAvailable": "Lähim vaba aeg: {when}"
   },
   "Doctor": {
     "about": "Arsti kohta",
@@ -152,8 +153,6 @@
     "languages": "Keeled",
     "clinics": "Kliinikud ja teenused",
     "appointments": "Broneerimine",
-    "bookingUnavailable": "Veebipõhine broneerimine ei ole veel saadaval. Vabad kuupäevad ja ajad ilmuvad siia, kui see avatakse.",
-    "bookButton": "Broneeri aeg",
     "reviews": "Arvustused",
     "noReviews": "Kontrollitud arvustusi veel ei ole.",
     "breadcrumbLabel": "Navigatsiooniteekond"
@@ -167,7 +166,7 @@
     "openMap": "Ava OpenStreetMapis",
     "doctors": "Arstid ja vastuvõtu hinnad",
     "noDoctors": "Sellele kliinikule pole veel arste lisatud.",
-    "bookingUnavailable": "Veebipõhine broneerimine ei ole veel saadaval."
+    "bookingHint": "Ava arsti profiil, et näha vabu aegu ja aega broneerida."
   },
   "Specialties": {
     "title": "Meditsiinierialad",
@@ -276,18 +275,21 @@
       "welcome": "Tere, {name}",
       "quickSearch": "Leia arst",
       "upcoming": "Tulevased vastuvõtud",
-      "noUpcoming": "Sul pole vastuvõtte. Veebipõhine broneerimine ei ole veel saadaval.",
+      "noUpcoming": "Sul pole tulevasi vastuvõtte.",
       "saved": "Salvestatud arstid",
       "seeAllSaved": "Vaata kõiki salvestatud arste",
       "noSaved": "Sa pole veel ühtegi arsti salvestanud.",
-      "findDoctors": "Leia arst"
+      "findDoctors": "Leia arst",
+      "seeAllAppointments": "Vaata kõiki vastuvõtte"
     },
     "appointments": {
       "title": "Minu vastuvõtud",
       "upcoming": "Tulevased",
       "past": "Varasemad",
-      "empty": "Vastuvõtte veel pole. Veebipõhine broneerimine ei ole veel saadaval.",
-      "policy": "Tühistamise ja ümberplaneerimise reeglid ilmuvad siia, kui broneerimine avatakse."
+      "policy": "Vastuvõttu saab tasuta tühistada või ümber planeerida kuni {hours} tundi enne selle algust.",
+      "emptyUpcoming": "Sul pole tulevasi vastuvõtte.",
+      "emptyPast": "Varasemaid vastuvõtte veel pole.",
+      "findDoctors": "Leia arst"
     },
     "favorites": {
       "title": "Lemmikarstid",
@@ -348,6 +350,78 @@
       "greeting": "Tere, {name}!",
       "body": "Ava see link, et valida uus parool:",
       "ignore": "Kui sa seda ei palunud, võid selle kirja ignoreerida. Sinu parool ei muutu."
+    }
+  },
+  "Booking": {
+    "slots": {
+      "none": "Järgmise {days} päeva jooksul vabu aegu ei ole.",
+      "date": "Kuupäev",
+      "times": "Vabad ajad",
+      "timeZone": "Ajad on näidatud kliiniku ajas ({zone}).",
+      "service": "Teenus",
+      "noServices": "Sellel arstil pole veel teenuseid, millele aega broneerida."
+    },
+    "review": {
+      "title": "Vaata oma vastuvõtt üle",
+      "confirm": "Kinnita broneering",
+      "confirming": "Kinnitamine…",
+      "chooseAnother": "Vali teine aeg",
+      "policy": "Vastuvõttu saab tasuta tühistada või ümber planeerida kuni {hours} tundi enne selle algust."
+    },
+    "errors": {
+      "not_found": "Vastuvõttu ei leitud.",
+      "not_active": "See vastuvõtt ei ole enam aktiivne.",
+      "too_late": "Tasuta muutmise aeg ({hours} tundi enne vastuvõttu) on möödas. Muudatuste tegemiseks võta ühendust kliinikuga.",
+      "same_time": "Vali praegusest erinev aeg.",
+      "slot_unavailable": "See aeg ei ole enam saadaval. Palun vali teine aeg.",
+      "patient_overlap": "Sul on sel ajal juba vastuvõtt.",
+      "service_not_found": "See teenus ei ole enam saadaval.",
+      "idempotency_conflict": "See taotlus on juba kasutatud teise aja jaoks. Alusta uuesti.",
+      "invalid": "Taotlus ei olnud kehtiv. Palun proovi uuesti.",
+      "unauthorized": "Broneerimiseks palun logi sisse."
+    }
+  },
+  "Appointments": {
+    "detail": {
+      "title": "Vastuvõtu üksikasjad",
+      "back": "Tagasi minu vastuvõttude juurde",
+      "manage": "Halda vastuvõttu",
+      "status": "Olek",
+      "when": "Kuupäev ja kellaaeg",
+      "doctor": "Arst",
+      "clinic": "Kliinik",
+      "service": "Teenus",
+      "statuses": {
+        "pending": "Ootel",
+        "confirmed": "Kinnitatud",
+        "cancelled": "Tühistatud",
+        "completed": "Toimunud",
+        "no_show": "Ei ilmunud"
+      },
+      "notices": {
+        "booked": "Sinu vastuvõtt on kinnitatud.",
+        "rescheduled": "Sinu vastuvõtt on uuele ajale tõstetud.",
+        "cancelled": "Sinu vastuvõtt on tühistatud."
+      }
+    },
+    "actions": {
+      "policy": "Vastuvõttu saab tasuta tühistada või ümber planeerida kuni {hours} tundi enne selle algust.",
+      "tooLate": "Tasuta muutmise aeg ({hours} tundi enne vastuvõttu) on möödas. Muudatuste tegemiseks võta ühendust kliinikuga.",
+      "cancelTitle": "Tühistada see vastuvõtt?",
+      "cancelText": "Aeg vabastatakse teistele patsientidele. Seda ei saa tagasi võtta.",
+      "cancelConfirm": "Jah, tühista vastuvõtt",
+      "keep": "Jäta vastuvõtt alles",
+      "reschedule": "Planeeri ümber",
+      "cancel": "Tühista vastuvõtt"
+    },
+    "reschedule": {
+      "title": "Planeeri vastuvõtt ümber",
+      "back": "Tagasi vastuvõtu juurde",
+      "notAllowed": "Tasuta muutmise aeg ({hours} tundi enne vastuvõttu) on möödas. Muudatuste tegemiseks võta ühendust kliinikuga.",
+      "current": "Praegune aeg: {when}",
+      "noTimes": "Praegu pole teisi vabu aegu.",
+      "confirmTitle": "Tõsta sellele ajale?",
+      "confirm": "Kinnita uus aeg"
     }
   }
 }

@@ -55,12 +55,30 @@ Better Auth (`src/server/auth/auth.ts`, created lazily so builds need no environ
 
 ## Database design
 
-Reference data: `country` (check-constrained to LV, LT, EE, with IANA time zone), `city` (unique per country slug, coordinate range checks) and `specialty` (localized names as JSONB). Accounts: Better Auth tables (`user`, `session`, `account`, `verification`, `rate_limit`) plus `patient_profile` and `favorite`.
+Reference data: `country` (check-constrained to LV, LT, EE, with IANA time zone), `city` (unique per country slug, coordinate range checks) and `specialty` (localized names as JSONB). Booking: `availability_rule` (weekday 1 to 7, local times, effective dates), `availability_exception` (time off or blocked ranges), `appointment` and `appointment_status_history`.
+
+Accounts: Better Auth tables (`user`, `session`, `account`, `verification`, `rate_limit`) plus `patient_profile` and `favorite`.
 
 Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_language` and `service` (price in integer cents, EUR only, one row per clinic, doctor, specialty and consultation type). Verification status is an enum; rejected providers are never shown.
 
 Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 
-## Booking concurrency strategy (planned, Phase 4)
+## Booking
 
-Double booking is prevented in the database, not in the application: appointments get an exclusion constraint over `(doctor_id, tstzrange(starts_at, ends_at))` for active statuses, created inside a transaction, plus an idempotency key per submission. Concurrent-attempt tests are part of Phase 4 acceptance.
+`features/booking` is split into pure logic and persistence.
+
+- `time-zone.ts`: local clinic time to UTC using `Intl`, with DST handled explicitly. A local time that does not exist (spring forward) yields no slot; a repeated local time (autumn) resolves to the earlier instant and is never offered twice.
+- `slots.ts`: generates slots from weekly rules (clinic local time, optional effective dates), minus availability exceptions and existing bookings, inside the minimum notice and maximum advance window. Pure and unit tested.
+- `policy.ts`, `status.ts`: notice, horizon and 24 hour free-change window; the appointment state machine (pending, confirmed, cancelled, completed, no show).
+- `booking-repository.ts` and `availability-service.ts`: load rules, exceptions and bookings, produce availability, and compute next availability for many doctors with four queries.
+- `booking-service.ts`: book, cancel, reschedule and list. Every operation is scoped to the authenticated patient and returns a typed result.
+
+Appointment times are stored as `timestamptz` (UTC), the price is snapshotted at booking, and every change writes `appointment_status_history`.
+
+### Concurrency strategy
+
+Double booking is prevented by PostgreSQL, not by application checks. Two exclusion constraints (`btree_gist`) reject overlapping `[starts_at, ends_at)` ranges for active appointments: one per doctor and one per patient. The service validates the slot inside a transaction for good error messages, and the constraint is the final authority: a concurrent loser receives SQLSTATE 23P01 and is mapped to `slot_unavailable` or `patient_overlap`.
+
+Submissions are idempotent: each confirmation form carries a UUID key, unique per patient. A replay returns the original appointment; a concurrent duplicate resolves to the same row; reusing a key for a different slot is rejected. Cancel and reschedule lock the appointment row (`FOR UPDATE`) before checking ownership, status and the change window.
+
+Tests cover ten simultaneous attempts on one slot (exactly one succeeds), adjacent-slot races, identical concurrent submissions, and inserts that bypass the service layer.
