@@ -1,0 +1,49 @@
+{
+  "Brand": {
+    "name": "BaltCare",
+    "tagline": "Healthcare, closer to home."
+  },
+  "Metadata": {
+    "description": "Search trusted healthcare providers, compare prices, and book appointments in Latvia, Lithuania, and Estonia."
+  },
+  "Accessibility": {
+    "skipToContent": "Skip to main content",
+    "homeLink": "BaltCare home"
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "switchTo": "Switch language to {language}",
+    "names": {
+      "en": "English",
+      "lv": "Latviešu",
+      "lt": "Lietuvių",
+      "et": "Eesti"
+    }
+  },
+  "Countries": {
+    "heading": "Countries we serve",
+    "LV": "Latvia",
+    "LT": "Lithuania",
+    "EE": "Estonia"
+  },
+  "Home": {
+    "title": "Find the right doctor across the Baltics.",
+    "text": "Search trusted healthcare providers, compare prices, and book appointments in Latvia, Lithuania, and Estonia.",
+    "status": "BaltCare is under construction. Search and online booking are not available yet."
+  },
+  "Footer": {
+    "disclaimer": "BaltCare helps you find and book healthcare providers. It does not provide medical advice or emergency services.",
+    "emergency": "In an emergency, call 112.",
+    "rights": "© {year} BaltCare. All rights reserved."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home page"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "text": "We could not load this page. Please try again.",
+    "retry": "Try again"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "Brand": {
+    "name": "BaltCare",
+    "tagline": "Veselības aprūpe tuvāk mājām."
+  },
+  "Metadata": {
+    "description": "Meklējiet uzticamus veselības aprūpes sniedzējus, salīdziniet cenas un pierakstieties vizītei Latvijā, Lietuvā un Igaunijā."
+  },
+  "Accessibility": {
+    "skipToContent": "Pāriet uz galveno saturu",
+    "homeLink": "BaltCare sākumlapa"
+  },
+  "LanguageSwitcher": {
+    "label": "Valoda",
+    "switchTo": "Mainīt valodu uz {language}",
+    "names": {
+      "en": "English",
+      "lv": "Latviešu",
+      "lt": "Lietuvių",
+      "et": "Eesti"
+    }
+  },
+  "Countries": {
+    "heading": "Valstis, kurās darbojamies",
+    "LV": "Latvija",
+    "LT": "Lietuva",
+    "EE": "Igaunija"
+  },
+  "Home": {
+    "title": "Atrodiet piemērotāko ārstu Baltijā.",
+    "text": "Meklējiet uzticamus veselības aprūpes sniedzējus, salīdziniet cenas un pierakstieties vizītei Latvijā, Lietuvā un Igaunijā.",
+    "status": "BaltCare tiek izstrādāts. Meklēšana un tiešsaistes pieraksts vēl nav pieejami."
+  },
+  "Footer": {
+    "disclaimer": "BaltCare palīdz atrast veselības aprūpes sniedzējus un pieteikties vizītei. Tas nesniedz medicīniskas konsultācijas vai neatliekamo palīdzību.",
+    "emergency": "Neatliekamā situācijā zvaniet 112.",
+    "rights": "© {year} BaltCare. Visas tiesības aizsargātas."
+  },
+  "NotFound": {
+    "title": "Lapa nav atrasta",
+    "text": "Lapa, ko meklējat, neeksistē vai ir pārvietota.",
+    "backHome": "Atpakaļ uz sākumlapu"
+  },
+  "Error": {
+    "title": "Radās kļūda",
+    "text": "Neizdevās ielādēt šo lapu. Lūdzu, mēģiniet vēlreiz.",
+    "retry": "Mēģināt vēlreiz"
+  }
+}

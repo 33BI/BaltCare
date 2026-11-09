@@ -1,0 +1,49 @@
+{
+  "Brand": {
+    "name": "BaltCare",
+    "tagline": "Tervishoid kodule lähemal."
+  },
+  "Metadata": {
+    "description": "Otsi usaldusväärseid tervishoiuteenuse osutajaid, võrdle hindu ja broneeri aeg Lätis, Leedus ja Eestis."
+  },
+  "Accessibility": {
+    "skipToContent": "Liigu põhisisu juurde",
+    "homeLink": "BaltCare avaleht"
+  },
+  "LanguageSwitcher": {
+    "label": "Keel",
+    "switchTo": "Muuda keeleks {language}",
+    "names": {
+      "en": "English",
+      "lv": "Latviešu",
+      "lt": "Lietuvių",
+      "et": "Eesti"
+    }
+  },
+  "Countries": {
+    "heading": "Riigid, kus tegutseme",
+    "LV": "Läti",
+    "LT": "Leedu",
+    "EE": "Eesti"
+  },
+  "Home": {
+    "title": "Leia sobiv arst kogu Baltikumis.",
+    "text": "Otsi usaldusväärseid tervishoiuteenuse osutajaid, võrdle hindu ja broneeri aeg Lätis, Leedus ja Eestis.",
+    "status": "BaltCare on arendamisel. Otsing ja veebipõhine broneerimine ei ole veel saadaval."
+  },
+  "Footer": {
+    "disclaimer": "BaltCare aitab leida tervishoiuteenuse osutajaid ja aega broneerida. See ei paku meditsiinilist nõustamist ega kiirabi.",
+    "emergency": "Hädaolukorras helista 112.",
+    "rights": "© {year} BaltCare. Kõik õigused kaitstud."
+  },
+  "NotFound": {
+    "title": "Lehte ei leitud",
+    "text": "Otsitavat lehte ei eksisteeri või see on teisaldatud.",
+    "backHome": "Tagasi avalehele"
+  },
+  "Error": {
+    "title": "Midagi läks valesti",
+    "text": "Selle lehe laadimine ebaõnnestus. Palun proovi uuesti.",
+    "retry": "Proovi uuesti"
+  }
+}

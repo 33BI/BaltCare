@@ -1,0 +1,49 @@
+{
+  "Brand": {
+    "name": "BaltCare",
+    "tagline": "Sveikatos priežiūra arčiau namų."
+  },
+  "Metadata": {
+    "description": "Ieškokite patikimų sveikatos priežiūros paslaugų teikėjų, palyginkite kainas ir užsiregistruokite vizitui Latvijoje, Lietuvoje ir Estijoje."
+  },
+  "Accessibility": {
+    "skipToContent": "Pereiti prie pagrindinio turinio",
+    "homeLink": "BaltCare pradžia"
+  },
+  "LanguageSwitcher": {
+    "label": "Kalba",
+    "switchTo": "Pakeisti kalbą į {language}",
+    "names": {
+      "en": "English",
+      "lv": "Latviešu",
+      "lt": "Lietuvių",
+      "et": "Eesti"
+    }
+  },
+  "Countries": {
+    "heading": "Šalys, kuriose veikiame",
+    "LV": "Latvija",
+    "LT": "Lietuva",
+    "EE": "Estija"
+  },
+  "Home": {
+    "title": "Raskite tinkamą gydytoją visoje Baltijoje.",
+    "text": "Ieškokite patikimų sveikatos priežiūros paslaugų teikėjų, palyginkite kainas ir užsiregistruokite vizitui Latvijoje, Lietuvoje ir Estijoje.",
+    "status": "BaltCare dar kuriamas. Paieška ir registracija internetu kol kas neprieinamos."
+  },
+  "Footer": {
+    "disclaimer": "BaltCare padeda rasti sveikatos priežiūros paslaugų teikėjus ir užsiregistruoti vizitui. Platforma neteikia medicininių konsultacijų ar skubios pagalbos.",
+    "emergency": "Skubiu atveju skambinkite 112.",
+    "rights": "© {year} BaltCare. Visos teisės saugomos."
+  },
+  "NotFound": {
+    "title": "Puslapis nerastas",
+    "text": "Ieškomo puslapio nėra arba jis perkeltas.",
+    "backHome": "Atgal į pradžią"
+  },
+  "Error": {
+    "title": "Įvyko klaida",
+    "text": "Nepavyko įkelti šio puslapio. Bandykite dar kartą.",
+    "retry": "Bandyti dar kartą"
+  }
+}
