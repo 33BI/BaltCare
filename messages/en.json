@@ -26,7 +26,12 @@
     "admin": "Administration",
     "howItWorks": "How it works",
     "why": "Why BaltCare",
-    "clinics": "Clinics"
+    "clinics": "Clinics",
+    "tabs": "Mobile navigation",
+    "tabHome": "Home",
+    "tabSearch": "Search",
+    "tabBookings": "Bookings",
+    "tabProfile": "Profile"
   },
   "LanguageSwitcher": {
     "label": "Language",

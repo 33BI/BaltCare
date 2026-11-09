@@ -33,7 +33,7 @@ export async function SiteHeader() {
         </div>
         <nav
           aria-label={accessibility("mainNavigation")}
-          className="no-scrollbar -mx-1 min-w-0 overflow-x-auto px-1 lg:order-2 lg:mx-0 lg:overflow-visible lg:px-0"
+          className="no-scrollbar -mx-1 min-w-0 overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] px-1 lg:order-2 lg:mx-0 lg:overflow-visible lg:[mask-image:none] lg:px-0"
         >
           <ul className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap text-navy lg:justify-center">
             {links.map((link) => (

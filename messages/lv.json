@@ -26,7 +26,12 @@
     "admin": "Administrēšana",
     "howItWorks": "Kā tas darbojas",
     "why": "Kāpēc BaltCare",
-    "clinics": "Klīnikām"
+    "clinics": "Klīnikām",
+    "tabs": "Mobilā navigācija",
+    "tabHome": "Sākums",
+    "tabSearch": "Meklēt",
+    "tabBookings": "Vizītes",
+    "tabProfile": "Profils"
   },
   "LanguageSwitcher": {
     "label": "Valoda",

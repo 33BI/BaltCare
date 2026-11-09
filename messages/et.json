@@ -26,7 +26,12 @@
     "admin": "Haldus",
     "howItWorks": "Kuidas see töötab",
     "why": "Miks BaltCare",
-    "clinics": "Kliinikutele"
+    "clinics": "Kliinikutele",
+    "tabs": "Mobiilne navigeerimine",
+    "tabHome": "Avaleht",
+    "tabSearch": "Otsi",
+    "tabBookings": "Broneeringud",
+    "tabProfile": "Profiil"
   },
   "LanguageSwitcher": {
     "label": "Keel",

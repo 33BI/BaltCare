@@ -26,7 +26,12 @@
     "admin": "Administravimas",
     "howItWorks": "Kaip tai veikia",
     "why": "Kodėl BaltCare",
-    "clinics": "Klinikoms"
+    "clinics": "Klinikoms",
+    "tabs": "Mobili navigacija",
+    "tabHome": "Pradžia",
+    "tabSearch": "Paieška",
+    "tabBookings": "Vizitai",
+    "tabProfile": "Profilis"
   },
   "LanguageSwitcher": {
     "label": "Kalba",

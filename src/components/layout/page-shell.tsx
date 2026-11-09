@@ -1,13 +1,15 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { MobileTabBar } from "./mobile-tab-bar";
 import { ScrollTopButton } from "./scroll-top-button";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 export async function PageShell({ children }: { children: ReactNode }) {
-  const [t, footer] = await Promise.all([
+  const [t, footer, navigation] = await Promise.all([
     getTranslations("Accessibility"),
     getTranslations("Footer"),
+    getTranslations("Navigation"),
   ]);
 
   return (
@@ -19,11 +21,20 @@ export async function PageShell({ children }: { children: ReactNode }) {
         {t("skipToContent")}
       </a>
       <SiteHeader />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 pb-16 lg:pb-0">
         {children}
       </main>
       <SiteFooter />
       <ScrollTopButton label={footer("backToTop")} />
+      <MobileTabBar
+        label={navigation("tabs")}
+        labels={{
+          home: navigation("tabHome"),
+          search: navigation("tabSearch"),
+          bookings: navigation("tabBookings"),
+          profile: navigation("tabProfile"),
+        }}
+      />
     </>
   );
 }
