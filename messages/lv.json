@@ -17,7 +17,11 @@
   },
   "Navigation": {
     "doctors": "Atrast ārstu",
-    "specialties": "Specialitātes"
+    "specialties": "Specialitātes",
+    "signIn": "Pieslēgties",
+    "register": "Izveidot kontu",
+    "account": "Mans konts",
+    "signOut": "Iziet"
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -183,5 +187,167 @@
     "title": "Radās kļūda",
     "text": "Neizdevās ielādēt šo lapu. Lūdzu, mēģiniet vēlreiz.",
     "retry": "Mēģināt vēlreiz"
+  },
+  "Validation": {
+    "required": "Šis lauks ir obligāts.",
+    "emailInvalid": "Ievadiet derīgu e-pasta adresi.",
+    "passwordMin": "Izmantojiet vismaz 10 rakstzīmes.",
+    "passwordMax": "Izmantojiet ne vairāk kā 128 rakstzīmes.",
+    "passwordMismatch": "Paroles nesakrīt.",
+    "nameMin": "Ievadiet vismaz 2 rakstzīmes.",
+    "nameMax": "Izmantojiet ne vairāk kā 100 rakstzīmes.",
+    "phoneInvalid": "Ievadiet derīgu tālruņa numuru.",
+    "countryRequired": "Izvēlieties valsti.",
+    "confirmationRequired": "Lūdzu, apstipriniet, lai turpinātu."
+  },
+  "Auth": {
+    "login": {
+      "title": "Pieslēgšanās",
+      "email": "E-pasts",
+      "password": "Parole",
+      "submit": "Pieslēgties",
+      "submitting": "Pieslēdzas…",
+      "forgot": "Aizmirsāt paroli?",
+      "noAccount": "Vēl nav konta?",
+      "registerLink": "Izveidot kontu"
+    },
+    "register": {
+      "title": "Izveidojiet savu kontu",
+      "description": "Saglabājiet ārstus un pārvaldiet vizītes visā Baltijā.",
+      "name": "Vārds, uzvārds",
+      "email": "E-pasts",
+      "country": "Dzīvesvietas valsts",
+      "countryHint": "Tas palīdz rādīt atbilstošus ārstus un pakalpojumus.",
+      "countryPlaceholder": "Izvēlieties valsti",
+      "password": "Parole",
+      "passwordHint": "Minimālais garums: {count} rakstzīmes.",
+      "confirmPassword": "Apstipriniet paroli",
+      "submit": "Izveidot kontu",
+      "submitting": "Izveido kontu…",
+      "haveAccount": "Jau ir konts?",
+      "signInLink": "Pieslēgties"
+    },
+    "checkEmail": {
+      "title": "Pārbaudiet savu e-pastu",
+      "text": "Ja adresi var izmantot, mēs esam nosūtījuši saiti tās apstiprināšanai. Atveriet saiti, lai aktivizētu kontu.",
+      "hint": "Ziņojuma saņemšana var aizņemt dažas minūtes. Pārbaudiet arī surogātpastu.",
+      "toSignIn": "Doties uz pieslēgšanos"
+    },
+    "forgot": {
+      "title": "Atiestatiet paroli",
+      "text": "Ievadiet e-pastu, un mēs nosūtīsim saiti jaunas paroles izvēlei.",
+      "email": "E-pasts",
+      "submit": "Nosūtīt atiestatīšanas saiti",
+      "submitting": "Sūta…",
+      "sent": "Ja šim e-pastam ir konts, esam nosūtījuši atiestatīšanas saiti.",
+      "backToSignIn": "Atpakaļ uz pieslēgšanos"
+    },
+    "reset": {
+      "title": "Izvēlieties jaunu paroli",
+      "password": "Jaunā parole",
+      "passwordHint": "Minimālais garums: {count} rakstzīmes.",
+      "confirmPassword": "Apstipriniet jauno paroli",
+      "submit": "Saglabāt jauno paroli",
+      "submitting": "Saglabā…",
+      "success": "Parole ir nomainīta. Tagad varat pieslēgties.",
+      "toSignIn": "Doties uz pieslēgšanos",
+      "requestNew": "Pieprasīt jaunu saiti"
+    },
+    "errors": {
+      "invalidCredentials": "E-pasts vai parole nav pareiza.",
+      "emailNotVerified": "Vispirms apstipriniet e-pastu. Esam nosūtījuši jaunu apstiprinājuma saiti.",
+      "tooManyRequests": "Pārāk daudz mēģinājumu. Uzgaidiet minūti un mēģiniet vēlreiz.",
+      "accountSuspended": "Šis konts ir apturēts.",
+      "invalidToken": "Šī saite nav derīga vai ir beigusies.",
+      "invalidPassword": "Pašreizējā parole nav pareiza.",
+      "generic": "Radās kļūda. Lūdzu, mēģiniet vēlreiz."
+    }
+  },
+  "Account": {
+    "nav": {
+      "label": "Konta navigācija",
+      "overview": "Pārskats",
+      "appointments": "Manas vizītes",
+      "favorites": "Izlases ārsti",
+      "profile": "Personīgais profils",
+      "settings": "Iestatījumi"
+    },
+    "overview": {
+      "welcome": "Sveiki, {name}",
+      "quickSearch": "Atrast ārstu",
+      "upcoming": "Gaidāmās vizītes",
+      "noUpcoming": "Jums nav vizīšu. Tiešsaistes pieraksts vēl nav pieejams.",
+      "saved": "Saglabātie ārsti",
+      "seeAllSaved": "Skatīt visus saglabātos ārstus",
+      "noSaved": "Jūs vēl neesat saglabājis nevienu ārstu.",
+      "findDoctors": "Atrast ārstu"
+    },
+    "appointments": {
+      "title": "Manas vizītes",
+      "upcoming": "Gaidāmās",
+      "past": "Iepriekšējās",
+      "empty": "Vizīšu vēl nav. Tiešsaistes pieraksts vēl nav pieejams.",
+      "policy": "Atcelšanas un pārcelšanas noteikumi tiks rādīti šeit, kad tiks atvērts pieraksts."
+    },
+    "favorites": {
+      "title": "Izlases ārsti",
+      "empty": "Jūs vēl neesat saglabājis nevienu ārstu. Spiediet uz sirds pie ārsta, lai saglabātu.",
+      "findDoctors": "Atrast ārstu"
+    },
+    "profile": {
+      "title": "Personīgais profils",
+      "name": "Vārds, uzvārds",
+      "email": "E-pasts",
+      "emailNote": "E-pasta adresi šeit nevar mainīt.",
+      "phone": "Tālruņa numurs (neobligāts)",
+      "language": "Vēlamā valoda",
+      "country": "Dzīvesvietas valsts",
+      "city": "Vēlamā pilsēta",
+      "notSet": "Nav norādīts",
+      "save": "Saglabāt izmaiņas",
+      "saving": "Saglabā…",
+      "saved": "Profils saglabāts.",
+      "failed": "Profilu neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz."
+    },
+    "settings": {
+      "title": "Iestatījumi",
+      "password": {
+        "title": "Mainīt paroli",
+        "current": "Pašreizējā parole",
+        "new": "Jaunā parole",
+        "hint": "Minimālais garums: {count} rakstzīmes.",
+        "confirm": "Apstipriniet jauno paroli",
+        "submit": "Mainīt paroli",
+        "submitting": "Saglabā…",
+        "success": "Parole nomainīta. Citās ierīcēs esat atslēgts."
+      },
+      "delete": {
+        "title": "Dzēst kontu",
+        "text": "Konta dzēšana neatgriezeniski izdzēš jūsu profilu un saglabātos ārstus. To nevar atcelt.",
+        "password": "Apstipriniet ar paroli",
+        "confirmation": "Es saprotu, ka tas neatgriezeniski izdzēš manu kontu.",
+        "submit": "Dzēst manu kontu",
+        "submitting": "Dzēš…"
+      }
+    }
+  },
+  "Favorites": {
+    "save": "Saglabāt: {name}",
+    "remove": "Noņemt {name} no saglabātajiem ārstiem",
+    "signInToSave": "Pieslēdzieties, lai saglabātu: {name}"
+  },
+  "Email": {
+    "verify": {
+      "subject": "Apstipriniet savu BaltCare e-pasta adresi",
+      "greeting": "Sveiki, {name}!",
+      "body": "Atveriet šo saiti, lai apstiprinātu e-pasta adresi un aktivizētu BaltCare kontu:",
+      "ignore": "Ja jūs neizveidojāt kontu, varat ignorēt šo ziņojumu."
+    },
+    "reset": {
+      "subject": "Atiestatiet savu BaltCare paroli",
+      "greeting": "Sveiki, {name}!",
+      "body": "Atveriet šo saiti, lai izvēlētos jaunu paroli:",
+      "ignore": "Ja jūs to nepieprasījāt, varat ignorēt šo ziņojumu. Parole netiks mainīta."
+    }
   }
 }

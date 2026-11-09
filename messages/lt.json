@@ -17,7 +17,11 @@
   },
   "Navigation": {
     "doctors": "Rasti gydytoją",
-    "specialties": "Specialybės"
+    "specialties": "Specialybės",
+    "signIn": "Prisijungti",
+    "register": "Sukurti paskyrą",
+    "account": "Mano paskyra",
+    "signOut": "Atsijungti"
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -183,5 +187,167 @@
     "title": "Įvyko klaida",
     "text": "Nepavyko įkelti šio puslapio. Bandykite dar kartą.",
     "retry": "Bandyti dar kartą"
+  },
+  "Validation": {
+    "required": "Šis laukas privalomas.",
+    "emailInvalid": "Įveskite tinkamą el. pašto adresą.",
+    "passwordMin": "Naudokite bent 10 simbolių.",
+    "passwordMax": "Naudokite ne daugiau kaip 128 simbolius.",
+    "passwordMismatch": "Slaptažodžiai nesutampa.",
+    "nameMin": "Įveskite bent 2 simbolius.",
+    "nameMax": "Naudokite ne daugiau kaip 100 simbolių.",
+    "phoneInvalid": "Įveskite tinkamą telefono numerį.",
+    "countryRequired": "Pasirinkite šalį.",
+    "confirmationRequired": "Patvirtinkite, kad tęstumėte."
+  },
+  "Auth": {
+    "login": {
+      "title": "Prisijungimas",
+      "email": "El. paštas",
+      "password": "Slaptažodis",
+      "submit": "Prisijungti",
+      "submitting": "Jungiamasi…",
+      "forgot": "Pamiršote slaptažodį?",
+      "noAccount": "Dar neturite paskyros?",
+      "registerLink": "Sukurti paskyrą"
+    },
+    "register": {
+      "title": "Sukurkite paskyrą",
+      "description": "Išsaugokite gydytojus ir tvarkykite vizitus visoje Baltijoje.",
+      "name": "Vardas, pavardė",
+      "email": "El. paštas",
+      "country": "Gyvenamoji šalis",
+      "countryHint": "Tai padeda rodyti tinkamus gydytojus ir paslaugas.",
+      "countryPlaceholder": "Pasirinkite šalį",
+      "password": "Slaptažodis",
+      "passwordHint": "Mažiausias ilgis: {count} simbolių.",
+      "confirmPassword": "Pakartokite slaptažodį",
+      "submit": "Sukurti paskyrą",
+      "submitting": "Kuriama paskyra…",
+      "haveAccount": "Jau turite paskyrą?",
+      "signInLink": "Prisijungti"
+    },
+    "checkEmail": {
+      "title": "Patikrinkite savo el. paštą",
+      "text": "Jei adresas tinka, išsiuntėme nuorodą jam patvirtinti. Atidarykite nuorodą, kad aktyvuotumėte paskyrą.",
+      "hint": "Laiškas gali ateiti per kelias minutes. Patikrinkite ir šlamšto aplanką.",
+      "toSignIn": "Eiti į prisijungimą"
+    },
+    "forgot": {
+      "title": "Atkurkite slaptažodį",
+      "text": "Įveskite el. paštą ir atsiųsime nuorodą naujam slaptažodžiui pasirinkti.",
+      "email": "El. paštas",
+      "submit": "Siųsti atkūrimo nuorodą",
+      "submitting": "Siunčiama…",
+      "sent": "Jei šiam el. paštui yra paskyra, išsiuntėme atkūrimo nuorodą.",
+      "backToSignIn": "Atgal į prisijungimą"
+    },
+    "reset": {
+      "title": "Pasirinkite naują slaptažodį",
+      "password": "Naujas slaptažodis",
+      "passwordHint": "Mažiausias ilgis: {count} simbolių.",
+      "confirmPassword": "Pakartokite naują slaptažodį",
+      "submit": "Išsaugoti naują slaptažodį",
+      "submitting": "Saugoma…",
+      "success": "Slaptažodis pakeistas. Dabar galite prisijungti.",
+      "toSignIn": "Eiti į prisijungimą",
+      "requestNew": "Prašyti naujos nuorodos"
+    },
+    "errors": {
+      "invalidCredentials": "El. paštas arba slaptažodis neteisingas.",
+      "emailNotVerified": "Pirmiausia patvirtinkite el. paštą. Išsiuntėme naują patvirtinimo nuorodą.",
+      "tooManyRequests": "Per daug bandymų. Palaukite minutę ir bandykite dar kartą.",
+      "accountSuspended": "Ši paskyra sustabdyta.",
+      "invalidToken": "Ši nuoroda negalioja arba nebegalioja.",
+      "invalidPassword": "Dabartinis slaptažodis neteisingas.",
+      "generic": "Įvyko klaida. Bandykite dar kartą."
+    }
+  },
+  "Account": {
+    "nav": {
+      "label": "Paskyros navigacija",
+      "overview": "Apžvalga",
+      "appointments": "Mano vizitai",
+      "favorites": "Mėgstami gydytojai",
+      "profile": "Asmeninis profilis",
+      "settings": "Nustatymai"
+    },
+    "overview": {
+      "welcome": "Sveiki, {name}",
+      "quickSearch": "Rasti gydytoją",
+      "upcoming": "Artimiausi vizitai",
+      "noUpcoming": "Vizitų neturite. Registracija internetu dar neprieinama.",
+      "saved": "Išsaugoti gydytojai",
+      "seeAllSaved": "Visi išsaugoti gydytojai",
+      "noSaved": "Dar neišsaugojote nė vieno gydytojo.",
+      "findDoctors": "Rasti gydytoją"
+    },
+    "appointments": {
+      "title": "Mano vizitai",
+      "upcoming": "Artimiausi",
+      "past": "Praėję",
+      "empty": "Vizitų dar nėra. Registracija internetu dar neprieinama.",
+      "policy": "Atšaukimo ir perkėlimo taisyklės bus rodomos čia, kai atsidarys registracija."
+    },
+    "favorites": {
+      "title": "Mėgstami gydytojai",
+      "empty": "Dar neišsaugojote nė vieno gydytojo. Spauskite širdelę prie gydytojo, kad jį išsaugotumėte.",
+      "findDoctors": "Rasti gydytoją"
+    },
+    "profile": {
+      "title": "Asmeninis profilis",
+      "name": "Vardas, pavardė",
+      "email": "El. paštas",
+      "emailNote": "El. pašto adreso čia pakeisti negalima.",
+      "phone": "Telefono numeris (nebūtina)",
+      "language": "Pageidaujama kalba",
+      "country": "Gyvenamoji šalis",
+      "city": "Pageidaujamas miestas",
+      "notSet": "Nenurodyta",
+      "save": "Išsaugoti pakeitimus",
+      "saving": "Saugoma…",
+      "saved": "Profilis išsaugotas.",
+      "failed": "Profilio nepavyko išsaugoti. Bandykite dar kartą."
+    },
+    "settings": {
+      "title": "Nustatymai",
+      "password": {
+        "title": "Keisti slaptažodį",
+        "current": "Dabartinis slaptažodis",
+        "new": "Naujas slaptažodis",
+        "hint": "Mažiausias ilgis: {count} simbolių.",
+        "confirm": "Pakartokite naują slaptažodį",
+        "submit": "Keisti slaptažodį",
+        "submitting": "Saugoma…",
+        "success": "Slaptažodis pakeistas. Kituose įrenginiuose atjungta."
+      },
+      "delete": {
+        "title": "Ištrinti paskyrą",
+        "text": "Ištrynus paskyrą negrįžtamai pašalinamas jūsų profilis ir išsaugoti gydytojai. Šio veiksmo atšaukti negalima.",
+        "password": "Patvirtinkite slaptažodžiu",
+        "confirmation": "Suprantu, kad tai negrįžtamai ištrins mano paskyrą.",
+        "submit": "Ištrinti mano paskyrą",
+        "submitting": "Trinama…"
+      }
+    }
+  },
+  "Favorites": {
+    "save": "Išsaugoti: {name}",
+    "remove": "Pašalinti {name} iš išsaugotų gydytojų",
+    "signInToSave": "Prisijunkite, kad išsaugotumėte: {name}"
+  },
+  "Email": {
+    "verify": {
+      "subject": "Patvirtinkite savo BaltCare el. pašto adresą",
+      "greeting": "Sveiki, {name},",
+      "body": "Atidarykite šią nuorodą, kad patvirtintumėte el. pašto adresą ir aktyvuotumėte BaltCare paskyrą:",
+      "ignore": "Jei nekūrėte paskyros, galite ignoruoti šį laišką."
+    },
+    "reset": {
+      "subject": "Atkurkite savo BaltCare slaptažodį",
+      "greeting": "Sveiki, {name},",
+      "body": "Atidarykite šią nuorodą, kad pasirinktumėte naują slaptažodį:",
+      "ignore": "Jei to neprašėte, galite ignoruoti šį laišką. Slaptažodis nebus pakeistas."
+    }
   }
 }

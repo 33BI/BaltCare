@@ -9,6 +9,8 @@ import { DoctorAvatar } from "@/features/doctors/components/doctor-avatar";
 import { ProviderBadges } from "@/features/doctors/components/provider-badges";
 import { ServiceList } from "@/features/doctors/components/service-list";
 import { getDoctorProfile } from "@/features/doctors/doctor-profile-repository";
+import { getFavoriteContext } from "@/features/patients/favorite-context";
+import { FavoriteButton } from "@/features/patients/components/favorite-button";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
 
@@ -35,11 +37,12 @@ export async function generateMetadata({ params }: DoctorPageProps): Promise<Met
 export default async function DoctorPage({ params }: DoctorPageProps) {
   const locale = await resolveLocale(params);
   const { slug } = await params;
-  const [profile, t, common, search] = await Promise.all([
+  const [profile, t, common, search, favorites] = await Promise.all([
     getDoctorProfile(slug, locale),
     getTranslations("Doctor"),
     getTranslations("Common"),
     getTranslations("Search"),
+    getFavoriteContext(),
   ]);
   if (!profile) {
     notFound();
@@ -67,6 +70,15 @@ export default async function DoctorPage({ params }: DoctorPageProps) {
               {common("experience", { count: profile.yearsOfExperience })}
             </p>
           )}
+        </div>
+        <div className="sm:ml-auto">
+          <FavoriteButton
+            doctorSlug={profile.slug}
+            doctorName={profile.displayName}
+            isSignedIn={favorites.isSignedIn}
+            isFavorite={favorites.favoriteSlugs.has(profile.slug)}
+            returnPath={`/doctors/${profile.slug}`}
+          />
         </div>
       </header>
 

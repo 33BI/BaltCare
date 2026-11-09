@@ -17,7 +17,11 @@
   },
   "Navigation": {
     "doctors": "Leia arst",
-    "specialties": "Erialad"
+    "specialties": "Erialad",
+    "signIn": "Logi sisse",
+    "register": "Loo konto",
+    "account": "Minu konto",
+    "signOut": "Logi välja"
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -183,5 +187,167 @@
     "title": "Midagi läks valesti",
     "text": "Selle lehe laadimine ebaõnnestus. Palun proovi uuesti.",
     "retry": "Proovi uuesti"
+  },
+  "Validation": {
+    "required": "See väli on kohustuslik.",
+    "emailInvalid": "Sisesta kehtiv e-posti aadress.",
+    "passwordMin": "Kasuta vähemalt 10 märki.",
+    "passwordMax": "Kasuta kuni 128 märki.",
+    "passwordMismatch": "Paroolid ei ühti.",
+    "nameMin": "Sisesta vähemalt 2 märki.",
+    "nameMax": "Kasuta kuni 100 märki.",
+    "phoneInvalid": "Sisesta kehtiv telefoninumber.",
+    "countryRequired": "Vali riik.",
+    "confirmationRequired": "Jätkamiseks palun kinnita."
+  },
+  "Auth": {
+    "login": {
+      "title": "Sisselogimine",
+      "email": "E-post",
+      "password": "Parool",
+      "submit": "Logi sisse",
+      "submitting": "Sisselogimine…",
+      "forgot": "Unustasid parooli?",
+      "noAccount": "Kontot veel pole?",
+      "registerLink": "Loo konto"
+    },
+    "register": {
+      "title": "Loo oma konto",
+      "description": "Salvesta arste ja halda oma vastuvõtte kogu Baltikumis.",
+      "name": "Täisnimi",
+      "email": "E-post",
+      "country": "Elukohariik",
+      "countryHint": "See aitab näidata sobivaid arste ja teenuseid.",
+      "countryPlaceholder": "Vali riik",
+      "password": "Parool",
+      "passwordHint": "Minimaalne pikkus: {count} märki.",
+      "confirmPassword": "Kinnita parool",
+      "submit": "Loo konto",
+      "submitting": "Konto loomine…",
+      "haveAccount": "Konto juba olemas?",
+      "signInLink": "Logi sisse"
+    },
+    "checkEmail": {
+      "title": "Kontrolli oma e-posti",
+      "text": "Kui aadressi saab kasutada, saatsime sulle kinnituslingi. Ava link, et konto aktiveerida.",
+      "hint": "Kiri võib jõuda mõne minutiga. Vaata ka rämpsposti kausta.",
+      "toSignIn": "Mine sisselogimise juurde"
+    },
+    "forgot": {
+      "title": "Lähtesta parool",
+      "text": "Sisesta oma e-post ja saadame lingi uue parooli valimiseks.",
+      "email": "E-post",
+      "submit": "Saada lähtestuslink",
+      "submitting": "Saatmine…",
+      "sent": "Kui selle e-posti jaoks on konto, saatsime lähtestuslingi.",
+      "backToSignIn": "Tagasi sisselogimise juurde"
+    },
+    "reset": {
+      "title": "Vali uus parool",
+      "password": "Uus parool",
+      "passwordHint": "Minimaalne pikkus: {count} märki.",
+      "confirmPassword": "Kinnita uus parool",
+      "submit": "Salvesta uus parool",
+      "submitting": "Salvestamine…",
+      "success": "Parool on muudetud. Nüüd saad sisse logida.",
+      "toSignIn": "Mine sisselogimise juurde",
+      "requestNew": "Telli uus link"
+    },
+    "errors": {
+      "invalidCredentials": "E-post või parool on vale.",
+      "emailNotVerified": "Kinnita esmalt oma e-post. Saatsime sulle uue kinnituslingi.",
+      "tooManyRequests": "Liiga palju katseid. Oota minut ja proovi uuesti.",
+      "accountSuspended": "See konto on peatatud.",
+      "invalidToken": "See link on kehtetu või aegunud.",
+      "invalidPassword": "Praegune parool on vale.",
+      "generic": "Midagi läks valesti. Palun proovi uuesti."
+    }
+  },
+  "Account": {
+    "nav": {
+      "label": "Konto navigatsioon",
+      "overview": "Ülevaade",
+      "appointments": "Minu vastuvõtud",
+      "favorites": "Lemmikarstid",
+      "profile": "Isiklik profiil",
+      "settings": "Seaded"
+    },
+    "overview": {
+      "welcome": "Tere, {name}",
+      "quickSearch": "Leia arst",
+      "upcoming": "Tulevased vastuvõtud",
+      "noUpcoming": "Sul pole vastuvõtte. Veebipõhine broneerimine ei ole veel saadaval.",
+      "saved": "Salvestatud arstid",
+      "seeAllSaved": "Vaata kõiki salvestatud arste",
+      "noSaved": "Sa pole veel ühtegi arsti salvestanud.",
+      "findDoctors": "Leia arst"
+    },
+    "appointments": {
+      "title": "Minu vastuvõtud",
+      "upcoming": "Tulevased",
+      "past": "Varasemad",
+      "empty": "Vastuvõtte veel pole. Veebipõhine broneerimine ei ole veel saadaval.",
+      "policy": "Tühistamise ja ümberplaneerimise reeglid ilmuvad siia, kui broneerimine avatakse."
+    },
+    "favorites": {
+      "title": "Lemmikarstid",
+      "empty": "Sa pole veel ühtegi arsti salvestanud. Vajuta arsti juures südamele, et ta siia salvestada.",
+      "findDoctors": "Leia arst"
+    },
+    "profile": {
+      "title": "Isiklik profiil",
+      "name": "Täisnimi",
+      "email": "E-post",
+      "emailNote": "E-posti aadressi ei saa siin muuta.",
+      "phone": "Telefoninumber (valikuline)",
+      "language": "Eelistatud keel",
+      "country": "Elukohariik",
+      "city": "Eelistatud linn",
+      "notSet": "Määramata",
+      "save": "Salvesta muudatused",
+      "saving": "Salvestamine…",
+      "saved": "Profiil salvestatud.",
+      "failed": "Profiili ei õnnestunud salvestada. Palun proovi uuesti."
+    },
+    "settings": {
+      "title": "Seaded",
+      "password": {
+        "title": "Muuda parooli",
+        "current": "Praegune parool",
+        "new": "Uus parool",
+        "hint": "Minimaalne pikkus: {count} märki.",
+        "confirm": "Kinnita uus parool",
+        "submit": "Muuda parooli",
+        "submitting": "Salvestamine…",
+        "success": "Parool muudetud. Teised seadmed on välja logitud."
+      },
+      "delete": {
+        "title": "Kustuta konto",
+        "text": "Konto kustutamine eemaldab jäädavalt sinu profiili ja salvestatud arstid. Seda ei saa tagasi võtta.",
+        "password": "Kinnita oma parooliga",
+        "confirmation": "Saan aru, et see kustutab minu konto jäädavalt.",
+        "submit": "Kustuta minu konto",
+        "submitting": "Kustutamine…"
+      }
+    }
+  },
+  "Favorites": {
+    "save": "Salvesta: {name}",
+    "remove": "Eemalda {name} salvestatud arstide hulgast",
+    "signInToSave": "Logi sisse, et salvestada: {name}"
+  },
+  "Email": {
+    "verify": {
+      "subject": "Kinnita oma BaltCare'i e-posti aadress",
+      "greeting": "Tere, {name}!",
+      "body": "Ava see link, et kinnitada oma e-posti aadress ja aktiveerida BaltCare'i konto:",
+      "ignore": "Kui sa ei loonud kontot, võid selle kirja ignoreerida."
+    },
+    "reset": {
+      "subject": "Lähtesta oma BaltCare'i parool",
+      "greeting": "Tere, {name}!",
+      "body": "Ava see link, et valida uus parool:",
+      "ignore": "Kui sa seda ei palunud, võid selle kirja ignoreerida. Sinu parool ei muutu."
+    }
   }
 }

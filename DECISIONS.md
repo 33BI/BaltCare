@@ -63,3 +63,27 @@ A `loading.tsx` that calls `getTranslations()` runs before the layout has set th
 ## Clinic map deferred
 
 MapLibre needs a licensed tile provider. Choosing one is a cost and licensing decision, so the clinic profile links to OpenStreetMap until that decision is made.
+
+## Better Auth with a lazy instance
+
+`getAuth()` builds the instance on first use so builds and tooling never need secrets. Additional user fields (`role`, `status`) are declared with `input: false` so clients cannot set them; a test posts a raw sign-up with `role: platform_admin` and checks the result.
+
+## Mailpit and SMTP for email
+
+Development and tests send real SMTP to Mailpit, so the production path (nodemailer over `SMTP_URL`) is exercised and tests read the actual verification and reset links. Production needs a transactional email provider's SMTP credentials; choosing one is a paid-service decision.
+
+## Email is sent fire and forget
+
+Better Auth recommends not awaiting email delivery, to avoid response-time differences that reveal whether an account exists. Failures are currently swallowed. Delivery status tracking arrives with the notification module.
+
+## Forms use POST and shared Zod schemas
+
+Client forms declare `method="post"` so a submit before hydration can never place a password in the URL. The same Zod schema factory runs in the browser with localized messages and again on the server.
+
+## Rate limits in PostgreSQL
+
+Database storage keeps limits consistent across instances without adding Redis. Local E2E runs disable limiting through `AUTH_RATE_LIMIT_ENABLED`; an integration test proves the 429 behavior with it enabled.
+
+## Every page checks the session
+
+`requirePatient()` runs in the account layout and again in each page and action. Pages that touch the session are rendered dynamically.

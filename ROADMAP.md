@@ -34,6 +34,20 @@
 - **Ratings**: shown only from verified reviews (Phase 7); today every profile says there are none.
 - **Content-Security-Policy**: still open, see SECURITY.md.
 
+## Phase 3 acceptance
+
+- Registration, email verification, sign in, sign out, password reset: verified (integration and Playwright, using real SMTP through Mailpit).
+- Sessions: HttpOnly, SameSite=Lax cookies, seven-day expiry with daily refresh; password reset revokes other sessions. Verified by test.
+- Private routes protected and users cannot reach each other's records: verified (anonymous redirects on every account route, favorites isolation between two patients, cascade on account deletion).
+
+### Deferred from Phase 3
+
+- **Google and Apple sign in**: need provider credentials; not implemented, and no buttons are shown.
+- **Appointments in the account**: empty states only, with an honest explanation, until Phase 4.
+- **Notification delivery tracking**: verification and reset emails are sent fire-and-forget; failures are not recorded until the notification module (Phase 7).
+- **Data export**: account deletion exists in settings; the export workflow is not built.
+- **Terms, privacy notice and consent text**: need legal review before they can be written; registration currently has no consent checkbox.
+
 ## Notes for later phases
 
 - The reference designs include video consultations, secure messaging, test results, visit summaries with prescriptions, and stored payment cards. These exceed the approved MVP scope (no clinical data, no card data, no new health-data processing) and need a separate scope and privacy decision before being built.

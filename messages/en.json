@@ -17,7 +17,11 @@
   },
   "Navigation": {
     "doctors": "Find a doctor",
-    "specialties": "Specialties"
+    "specialties": "Specialties",
+    "signIn": "Sign in",
+    "register": "Create account",
+    "account": "My account",
+    "signOut": "Sign out"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -183,5 +187,167 @@
     "title": "Something went wrong",
     "text": "We could not load this page. Please try again.",
     "retry": "Try again"
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "emailInvalid": "Enter a valid email address.",
+    "passwordMin": "Use at least 10 characters.",
+    "passwordMax": "Use at most 128 characters.",
+    "passwordMismatch": "The passwords do not match.",
+    "nameMin": "Enter at least 2 characters.",
+    "nameMax": "Use at most 100 characters.",
+    "phoneInvalid": "Enter a valid phone number.",
+    "countryRequired": "Select a country.",
+    "confirmationRequired": "Please confirm to continue."
+  },
+  "Auth": {
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "registerLink": "Create an account"
+    },
+    "register": {
+      "title": "Create your account",
+      "description": "Save doctors and manage your appointments across the Baltics.",
+      "name": "Full name",
+      "email": "Email",
+      "country": "Country of residence",
+      "countryHint": "This helps us show relevant doctors and services.",
+      "countryPlaceholder": "Select a country",
+      "password": "Password",
+      "passwordHint": "Minimum length: {count} characters.",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "text": "If the address can be used, we have sent you a link to confirm it. Open the link to activate your account.",
+      "hint": "The message can take a few minutes. Check your spam folder too.",
+      "toSignIn": "Go to sign in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we will send you a link to choose a new password.",
+      "email": "Email",
+      "submit": "Send reset link",
+      "submitting": "Sending…",
+      "sent": "If an account exists for this email, we have sent a reset link.",
+      "backToSignIn": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "passwordHint": "Minimum length: {count} characters.",
+      "confirmPassword": "Confirm new password",
+      "submit": "Save new password",
+      "submitting": "Saving…",
+      "success": "Your password has been changed. You can now sign in.",
+      "toSignIn": "Go to sign in",
+      "requestNew": "Request a new link"
+    },
+    "errors": {
+      "invalidCredentials": "The email or password is incorrect.",
+      "emailNotVerified": "Confirm your email first. We have sent you a new confirmation link.",
+      "tooManyRequests": "Too many attempts. Please wait a minute and try again.",
+      "accountSuspended": "This account has been suspended.",
+      "invalidToken": "This link is invalid or has expired.",
+      "invalidPassword": "The current password is incorrect.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "Account": {
+    "nav": {
+      "label": "Account navigation",
+      "overview": "Overview",
+      "appointments": "My appointments",
+      "favorites": "Favorite doctors",
+      "profile": "Personal profile",
+      "settings": "Settings"
+    },
+    "overview": {
+      "welcome": "Welcome, {name}",
+      "quickSearch": "Find a doctor",
+      "upcoming": "Upcoming appointments",
+      "noUpcoming": "You have no appointments. Online booking is not available yet.",
+      "saved": "Saved doctors",
+      "seeAllSaved": "See all saved doctors",
+      "noSaved": "You have not saved any doctors yet.",
+      "findDoctors": "Find a doctor"
+    },
+    "appointments": {
+      "title": "My appointments",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "empty": "No appointments yet. Online booking is not available yet.",
+      "policy": "Cancellation and rescheduling rules will be shown here once booking opens."
+    },
+    "favorites": {
+      "title": "Favorite doctors",
+      "empty": "You have not saved any doctors yet. Use the heart on a doctor to save them here.",
+      "findDoctors": "Find a doctor"
+    },
+    "profile": {
+      "title": "Personal profile",
+      "name": "Full name",
+      "email": "Email",
+      "emailNote": "Your email address cannot be changed here.",
+      "phone": "Phone number (optional)",
+      "language": "Preferred language",
+      "country": "Country of residence",
+      "city": "Preferred city",
+      "notSet": "Not set",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Profile saved.",
+      "failed": "The profile could not be saved. Please try again."
+    },
+    "settings": {
+      "title": "Settings",
+      "password": {
+        "title": "Change password",
+        "current": "Current password",
+        "new": "New password",
+        "hint": "Minimum length: {count} characters.",
+        "confirm": "Confirm new password",
+        "submit": "Change password",
+        "submitting": "Saving…",
+        "success": "Password changed. Your other devices have been signed out."
+      },
+      "delete": {
+        "title": "Delete account",
+        "text": "Deleting your account permanently removes your profile and saved doctors. This cannot be undone.",
+        "password": "Confirm with your password",
+        "confirmation": "I understand that this permanently deletes my account.",
+        "submit": "Delete my account",
+        "submitting": "Deleting…"
+      }
+    }
+  },
+  "Favorites": {
+    "save": "Save {name}",
+    "remove": "Remove {name} from saved doctors",
+    "signInToSave": "Sign in to save {name}"
+  },
+  "Email": {
+    "verify": {
+      "subject": "Confirm your BaltCare email address",
+      "greeting": "Hello {name},",
+      "body": "Open this link to confirm your email address and activate your BaltCare account:",
+      "ignore": "If you did not create an account, you can ignore this message."
+    },
+    "reset": {
+      "subject": "Reset your BaltCare password",
+      "greeting": "Hello {name},",
+      "body": "Open this link to choose a new password:",
+      "ignore": "If you did not ask for this, you can ignore this message. Your password will not change."
+    }
   }
 }

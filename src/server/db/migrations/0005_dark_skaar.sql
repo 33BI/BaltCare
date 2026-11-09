@@ -1,0 +1,2 @@
+ALTER TABLE "user" ADD CONSTRAINT "user_country_supported" CHECK ("user"."country" is null or "user"."country" in ('LV', 'LT', 'EE'));--> statement-breakpoint
+ALTER TABLE "user" ADD CONSTRAINT "user_language_supported" CHECK ("user"."preferred_language" in ('en', 'lv', 'lt', 'et'));

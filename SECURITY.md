@@ -15,6 +15,17 @@ Reference: OWASP ASVS 5. Nothing here is a claim of legal or GDPR compliance; se
 - Public pages expose only public provider fields; repositories return dedicated response types, not table rows.
 - No analytics or third-party requests on public pages; the only external link is the user-initiated OpenStreetMap link, opened with `noopener noreferrer`.
 
+## Account security (Phase 3)
+
+- Passwords: Better Auth (scrypt hashing), 10 to 128 characters, never logged. Sign in requires a verified email.
+- Sessions: random tokens in HttpOnly SameSite=Lax cookies; the Secure flag is applied when the base URL is https. Password reset and password change revoke other sessions.
+- Enumeration: sign in returns one generic error for unknown email or wrong password; password reset and registration responses do not reveal whether an address exists.
+- Rate limits on sign in, sign up, reset and verification resend (database backed).
+- `role` and `status` cannot be set by clients; suspended accounts cannot start sessions.
+- Post-login redirects accept only same-site relative paths.
+- Account deletion requires the password and an explicit confirmation, and cascades to all personal rows.
+- Secrets come only from the environment; production refuses the development secret.
+
 ## Data handling
 
 The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appointment context can still reveal health information, so notification subjects and logs must not contain it. Development uses fictional data only.
@@ -22,18 +33,21 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 ## Checklist for upcoming phases
 
 - Content-Security-Policy with nonces (moved to Phase 8; requires dynamic rendering of every page, which public pages now mostly have).
-- Better Auth with secure cookies, email verification, rate limiting, and stronger authentication for administrators (Phase 3, 6).
+- Stronger authentication for administrators (Phase 6).
 - Server-side authorization on every query and mutation; tenant isolation tests (Phase 5).
 - Audit log for sensitive operations (Phase 6).
 - Dependency audit, backup and restore test, incident response notes (Phase 8).
 
 ## Unresolved risks
 
-- No authentication or rate limiting exists yet because no private functionality exists.
+- No second factor yet; required for administrators before Phase 6.
+- Email failures are not recorded or retried (see DECISIONS.md).
+- Consent, terms and privacy notice pages do not exist; they need legal review.
+- The session cookie is only Secure when the configured base URL is https; production must use https.
 - Content-Security-Policy is not set yet.
 - `pnpm audit` reports two moderate advisories in development-only tooling (esbuild via drizzle-kit, minimatch via ESLint). Neither is part of the production bundle; re-check when upstream releases patched versions.
 - Local PostgreSQL credentials in `docker-compose.yml` are for development only and must never be reused elsewhere.
 
 ## Needs legal or privacy review
 
-Lawful basis and special-category health data handling, data processing agreements with clinics, retention periods, cross-border data transfers between the three countries, account deletion and export workflows, and consent wording.
+Consent and privacy notice wording at registration, lawful basis and special-category health data handling, data processing agreements with clinics, retention periods, cross-border data transfers between the three countries, account deletion and export workflows, and consent wording.

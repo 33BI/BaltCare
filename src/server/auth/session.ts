@@ -1,0 +1,53 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import type { Locale } from "@/i18n/routing";
+import type { CountryCode } from "@/lib/countries";
+import { getAuth } from "./auth";
+
+export type CurrentUser = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: "patient" | "doctor" | "clinic_admin" | "platform_admin";
+  preferredLanguage: Locale;
+  country: CountryCode | null;
+};
+
+const roles = ["patient", "doctor", "clinic_admin", "platform_admin"] as const;
+const locales = ["en", "lv", "lt", "et"] as const;
+const countries = ["LV", "LT", "EE"] as const;
+
+function pick<Value extends string>(options: readonly Value[], value: unknown): Value | undefined {
+  return options.find((option) => option === value);
+}
+
+export async function getCurrentUser(): Promise<CurrentUser | null> {
+  const result = await getAuth().api.getSession({ headers: await headers() });
+  if (!result || result.user.status === "suspended") {
+    return null;
+  }
+  const { user } = result;
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: typeof user.phone === "string" ? user.phone : null,
+    role: pick(roles, user.role) ?? "patient",
+    preferredLanguage: pick(locales, user.preferredLanguage) ?? "en",
+    country: pick(countries, user.country) ?? null,
+  };
+}
+
+export function redirectToLogin(locale: Locale): never {
+  redirect(`/${locale}/login`);
+}
+
+export async function requirePatient(locale: Locale): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user || user.role !== "patient") {
+    return redirectToLogin(locale);
+  }
+  return user;
+}

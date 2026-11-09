@@ -24,7 +24,7 @@ tests/                 unit, integration, e2e.
 - Feature services hold business rules and depend on repository functions, not on SQL.
 - Repositories are the only code that touches Drizzle. Public response types are separate from table types so private columns cannot leak.
 - All untrusted input is parsed with Zod at the boundary (server actions, route handlers, search params).
-- Server Components by default; Client Components only where interaction requires them: the route error boundary, the language switcher and the filter form.
+- Server Components by default; Client Components only where interaction requires them: forms, the account navigation, the language switcher, sign out and the route error boundary.
 
 ## Internationalization
 
@@ -44,11 +44,20 @@ Request → proxy (locale) → Server Component → next-intl messages → HTML.
 
 ## Authentication and authorization
 
-Planned for Phase 3 with Better Auth. Rules fixed now: roles are resolved server-side from the session, every query and mutation checks identity and resource scope, and the client never supplies a role.
+Better Auth (`src/server/auth/auth.ts`, created lazily so builds need no environment) with the Drizzle adapter and Next.js cookie handling, mounted at `/api/auth/*`.
+
+- Email and password only. Verification is required before sign in; verification and reset emails go through `server/email` (nodemailer over SMTP, localized from the user's preferred language).
+- `user` carries `role`, `status`, `phone`, `preferredLanguage`, `country`. `role` and `status` are not client-writable. A suspended account cannot create a session.
+- A `patient_profile` row is created with every user. Favorites reference the patient profile; deleting a user cascades to sessions, accounts, the profile and favorites.
+- Rate limiting is stored in PostgreSQL (`rate_limit`), with tighter limits on sign in, sign up, password reset and verification resend.
+- Authorization is server side only. `getCurrentUser()` reads the session cookie and the database on every request; `requirePatient()` is called by the account layout and by every account page and server action, because layouts alone do not protect nested navigations.
+- Client forms (React Hook Form and Zod, localized messages) call Better Auth or a server action; schemas are shared and re-validated on the server. Post-login redirects accept only same-site relative paths (`safeRedirectPath`).
 
 ## Database design
 
-Reference data: `country` (check-constrained to LV, LT, EE, with IANA time zone), `city` (unique per country slug, coordinate range checks) and `specialty` (localized names as JSONB). Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_language` and `service` (price in integer cents, EUR only, one row per clinic, doctor, specialty and consultation type). Verification status is an enum; rejected providers are never shown.
+Reference data: `country` (check-constrained to LV, LT, EE, with IANA time zone), `city` (unique per country slug, coordinate range checks) and `specialty` (localized names as JSONB). Accounts: Better Auth tables (`user`, `session`, `account`, `verification`, `rate_limit`) plus `patient_profile` and `favorite`.
+
+Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_language` and `service` (price in integer cents, EUR only, one row per clinic, doctor, specialty and consultation type). Verification status is an enum; rejected providers are never shown.
 
 Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 

@@ -2,13 +2,25 @@ import { MapPin } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { FavoriteButton } from "@/features/patients/components/favorite-button";
 import { Link } from "@/i18n/navigation";
 import { formatEuroCents } from "@/lib/money";
 import { DoctorAvatar } from "./doctor-avatar";
 import { ProviderBadges } from "./provider-badges";
 import type { DoctorSummary } from "../types";
 
-export async function DoctorCard({ doctor }: { doctor: DoctorSummary }) {
+export type FavoriteState = {
+  isSignedIn: boolean;
+  isFavorite: boolean;
+  returnPath: string;
+};
+
+type DoctorCardProps = {
+  doctor: DoctorSummary;
+  favorite: FavoriteState;
+};
+
+export async function DoctorCard({ doctor, favorite }: DoctorCardProps) {
   const [locale, common, search] = await Promise.all([
     getLocale(),
     getTranslations("Common"),
@@ -55,6 +67,13 @@ export async function DoctorCard({ doctor }: { doctor: DoctorSummary }) {
         <p className="text-sm text-ink-muted">{search("noAvailability")}</p>
       </div>
       <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
+        <FavoriteButton
+          doctorSlug={doctor.slug}
+          doctorName={doctor.displayName}
+          isSignedIn={favorite.isSignedIn}
+          isFavorite={favorite.isFavorite}
+          returnPath={favorite.returnPath}
+        />
         <p className="text-xl font-semibold text-navy">
           {common("from", { price: formatEuroCents(doctor.fromPriceCents, locale) })}
         </p>

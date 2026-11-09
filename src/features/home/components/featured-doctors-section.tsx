@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { PageContainer } from "@/components/shared/page-container";
 import { DoctorCard } from "@/features/doctors/components/doctor-card";
 import { searchDoctors } from "@/features/doctors/doctor-search-repository";
+import { getFavoriteContext } from "@/features/patients/favorite-context";
 import { parseSearchCriteria } from "@/features/search/search-criteria";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -9,10 +10,11 @@ import type { Locale } from "@/i18n/routing";
 const featuredCount = 4;
 
 export async function FeaturedDoctorsSection({ locale }: { locale: Locale }) {
-  const [result, home, common] = await Promise.all([
+  const [result, home, common, favorites] = await Promise.all([
     searchDoctors(parseSearchCriteria({}), locale, featuredCount),
     getTranslations("Home"),
     getTranslations("Common"),
+    getFavoriteContext(),
   ]);
 
   if (result.items.length === 0) {
@@ -38,7 +40,14 @@ export async function FeaturedDoctorsSection({ locale }: { locale: Locale }) {
         <ul className="grid gap-4 lg:grid-cols-2">
           {result.items.map((doctor) => (
             <li key={doctor.slug}>
-              <DoctorCard doctor={doctor} />
+              <DoctorCard
+                doctor={doctor}
+                favorite={{
+                  isSignedIn: favorites.isSignedIn,
+                  isFavorite: favorites.favoriteSlugs.has(doctor.slug),
+                  returnPath: "/",
+                }}
+              />
             </li>
           ))}
         </ul>

@@ -13,6 +13,7 @@ import {
   toQueryString,
   type RawSearchParams,
 } from "@/features/search/search-criteria";
+import { getFavoriteContext } from "@/features/patients/favorite-context";
 import { listCities, listSpecialties } from "@/features/specialties/specialty-repository";
 import { Link, redirect } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
@@ -39,12 +40,13 @@ export default async function DoctorsPage({ params, searchParams }: DoctorsPageP
   const criteria = parseSearchCriteria(await searchParams);
   const locale = await resolveLocale(params);
 
-  const [result, specialties, cities, t, common] = await Promise.all([
+  const [result, specialties, cities, t, common, favorites] = await Promise.all([
     searchDoctors(criteria, locale, searchPageSize),
     listSpecialties(locale),
     listCities(),
     getTranslations("Search"),
     getTranslations("Common"),
+    getFavoriteContext(),
   ]);
 
   if (result.items.length === 0 && criteria.page > 1) {
@@ -52,6 +54,8 @@ export default async function DoctorsPage({ params, searchParams }: DoctorsPageP
   }
 
   const totalPages = Math.ceil(result.total / searchPageSize);
+  const query = toQueryString(criteria);
+  const returnPath = query === "" ? "/doctors" : `/doctors?${query}`;
   const showsDemoProfiles = result.items.some((doctor) => doctor.isDemo);
 
   return (
@@ -90,7 +94,14 @@ export default async function DoctorsPage({ params, searchParams }: DoctorsPageP
             <ul className="space-y-4">
               {result.items.map((doctor) => (
                 <li key={doctor.slug}>
-                  <DoctorCard doctor={doctor} />
+                  <DoctorCard
+                    doctor={doctor}
+                    favorite={{
+                      isSignedIn: favorites.isSignedIn,
+                      isFavorite: favorites.favoriteSlugs.has(doctor.slug),
+                      returnPath: returnPath,
+                    }}
+                  />
                 </li>
               ))}
             </ul>

@@ -118,34 +118,17 @@ function buildOrdering(criteria: SearchCriteria): SQL[] {
   return [verifiedFirst, byName];
 }
 
-export async function searchDoctors(
-  criteria: SearchCriteria,
+type RankedDoctor = { id: string; fromPriceCents: number };
+
+async function hydrateSummaries(
+  ranked: RankedDoctor[],
   locale: Locale,
-  pageSize: number,
-): Promise<DoctorSearchResult> {
-  const database = getDatabase();
-
-  const ranked = await database
-    .select({
-      id: doctors.id,
-      fromPriceCents: sql<number>`min(${services.priceCents})`.mapWith(Number),
-      total: sql<number>`count(*) over()`.mapWith(Number),
-    })
-    .from(doctors)
-    .innerJoin(services, eq(services.doctorId, doctors.id))
-    .innerJoin(specialties, eq(specialties.id, services.specialtyId))
-    .innerJoin(clinics, eq(clinics.id, services.clinicId))
-    .innerJoin(cities, eq(cities.id, clinics.cityId))
-    .where(and(...buildConditions(criteria)))
-    .groupBy(doctors.id)
-    .orderBy(...buildOrdering(criteria))
-    .limit(pageSize)
-    .offset((criteria.page - 1) * pageSize);
-
+  criteria: SearchCriteria,
+): Promise<DoctorSummary[]> {
   if (ranked.length === 0) {
-    return { items: [], total: 0 };
+    return [];
   }
-
+  const database = getDatabase();
   const ids = ranked.map((row) => row.id);
   const [doctorRows, specialtyRows, languageRows, offeringRows] = await Promise.all([
     database.select().from(doctors).where(inArray(doctors.id, ids)),
@@ -213,5 +196,54 @@ export async function searchDoctors(
     ];
   });
 
+  return items;
+}
+
+export async function searchDoctors(
+  criteria: SearchCriteria,
+  locale: Locale,
+  pageSize: number,
+): Promise<DoctorSearchResult> {
+  const database = getDatabase();
+
+  const ranked = await database
+    .select({
+      id: doctors.id,
+      fromPriceCents: sql<number>`min(${services.priceCents})`.mapWith(Number),
+      total: sql<number>`count(*) over()`.mapWith(Number),
+    })
+    .from(doctors)
+    .innerJoin(services, eq(services.doctorId, doctors.id))
+    .innerJoin(specialties, eq(specialties.id, services.specialtyId))
+    .innerJoin(clinics, eq(clinics.id, services.clinicId))
+    .innerJoin(cities, eq(cities.id, clinics.cityId))
+    .where(and(...buildConditions(criteria)))
+    .groupBy(doctors.id)
+    .orderBy(...buildOrdering(criteria))
+    .limit(pageSize)
+    .offset((criteria.page - 1) * pageSize);
+
+  const items = await hydrateSummaries(ranked, locale, criteria);
+
   return { items, total: ranked[0]?.total ?? 0 };
+}
+
+export async function getDoctorSummariesByIds(
+  ids: string[],
+  locale: Locale,
+): Promise<DoctorSummary[]> {
+  if (ids.length === 0) {
+    return [];
+  }
+  const prices = await getDatabase()
+    .select({
+      id: services.doctorId,
+      fromPriceCents: sql<number>`min(${services.priceCents})`.mapWith(Number),
+    })
+    .from(services)
+    .where(and(inArray(services.doctorId, ids), eq(services.isActive, true)))
+    .groupBy(services.doctorId);
+  const ordered = ids.flatMap((id) => prices.filter((price) => price.id === id));
+
+  return hydrateSummaries(ordered, locale, { sort: "relevance", page: 1 });
 }

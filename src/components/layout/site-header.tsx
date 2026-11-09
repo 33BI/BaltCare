@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/features/localization/components/language-switcher";
 import { Link } from "@/i18n/navigation";
+import { AuthNav } from "./auth-nav";
 import { Logo } from "./logo";
 import { PageContainer } from "../shared/page-container";
 
@@ -38,9 +39,14 @@ export async function SiteHeader() {
             </li>
           </ul>
         </nav>
-        <Suspense fallback={null}>
-          <LanguageSwitcher />
-        </Suspense>
+        <div className="flex flex-wrap items-center gap-3">
+          <Suspense fallback={null}>
+            <AuthNav />
+          </Suspense>
+          <Suspense fallback={null}>
+            <LanguageSwitcher />
+          </Suspense>
+        </div>
       </PageContainer>
     </header>
   );

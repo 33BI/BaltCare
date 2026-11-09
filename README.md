@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 2 (Public discovery) complete.** Home, specialties, doctor search, doctor and clinic profiles work against demo data. Accounts, booking and online availability are not implemented yet. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 3 (Accounts) complete.** Public discovery plus registration with email verification, sign in, password reset, a patient account area and favorites work. Booking and online availability are not implemented yet. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -23,14 +23,18 @@ pnpm dev
 
 The app is served at `http://localhost:3000` and redirects to `/en`. Locales: `en`, `lv`, `lt`, `et`.
 
-PostgreSQL is published on host port **5433** to avoid clashing with a native PostgreSQL on 5432.
+`pnpm db:up` starts PostgreSQL and Mailpit. PostgreSQL is published on host port **5433** to avoid clashing with a native PostgreSQL on 5432. Mailpit catches all outgoing email: SMTP on 1025, inbox at http://localhost:8025 (verification and password reset links appear there).
 
 ## Environment
 
-| Variable              | Purpose                                        |
-| --------------------- | ---------------------------------------------- |
-| `DATABASE_URL`        | PostgreSQL connection string                   |
-| `NEXT_PUBLIC_APP_URL` | Public base URL used for metadata and hreflang |
+| Variable                  | Purpose                                                           |
+| ------------------------- | ----------------------------------------------------------------- |
+| `DATABASE_URL`            | PostgreSQL connection string                                      |
+| `NEXT_PUBLIC_APP_URL`     | Public base URL; also the Better Auth base URL and trusted origin |
+| `BETTER_AUTH_SECRET`      | At least 32 random characters (`openssl rand -base64 32`)         |
+| `SMTP_URL`                | SMTP connection, for example `smtp://127.0.0.1:1025` for Mailpit  |
+| `EMAIL_FROM`              | Sender address                                                    |
+| `AUTH_RATE_LIMIT_ENABLED` | `true` by default; E2E runs disable it                            |
 
 Variables are validated with Zod in `src/lib/env.ts`. Never commit `.env.local`.
 
@@ -56,7 +60,7 @@ Variables are validated with Zod in `src/lib/env.ts`. Never commit `.env.local`.
 | `pnpm test:e2e`                     | Playwright (needs a prior build) |
 | `pnpm db:up` / `pnpm db:down`       | Start or stop local PostgreSQL   |
 
-Integration tests need the local database running and migrated. E2E tests run against `next start` on port 3100, so run `pnpm build` first and `pnpm exec playwright install chromium` once.
+Integration tests need PostgreSQL and Mailpit running and the database migrated. E2E tests run against `next start` on port 3100, so run `pnpm build` first and `pnpm exec playwright install chromium` once.
 
 ## Deployment
 
