@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PageContainer } from "@/components/shared/page-container";
 import { CountryFlag } from "@/components/shared/country-flag";
+import { WaveBands } from "@/components/layout/wallpaper";
 import { Button } from "@/components/ui/button";
 import { HomeSearchForm } from "@/features/search/components/home-search-form";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +17,13 @@ export async function HeroSection() {
   ]);
 
   return (
-    <section className="relative overflow-hidden border-b border-line bg-linear-to-b from-surface to-sky">
+    <section className="relative overflow-hidden border-b border-line bg-transparent">
+      <div
+        aria-hidden="true"
+        className="hero-waves pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <WaveBands />
+      </div>
       <PageContainer className="relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         <div className="space-y-8">
           <div className="anim-rise max-w-2xl space-y-4">

@@ -1,3 +1,20 @@
+const wavePath =
+  "M0 80c120-60 240-60 360 0s240 60 360 0 240-60 360 0 240 60 360 0 240-60 360 0 240 60 360 0 240-60 360 0V200H0z";
+
+export function WaveBands() {
+  return (
+    <>
+      {(["wave-back", "wave-mid", "wave-front"] as const).map((layer) => (
+        <div key={layer} className={`wave-band ${layer}`}>
+          <svg viewBox="0 0 2160 200" preserveAspectRatio="none" className="wave-svg">
+            <path d={wavePath} fill="currentColor" />
+          </svg>
+        </div>
+      ))}
+    </>
+  );
+}
+
 export function Wallpaper() {
   return (
     <div
@@ -8,6 +25,7 @@ export function Wallpaper() {
       <div className="aurora aurora-a" />
       <div className="aurora aurora-b" />
       <div className="aurora aurora-c" />
+      <WaveBands />
     </div>
   );
 }

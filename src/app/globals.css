@@ -898,3 +898,209 @@ body {
     animation: heart-pop 0.35s ease;
   }
 }
+
+.wave-band {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 34vh;
+  overflow: hidden;
+}
+
+.wave-svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+}
+
+.wave-back {
+  height: 38vh;
+  color: rgb(0 163 152 / 0.1);
+}
+
+.wave-mid {
+  height: 30vh;
+  color: rgb(7 59 86 / 0.07);
+}
+
+.wave-front {
+  height: 22vh;
+  color: rgb(0 143 134 / 0.1);
+}
+
+@keyframes wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave-back .wave-svg {
+    animation: wave-slide 38s linear infinite;
+  }
+
+  .wave-mid .wave-svg {
+    animation: wave-slide 26s linear infinite reverse;
+  }
+
+  .wave-front .wave-svg {
+    animation: wave-slide 18s linear infinite;
+  }
+}
+
+[data-contrast="high"] .wave-band {
+  display: none;
+}
+
+.hero-waves .wave-band {
+  height: 55%;
+}
+
+.hero-waves .wave-back {
+  height: 62%;
+  color: rgb(0 163 152 / 0.16);
+}
+
+.hero-waves .wave-mid {
+  height: 46%;
+  color: rgb(7 59 86 / 0.1);
+}
+
+.hero-waves .wave-front {
+  height: 30%;
+  color: rgb(0 143 134 / 0.16);
+}
+
+@keyframes reveal-left {
+  from {
+    transform: translateX(-36px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    transform: translateX(36px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes underline-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes icon-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(0 143 134 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(0 143 134 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main section:nth-of-type(3n + 1) li.scroll-rise,
+    main section:nth-of-type(3n + 1) .scroll-rise:not(h2) {
+      animation-name: reveal-left;
+    }
+
+    main section:nth-of-type(3n + 2) .scroll-rise:not(h2) {
+      animation-name: reveal-zoom;
+    }
+
+    main section:nth-of-type(3n) .scroll-rise:not(h2) {
+      animation-name: reveal-right;
+    }
+
+    main h2 {
+      position: relative;
+    }
+
+    main section > h2::after,
+    main section > div > h2::after {
+      content: "";
+      display: block;
+      width: 3.5rem;
+      height: 4px;
+      margin-top: 0.6rem;
+      border-radius: 999px;
+      background: var(--brand-gradient);
+      transform-origin: left;
+      animation: underline-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+
+  .tone-0:hover svg,
+  .tone-1:hover svg,
+  .tone-2:hover svg,
+  .tone-3:hover svg,
+  .tone-4:hover svg,
+  .tone-5:hover svg,
+  .tone-6:hover svg,
+  .tone-7:hover svg,
+  .tone-8:hover svg {
+    animation: icon-bob 0.9s ease-in-out infinite;
+  }
+
+  footer a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.3s ease;
+  }
+
+  footer a:hover,
+  footer a:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  main img,
+  main svg.doctor-portrait {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  main a:hover > svg.doctor-portrait,
+  main a:hover img {
+    transform: scale(1.05);
+  }
+
+  .anim-pulse-ring-soft {
+    animation: badge-pulse 2.6s ease-out infinite;
+  }
+}

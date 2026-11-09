@@ -36,7 +36,12 @@ export function DoctorPortrait({ name }: { name: string }) {
   const gradientId = `portrait-${seed}`;
 
   return (
-    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" className="size-full">
+    <svg
+      viewBox="0 0 120 120"
+      aria-hidden="true"
+      focusable="false"
+      className="doctor-portrait size-full"
+    >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={from} />
