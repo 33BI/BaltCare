@@ -38,7 +38,7 @@ export default async function AdminInsurersPage({ params }: InsurersProps) {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("adminTitle")}</h2>
+      <h2 className="font-semibold text-navy">{t("adminTitle")}</h2>
       <p className="max-w-2xl text-ink-muted">{t("adminText")}</p>
       <section
         aria-labelledby="add-insurer-heading"

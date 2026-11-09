@@ -43,9 +43,9 @@ export default async function ProfessionalsPage({ params }: ProfessionalsPagePro
 
   return (
     <PageContainer className="space-y-12 py-8 lg:py-12">
-      <header className="gradient-brand relative overflow-hidden rounded-3xl p-8 text-white shadow-pop sm:p-12">
+      <header className="gradient-brand gradient-live relative overflow-hidden rounded-3xl p-8 text-white shadow-pop sm:p-12">
         <div className="relative max-w-2xl space-y-4">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h1>
+          <h1 className="font-semibold tracking-tight">{t("title")}</h1>
           <p className="text-lg text-white/90">{t("text")}</p>
           <p className="text-sm font-semibold text-on-dark">{t("status")}</p>
           <Button asChild variant="secondary" className="mt-2">
@@ -55,10 +55,7 @@ export default async function ProfessionalsPage({ params }: ProfessionalsPagePro
       </header>
 
       <section aria-labelledby="benefits-heading" className="space-y-6">
-        <h2
-          id="benefits-heading"
-          className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl"
-        >
+        <h2 id="benefits-heading" className="font-semibold tracking-tight text-navy">
           {t("benefitsHeading")}
         </h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -78,10 +75,7 @@ export default async function ProfessionalsPage({ params }: ProfessionalsPagePro
       </section>
 
       <section aria-labelledby="join-heading" className="space-y-6">
-        <h2
-          id="join-heading"
-          className="text-2xl font-semibold tracking-tight text-navy sm:text-3xl"
-        >
+        <h2 id="join-heading" className="font-semibold tracking-tight text-navy">
           {t("joinHeading")}
         </h2>
         <ol className="grid gap-5 md:grid-cols-3">

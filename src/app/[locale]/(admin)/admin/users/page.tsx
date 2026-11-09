@@ -57,7 +57,7 @@ export default async function AdminUsersPage({ params, searchParams }: UsersProp
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <form method="get" role="search" className="flex flex-wrap items-end gap-3">
         <div className="min-w-0 flex-1">
           <label htmlFor="user-search" className="mb-1 block text-sm font-semibold text-ink">

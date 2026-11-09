@@ -27,7 +27,7 @@ export default async function FavoritesPage({ params }: FavoritesPageProps) {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       {favorites.length === 0 ? (
         <div className="space-y-3 rounded-card border border-line bg-surface p-5 shadow-card">
           <p className="text-ink-muted">{t("empty")}</p>

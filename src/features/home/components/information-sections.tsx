@@ -34,10 +34,7 @@ export async function HowItWorksSection() {
   return (
     <section aria-labelledby="how-heading" className="py-16">
       <PageContainer className="space-y-10">
-        <h2
-          id="how-heading"
-          className="scroll-rise text-3xl font-semibold tracking-tight text-navy"
-        >
+        <h2 id="how-heading" className="scroll-rise font-semibold tracking-tight text-navy">
           {t("howHeading")}
         </h2>
         <ol className="grid gap-6 md:grid-cols-3">
@@ -86,10 +83,7 @@ export async function WhyBaltCareSection() {
   return (
     <section aria-labelledby="why-heading" className="py-16">
       <PageContainer className="space-y-8">
-        <h2
-          id="why-heading"
-          className="scroll-rise text-3xl font-semibold tracking-tight text-navy"
-        >
+        <h2 id="why-heading" className="scroll-rise font-semibold tracking-tight text-navy">
           {t("whyHeading")}
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -135,7 +129,7 @@ export async function ClinicPartnershipSection() {
             />
           </svg>
           <div className="relative space-y-3">
-            <h2 id="clinics-heading" className="text-3xl font-semibold tracking-tight">
+            <h2 id="clinics-heading" className="font-semibold tracking-tight">
               {t("clinicsHeading")}
             </h2>
             <p className="max-w-2xl text-white/90">{t("clinicsText")}</p>

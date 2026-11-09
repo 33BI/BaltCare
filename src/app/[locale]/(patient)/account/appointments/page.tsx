@@ -62,7 +62,7 @@ export default async function AppointmentsPage({ params }: AppointmentsPageProps
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <AppointmentSection
         id="upcoming-heading"
         title={t("upcoming")}

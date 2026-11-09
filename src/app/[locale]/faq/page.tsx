@@ -50,9 +50,7 @@ export default async function FaqPage({ params }: FaqPageProps) {
   return (
     <PageContainer className="space-y-10 py-8 lg:py-12">
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {t("title")}
-        </h1>
+        <h1 className="font-semibold tracking-tight text-navy">{t("title")}</h1>
         <p className="text-lg text-ink-muted">{t("text")}</p>
       </header>
 
@@ -84,9 +82,9 @@ export default async function FaqPage({ params }: FaqPageProps) {
 
         <aside
           aria-labelledby="faq-help-heading"
-          className="gradient-brand space-y-4 rounded-3xl p-6 text-white shadow-pop lg:sticky lg:top-24"
+          className="gradient-brand gradient-live space-y-4 rounded-3xl p-6 text-white shadow-pop lg:sticky lg:top-24"
         >
-          <h2 id="faq-help-heading" className="text-2xl font-semibold">
+          <h2 id="faq-help-heading" className="font-semibold">
             {t("stillNeedHelp")}
           </h2>
           <p className="text-white/90">{help("chat.talkTitle")}</p>

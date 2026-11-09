@@ -41,7 +41,7 @@ export default async function AdminDoctorsPage({ params, searchParams }: Doctors
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("doctorsTitle")}</h2>
+      <h2 className="font-semibold text-navy">{t("doctorsTitle")}</h2>
       <p className="text-sm text-ink-muted">{t("rejectedHint")}</p>
       <ScopeTabs
         label={t("scopeLabel")}

@@ -28,7 +28,7 @@ export default async function SettingsPage({ params }: SettingsPageProps) {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <section aria-labelledby="notifications-heading" className="space-y-3">
         <h2 id="notifications-heading" className="text-xl font-semibold text-navy">
           {notifications("title")}

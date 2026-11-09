@@ -21,7 +21,19 @@ export async function HeroSection() {
         <div className="space-y-8">
           <div className="anim-rise max-w-2xl space-y-4">
             <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-navy sm:text-5xl lg:text-[3.4rem]">
-              {home("title")}
+              {home("title")
+                .split(" ")
+                .map((word, index, words) => (
+                  <span key={`${word}-${index}`}>
+                    <span
+                      className="word-rise"
+                      style={{ "--delay": `${index * 90}ms` } as React.CSSProperties}
+                    >
+                      {word}
+                    </span>
+                    {index < words.length - 1 ? " " : null}
+                  </span>
+                ))}
             </h1>
             <p className="max-w-xl text-lg text-ink-muted">{home("text")}</p>
           </div>

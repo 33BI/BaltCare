@@ -33,7 +33,7 @@ export default async function AccountOverviewPage({ params }: AccountPageProps) 
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-navy">{t("welcome", { name: user.name })}</h1>
+      <h1 className="font-semibold text-navy">{t("welcome", { name: user.name })}</h1>
 
       <section aria-labelledby="quick-search-heading" className="space-y-3">
         <h2 id="quick-search-heading" className="text-xl font-semibold text-navy">

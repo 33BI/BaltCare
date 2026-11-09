@@ -48,7 +48,8 @@
       "allDoctors": "All doctors",
       "soonest": "Soonest available",
       "doctors": "Doctors"
-    }
+    },
+    "home": "Home"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -231,7 +232,8 @@
     "ctaAction": "Browse providers",
     "contactLink": "Contact us",
     "clinicDirectory": "Clinic directory",
-    "help": "Help and FAQ"
+    "help": "Help and FAQ",
+    "careers": "Careers"
   },
   "NotFound": {
     "title": "Page not found",
@@ -472,7 +474,12 @@
       "times": "Available times",
       "timeZone": "Times are shown in clinic time ({zone}).",
       "service": "Service",
-      "noServices": "This doctor has no bookable services yet."
+      "noServices": "This doctor has no bookable services yet.",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "moreDates": "Show {count} more dates",
+      "fewerDates": "Show fewer dates"
     },
     "review": {
       "title": "Review your appointment",
@@ -1213,6 +1220,76 @@
       "talkTitle": "Talk to a person",
       "email": "Email support",
       "call": "Call support"
+    }
+  },
+  "Appearance": {
+    "button": "Appearance",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match my device",
+    "contrast": "High contrast"
+  },
+  "Careers": {
+    "title": "Build healthcare access for the Baltics",
+    "text": "Join a small, focused team making it easy to find and book care in Latvia, Lithuania and Estonia.",
+    "viewRoles": "View open roles",
+    "valuesHeading": "How we work",
+    "values": {
+      "patients": {
+        "title": "Patients first",
+        "text": "Every decision starts with what makes booking care simpler and fairer for people."
+      },
+      "privacy": {
+        "title": "Privacy by default",
+        "text": "We never store diagnoses or clinical notes, and we treat data minimisation as a feature."
+      },
+      "region": {
+        "title": "Built for the region",
+        "text": "Four languages, three countries and the real rules of each healthcare system."
+      },
+      "craft": {
+        "title": "Care in the craft",
+        "text": "Accessible, fast and tested. We ship small, measure and improve."
+      }
+    },
+    "rolesHeading": "Open roles",
+    "rolesNote": "These are example roles used while BaltCare is being built. Hiring has not started, but you can still send us your details.",
+    "fullTime": "Full time",
+    "apply": "Apply by email",
+    "general": "Do not see your role? Send a general application to",
+    "roles": {
+      "engineer": {
+        "title": "Full-stack engineer",
+        "team": "Product and engineering"
+      },
+      "designer": {
+        "title": "Product designer",
+        "team": "Design"
+      },
+      "support": {
+        "title": "Customer support specialist",
+        "team": "Patient and clinic support"
+      },
+      "partnerships": {
+        "title": "Clinic partnerships manager",
+        "team": "Growth"
+      }
+    },
+    "processHeading": "How hiring works",
+    "steps": {
+      "one": {
+        "title": "Send your details",
+        "text": "Email us a short note and your CV or portfolio."
+      },
+      "two": {
+        "title": "Conversation",
+        "text": "A relaxed chat about your experience and what you want to build."
+      },
+      "three": {
+        "title": "Practical task and offer",
+        "text": "A small, paid-for-time task, then a clear decision from us."
+      }
     }
   }
 }

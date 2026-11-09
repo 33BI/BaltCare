@@ -31,7 +31,7 @@ export default async function ClinicInsurancePage({ params }: InsuranceProps) {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("pageTitle")}</h2>
+      <h2 className="font-semibold text-navy">{t("pageTitle")}</h2>
       <p className="max-w-2xl text-ink-muted">{t("pageText")}</p>
       <p className="max-w-2xl text-sm text-ink-muted">{t("disclaimer")}</p>
       {insurers.length === 0 ? (

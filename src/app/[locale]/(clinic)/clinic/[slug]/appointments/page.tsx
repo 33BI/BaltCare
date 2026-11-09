@@ -42,7 +42,7 @@ export default async function ClinicAppointmentsPage({ params, searchParams }: A
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <nav aria-label={t("scopeLabel")}>
         <ul className="flex gap-2">
           {tabs.map((tab) => (

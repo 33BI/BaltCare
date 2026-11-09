@@ -50,7 +50,7 @@ export default async function ClinicServicesPage({ params }: ServicesProps) {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <section
         aria-labelledby="add-service-heading"
         className="space-y-3 rounded-card border border-line bg-surface p-5 shadow-card"

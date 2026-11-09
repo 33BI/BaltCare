@@ -37,7 +37,7 @@ export default async function AdminReviewsPage({ params, searchParams }: Reviews
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <ScopeTabs
         label={t("scopeLabel")}
         basePath="/admin/reviews"

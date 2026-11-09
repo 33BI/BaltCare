@@ -31,10 +31,14 @@ export async function SiteFooter() {
       </svg>
       <div className="relative mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:grid-cols-[1.7fr_1fr_1fr_1fr_1fr] lg:gap-8 lg:px-8">
         <div className="space-y-3 md:col-span-3 lg:col-span-1">
-          <p className="flex items-center gap-3 text-xl font-semibold">
+          <Link
+            href="/"
+            aria-label={brand("name")}
+            className="press inline-flex items-center gap-3 text-xl font-semibold"
+          >
             <LogoMark className="size-10" />
             {brand("name")}
-          </p>
+          </Link>
           <p className="text-sm text-white/80">{brand("tagline")}</p>
           <p className="max-w-prose pt-2 text-sm text-white/80">{footer("disclaimer")}</p>
           <p className="text-sm font-semibold text-on-dark">{footer("emergency")}</p>
@@ -71,6 +75,11 @@ export async function SiteFooter() {
             <li>
               <Link href="/faq" className={linkClassName}>
                 {footer("help")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/careers" className={linkClassName}>
+                {footer("careers")}
               </Link>
             </li>
             <li>

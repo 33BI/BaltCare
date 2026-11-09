@@ -1,7 +1,8 @@
-import { GeistSans } from "geist/font/sans";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout/page-shell";
@@ -15,6 +16,19 @@ type LocaleLayoutProps = {
   children: ReactNode;
   params: Promise<{ locale: string }>;
 };
+
+const body = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const display = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   themeColor: "#073b56",
@@ -53,10 +67,20 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
   setRequestLocale(locale);
+  const jar = await cookies();
+  const themeValue = jar.get("theme")?.value;
+  const theme = themeValue === "light" || themeValue === "dark" ? themeValue : "system";
+  const contrast = jar.get("contrast")?.value === "high" ? "high" : "normal";
   const toast = await getTranslations("Toast");
 
   return (
-    <html lang={locale} className={GeistSans.variable}>
+    <html
+      lang={locale}
+      className={`${body.variable} ${display.variable}`}
+      data-theme={theme}
+      data-contrast={contrast}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <ToastProvider dismissLabel={toast("dismiss")}>

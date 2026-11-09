@@ -34,7 +34,7 @@ export default async function AdminOverviewPage({ params }: OverviewProps) {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{nav("overview")}</h2>
+      <h2 className="font-semibold text-navy">{nav("overview")}</h2>
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {stats.map((stat) => (
           <div

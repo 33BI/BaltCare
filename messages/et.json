@@ -48,7 +48,8 @@
       "allDoctors": "Kõik arstid",
       "soonest": "Varaseim vaba aeg",
       "doctors": "Arstid"
-    }
+    },
+    "home": "Avaleht"
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -231,7 +232,8 @@
     "ctaAction": "Sirvi teenusepakkujaid",
     "contactLink": "Võtke ühendust",
     "clinicDirectory": "Kliinikute kataloog",
-    "help": "Abi ja KKK"
+    "help": "Abi ja KKK",
+    "careers": "Karjäär"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
@@ -472,7 +474,12 @@
       "times": "Vabad ajad",
       "timeZone": "Ajad on näidatud kliiniku ajas ({zone}).",
       "service": "Teenus",
-      "noServices": "Sellel arstil pole veel teenuseid, millele aega broneerida."
+      "noServices": "Sellel arstil pole veel teenuseid, millele aega broneerida.",
+      "morning": "Hommik",
+      "afternoon": "Pärastlõuna",
+      "evening": "Õhtu",
+      "moreDates": "Näita veel {count} kuupäeva",
+      "fewerDates": "Näita vähem kuupäevi"
     },
     "review": {
       "title": "Vaata oma vastuvõtt üle",
@@ -1213,6 +1220,76 @@
       "talkTitle": "Räägi inimesega",
       "email": "Kirjuta klienditoele",
       "call": "Helista klienditoele"
+    }
+  },
+  "Appearance": {
+    "button": "Välimus",
+    "theme": "Teema",
+    "light": "Hele",
+    "dark": "Tume",
+    "system": "Nagu seade",
+    "contrast": "Kõrge kontrast"
+  },
+  "Careers": {
+    "title": "Looge Baltikumis parem juurdepääs tervishoiule",
+    "text": "Liituge väikese, keskendunud meeskonnaga, kes teeb hoolduse leidmise ja broneerimise Lätis, Leedus ja Eestis lihtsaks.",
+    "viewRoles": "Vaata avatud ameteid",
+    "valuesHeading": "Kuidas me töötame",
+    "values": {
+      "patients": {
+        "title": "Patsient kõigepealt",
+        "text": "Iga otsus algab küsimusest, mis teeb broneerimise lihtsamaks ja ausamaks."
+      },
+      "privacy": {
+        "title": "Privaatsus vaikimisi",
+        "text": "Me ei salvesta kunagi diagnoose ega kliinilisi märkmeid ning andmete minimeerimine on meile eelis."
+      },
+      "region": {
+        "title": "Loodud piirkonnale",
+        "text": "Neli keelt, kolm riiki ja iga tervishoiusüsteemi tegelikud reeglid."
+      },
+      "craft": {
+        "title": "Hoolivus töös",
+        "text": "Ligipääsetav, kiire ja testitud. Avaldame väikesi täiendusi, mõõdame ja täiustame."
+      }
+    },
+    "rolesHeading": "Avatud ametid",
+    "rolesNote": "Need on näidisametid, kuni BaltCare'i arendatakse. Töölevõtt pole veel alanud, kuid võite oma andmed saata.",
+    "fullTime": "Täiskohaga",
+    "apply": "Kandideeri e-posti teel",
+    "general": "Ei näe oma ametit? Saatke üldine avaldus aadressile",
+    "roles": {
+      "engineer": {
+        "title": "Full-stack arendaja",
+        "team": "Toode ja arendus"
+      },
+      "designer": {
+        "title": "Tootedisainer",
+        "team": "Disain"
+      },
+      "support": {
+        "title": "Klienditoe spetsialist",
+        "team": "Patsientide ja kliinikute tugi"
+      },
+      "partnerships": {
+        "title": "Kliinikute partnerluste juht",
+        "team": "Kasv"
+      }
+    },
+    "processHeading": "Kuidas värbamine käib",
+    "steps": {
+      "one": {
+        "title": "Saatke andmed",
+        "text": "Kirjutage lühike kiri ja lisage CV või portfoolio."
+      },
+      "two": {
+        "title": "Vestlus",
+        "text": "Vaba vestlus teie kogemusest ja sellest, mida soovite luua."
+      },
+      "three": {
+        "title": "Praktiline ülesanne ja pakkumine",
+        "text": "Väike tasustatud ülesanne, seejärel selge otsus meilt."
+      }
     }
   }
 }

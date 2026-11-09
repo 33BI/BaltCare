@@ -45,7 +45,7 @@ export default async function ClinicAvailabilityPage({ params, searchParams }: A
   if (doctors.length === 0) {
     return (
       <>
-        <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+        <h2 className="font-semibold text-navy">{t("title")}</h2>
         <p className="text-ink-muted">{t("noDoctors")}</p>
       </>
     );
@@ -62,7 +62,7 @@ export default async function ClinicAvailabilityPage({ params, searchParams }: A
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <nav aria-label={t("doctorLabel")}>
         <ul className="flex flex-wrap gap-2">
           {doctors.map((candidate) => (

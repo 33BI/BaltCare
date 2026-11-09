@@ -29,7 +29,7 @@ export async function FavoriteButton({
       <Link
         href={`/login?next=${encodeURIComponent(returnPath)}`}
         aria-label={t("signInToSave", { name: doctorName })}
-        className={controlClassName}
+        className={cn(controlClassName, "heart-pop")}
       >
         <Heart aria-hidden="true" className="size-5" />
       </Link>
@@ -45,7 +45,7 @@ export async function FavoriteButton({
         aria-label={
           isFavorite ? t("remove", { name: doctorName }) : t("save", { name: doctorName })
         }
-        className={cn(controlClassName, isFavorite && "text-danger-text")}
+        className={cn(controlClassName, "heart-pop", isFavorite && "text-danger-text")}
       >
         <Heart aria-hidden="true" className={cn("size-5", isFavorite && "fill-current")} />
       </button>

@@ -56,7 +56,7 @@ export default async function ReschedulePage({ params, searchParams }: Reschedul
   if (!appointment.canReschedule) {
     return (
       <>
-        <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+        <h1 className="font-semibold text-navy">{t("title")}</h1>
         <FormNotice tone="error">{t("notAllowed")}</FormNotice>
         <Button asChild variant="secondary" className="self-start">
           <Link href={detailHref}>{t("back")}</Link>
@@ -79,7 +79,7 @@ export default async function ReschedulePage({ params, searchParams }: Reschedul
       <Link href={detailHref} className="text-sm font-semibold text-teal-strong hover:underline">
         {t("back")}
       </Link>
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <p className="text-ink-muted">
         {t("current", {
           when: formatDateTime(appointment.startsAt, intlLocale, appointment.timeZone),

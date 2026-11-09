@@ -40,7 +40,7 @@ export default async function ClinicIndexPage({ params }: ClinicIndexProps) {
 
   return (
     <PageContainer className="space-y-6 py-8 lg:py-12">
-      <h1 className="text-3xl font-semibold text-navy">{t("pickTitle")}</h1>
+      <h1 className="font-semibold text-navy">{t("pickTitle")}</h1>
       <ul className="grid gap-3 sm:grid-cols-2">
         {clinics.map((clinic) => (
           <li key={clinic.slug}>

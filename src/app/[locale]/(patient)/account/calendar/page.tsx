@@ -61,7 +61,7 @@ export default async function PatientCalendarPage({ params, searchParams }: Cale
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+        <h1 className="font-semibold text-navy">{t("title")}</h1>
         <nav aria-label={t("monthNavigation")} className="flex items-center gap-2">
           <Link
             href={`/account/calendar?month=${formatMonthParam(previous)}`}

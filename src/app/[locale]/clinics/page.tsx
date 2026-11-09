@@ -42,9 +42,7 @@ export default async function ClinicsPage({ params, searchParams }: ClinicsPageP
   return (
     <PageContainer className="space-y-8 py-8 lg:py-12">
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {t("title")}
-        </h1>
+        <h1 className="font-semibold tracking-tight text-navy">{t("title")}</h1>
         <p className="text-lg text-ink-muted">{t("text")}</p>
       </header>
 

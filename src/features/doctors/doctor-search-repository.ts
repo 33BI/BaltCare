@@ -50,13 +50,23 @@ function locationConditions(criteria: SearchCriteria): SQL[] {
   return conditions;
 }
 
+const wordBoundaries = [" ", '"', "-", ",", "/", "("] as const;
+
+function wordStartPatterns(query: string): string[] {
+  const escaped = escapeLike(query);
+  return [`${escaped}%`, ...wordBoundaries.map((boundary) => `%${boundary}${escaped}%`)];
+}
+
 function textCondition(query: string): SQL {
-  const pattern = `%${escapeLike(query)}%`;
+  const patterns = wordStartPatterns(query);
+  const columns = [
+    doctors.displayName,
+    clinics.displayName,
+    cities.name,
+    sql`${specialties.localizedName}::text`,
+  ];
   const matches = or(
-    likeNormalized(doctors.displayName, pattern),
-    likeNormalized(clinics.displayName, pattern),
-    likeNormalized(cities.name, pattern),
-    likeNormalized(sql`${specialties.localizedName}::text`, pattern),
+    ...columns.flatMap((column) => patterns.map((pattern) => likeNormalized(column, pattern))),
   );
   if (!matches) {
     throw new Error("Text condition could not be built");

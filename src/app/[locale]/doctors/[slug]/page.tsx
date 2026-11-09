@@ -1,4 +1,4 @@
-import { MapPin } from "lucide-react";
+import { ChevronRight, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -44,12 +44,13 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
   const locale = await resolveLocale(params);
   const query = await searchParams;
   const { slug } = await params;
-  const [profile, t, common, search, favorites] = await Promise.all([
+  const [profile, t, common, search, favorites, navigation] = await Promise.all([
     getDoctorProfile(slug, locale),
     getTranslations("Doctor"),
     getTranslations("Common"),
     getTranslations("Search"),
     getFavoriteContext(),
+    getTranslations("Navigation"),
   ]);
   if (!profile) {
     notFound();
@@ -62,10 +63,28 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
 
   return (
     <PageContainer className="space-y-8 py-8 lg:py-12">
-      <nav aria-label={t("breadcrumbLabel")} className="text-sm text-ink-muted">
-        <Link href="/doctors" className="hover:underline">
-          {search("title")}
-        </Link>
+      <nav aria-label={t("breadcrumbLabel")} className="text-sm">
+        <ol className="flex flex-wrap items-center gap-1.5 text-ink-muted">
+          <li>
+            <Link href="/" className="font-semibold text-teal-strong hover:underline">
+              {navigation("home")}
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="size-4" />
+          </li>
+          <li>
+            <Link href="/doctors" className="font-semibold text-teal-strong hover:underline">
+              {search("title")}
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="size-4" />
+          </li>
+          <li aria-current="page" className="font-semibold text-ink">
+            {profile.displayName}
+          </li>
+        </ol>
       </nav>
 
       <header className="scroll-rise overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
@@ -102,9 +121,7 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
             className="-mt-12 size-24 rounded-3xl text-3xl ring-4 sm:-mt-14 sm:size-28 sm:text-4xl"
           />
           <div className="mt-3 space-y-2">
-            <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-              {profile.displayName}
-            </h1>
+            <h1 className="font-semibold tracking-tight text-navy">{profile.displayName}</h1>
             <p className="text-lg text-ink-muted">{profile.professionalTitle}</p>
             <div className="flex flex-wrap items-center gap-2">
               <ProviderBadges isVerified={profile.isVerified} isDemo={profile.isDemo} />

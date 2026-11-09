@@ -82,16 +82,14 @@ export default async function NearYouPage({ params }: NearYouPageProps) {
   return (
     <PageContainer className="space-y-10 py-8 lg:py-12">
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {t("title")}
-        </h1>
+        <h1 className="font-semibold tracking-tight text-navy">{t("title")}</h1>
         <p className="text-lg text-ink-muted">{t("text")}</p>
       </header>
 
       <NearYouMap clinics={clinics} google={google} />
 
       <section aria-labelledby="near-how-heading" className="space-y-4">
-        <h2 id="near-how-heading" className="text-2xl font-semibold tracking-tight text-navy">
+        <h2 id="near-how-heading" className="font-semibold tracking-tight text-navy">
           {t("howTitle")}
         </h2>
         <ol className="grid gap-4 md:grid-cols-3">

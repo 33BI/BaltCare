@@ -19,7 +19,7 @@ export default async function AdminLayout({ children, params }: AdminLayoutProps
 
   return (
     <PageContainer className="space-y-6 py-8 lg:py-12">
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr] lg:gap-10">
         <AdminNav securityOnly={!admin.twoFactorEnabled} />
         <div className="min-w-0 space-y-6">{children}</div>

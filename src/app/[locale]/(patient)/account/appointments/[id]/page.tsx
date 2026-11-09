@@ -64,7 +64,7 @@ export default async function AppointmentPage({ params, searchParams }: Appointm
       >
         {t("back")}
       </Link>
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       {showsConfirmedNotice ? (
         <FormNotice tone="success">
           {notice === "booked" ? t("notices.booked") : t("notices.rescheduled")}

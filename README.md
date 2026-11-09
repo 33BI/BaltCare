@@ -60,16 +60,17 @@ The map uses MapLibre GL and is only offered when `MAP_STYLE_URL` is set. BaltCa
 
 ## Environment
 
-| Variable                  | Purpose                                                           |
-| ------------------------- | ----------------------------------------------------------------- |
-| `DATABASE_URL`            | PostgreSQL connection string                                      |
-| `NEXT_PUBLIC_APP_URL`     | Public base URL; also the Better Auth base URL and trusted origin |
-| `BETTER_AUTH_SECRET`      | At least 32 random characters (`openssl rand -base64 32`)         |
-| `SMTP_URL`                | SMTP connection, for example `smtp://127.0.0.1:1025` for Mailpit  |
-| `EMAIL_FROM`              | Sender address                                                    |
-| `AUTH_RATE_LIMIT_ENABLED` | `true` by default; E2E runs disable it                            |
-| `CRON_SECRET`             | Optional, at least 24 characters; enables the reminder job route  |
-| `MAP_STYLE_URL`           | Optional MapLibre style URL; the map is hidden when unset         |
+| Variable                  | Purpose                                                              |
+| ------------------------- | -------------------------------------------------------------------- |
+| `DATABASE_URL`            | PostgreSQL connection string                                         |
+| `NEXT_PUBLIC_APP_URL`     | Public base URL; also the Better Auth base URL and trusted origin    |
+| `BETTER_AUTH_SECRET`      | At least 32 random characters (`openssl rand -base64 32`)            |
+| `SMTP_URL`                | SMTP connection, for example `smtp://127.0.0.1:1025` for Mailpit     |
+| `EMAIL_FROM`              | Sender address                                                       |
+| `AUTH_RATE_LIMIT_ENABLED` | `true` by default; E2E runs disable it                               |
+| `CRON_SECRET`             | Optional, at least 24 characters; enables the reminder job route     |
+| `MAP_STYLE_URL`           | Optional MapLibre style URL; the map is hidden when unset            |
+| `GOOGLE_MAPS_API_KEY`     | Optional Google Maps JavaScript API browser key for the near-you map |
 
 Variables are validated with Zod in `src/lib/env.ts`. Never commit `.env.local`.
 

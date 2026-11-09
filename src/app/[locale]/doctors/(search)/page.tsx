@@ -1,3 +1,4 @@
+import { ChevronDown, SlidersHorizontal } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { PageContainer } from "@/components/shared/page-container";
@@ -61,16 +62,38 @@ export default async function DoctorsPage({ params, searchParams }: DoctorsPageP
 
   return (
     <PageContainer className="py-8 lg:py-12">
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <div className="mt-6 grid gap-8 lg:grid-cols-[20rem_1fr] lg:items-start">
         <aside
           aria-labelledby="filters-heading"
-          className="rounded-card border border-line bg-surface p-4 shadow-card lg:sticky lg:top-4"
+          className="rounded-card border border-line bg-surface shadow-card lg:sticky lg:top-4"
         >
-          <h2 id="filters-heading" className="mb-4 text-lg font-semibold text-navy">
-            {t("filtersHeading")}
-          </h2>
-          <SearchFilters criteria={criteria} specialties={specialties} cities={cities} />
+          <input
+            id="filters-toggle"
+            type="checkbox"
+            className="peer sr-only lg:hidden"
+            aria-label={t("filtersHeading")}
+            defaultChecked={hasActiveFilters(criteria)}
+          />
+          <label
+            htmlFor="filters-toggle"
+            className="flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-card px-4 text-lg font-semibold text-navy peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal lg:hidden"
+          >
+            <span className="flex items-center gap-2">
+              <SlidersHorizontal aria-hidden="true" className="size-5 text-teal-strong" />
+              {t("filtersHeading")}
+            </span>
+            <ChevronDown aria-hidden="true" className="size-5 text-teal-strong" />
+          </label>
+          <div className="hidden border-t border-line p-4 peer-checked:block lg:block lg:border-t-0">
+            <h2
+              id="filters-heading"
+              className="mb-4 hidden text-lg font-semibold text-navy lg:block"
+            >
+              {t("filtersHeading")}
+            </h2>
+            <SearchFilters criteria={criteria} specialties={specialties} cities={cities} />
+          </div>
         </aside>
         <section aria-labelledby="results-heading" className="space-y-4">
           <h2 id="results-heading" className="text-lg font-semibold text-ink">

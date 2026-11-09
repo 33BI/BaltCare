@@ -137,6 +137,21 @@
 - **Privacy and legal pages** (privacy notice, terms, cookie statement): need legal review and are not linked because they do not exist.
 - **Real clinicians and real data:** all providers are fictional demo data, labelled as such.
 
+## After Phase 8: product and interface additions
+
+Phase 8 is the last phase in the master prompt. The following were added afterwards at the owner's request and are covered by the same test suites:
+
+- **Interface:** consistent type scale (Plus Jakarta Sans headings, Inter body), dark mode, system default and a high-contrast mode (cookie driven, no flash, axe-checked in every combination), section dropdown menus, mobile bottom tab bar, collapsible mobile filters, illustrated demo doctor portraits, redesigned booking panel (radio-style services, date grid, morning/afternoon/evening times), skeleton loading and restrained motion that respects reduced-motion settings.
+- **Discovery:** word-start search (so "riga" finds Rīga but not "Grigas"), clinic directory, near-you map with prices and distance (schematic map that works without a provider; optional Google Maps when `GOOGLE_MAPS_API_KEY` is set).
+- **Booking and calendar:** "Add to calendar" (Google Calendar link and `.ics` download), patient month calendar, directions links.
+- **Support and company:** help panel with an automated FAQ assistant (not a live agent), FAQ page, contact page with offices in Rīga, Vilnius and Tallinn, for-professionals page, careers page with example roles, toast notifications and a header bell with unread count.
+
+### Open items after Phase 8
+
+- **Google Maps** is implemented but has not been exercised against a real key (billing and referrer restrictions are the owner's to set up).
+- **Live human chat** needs staff and a provider; the current assistant only answers from the FAQ and links to real contact options.
+- **Legal pages** (privacy notice, terms, cookies), a real hosting target, a payment provider and a scheduler for reminders remain decisions for the owner.
+
 ## Notes for later phases
 
 - The reference designs include video consultations, secure messaging, test results, visit summaries with prescriptions, and stored payment cards. These exceed the approved MVP scope (no clinical data, no card data, no new health-data processing) and need a separate scope and privacy decision before being built.

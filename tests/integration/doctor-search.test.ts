@@ -45,6 +45,14 @@ describe("doctor search", () => {
     expect(names(await search({ q: "kardiologs" }))).toContain("Dr. Jānis Liepiņš");
   });
 
+  it("matches the start of words, not text inside words", async () => {
+    const riga = await search({ q: "riga" });
+    expect(names(riga)).not.toContain("Dr. Paulius Grigas");
+    expect(riga.total).toBe(6);
+    expect(names(await search({ q: "rig" })).length).toBeGreaterThan(0);
+    expect(names(await search({ q: "igas" }))).toEqual([]);
+  });
+
   it("treats LIKE wildcards in the query as literal text", async () => {
     expect((await search({ q: "%" })).total).toBe(0);
     expect((await search({ q: "_" })).total).toBe(0);

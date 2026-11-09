@@ -31,7 +31,7 @@ export default async function NotificationsPage({ params }: NotificationsPagePro
 
   return (
     <>
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <p className="text-sm text-ink-muted">
         <Link href="/account/settings" className="font-semibold text-teal-strong hover:underline">
           {t("managePreferences")}

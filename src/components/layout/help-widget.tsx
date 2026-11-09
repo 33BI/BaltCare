@@ -58,7 +58,7 @@ function tokens(value: string): string[] {
     .filter((word) => word.length > 3);
 }
 
-export function HelpWidget() {
+export function HelpWidget({ variant = "floating" }: { variant?: "floating" | "tab" }) {
   const t = useTranslations("Help");
   const faq = useTranslations("Faq");
   const pathname = usePathname();
@@ -119,16 +119,23 @@ export function HelpWidget() {
         <button
           type="button"
           aria-label={t("open")}
-          className="press fixed bottom-20 left-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-navy shadow-pop transition-colors hover:bg-mint sm:left-6 lg:bottom-6"
+          className={
+            variant === "tab"
+              ? "press flex min-h-16 w-full flex-col items-center justify-center gap-1 text-xs font-semibold text-ink-muted transition-colors hover:text-navy"
+              : "press fixed right-6 bottom-24 z-40 hidden size-12 items-center justify-center rounded-full border border-line bg-surface text-navy shadow-pop transition-colors hover:bg-mint lg:inline-flex"
+          }
         >
-          <CircleHelp aria-hidden="true" className="size-5 text-teal-strong" />
-          <span className="hidden sm:inline">{t("button")}</span>
+          <CircleHelp
+            aria-hidden="true"
+            className={variant === "tab" ? "size-6 stroke-[1.7]" : "size-5 text-teal-strong"}
+          />
+          <span className={variant === "tab" ? "" : "sr-only"}>{t("button")}</span>
         </button>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
           side="top"
-          align="start"
+          align="end"
           sideOffset={10}
           collisionPadding={16}
           className="menu-pop z-50 flex max-h-[min(36rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-pop"

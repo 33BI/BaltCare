@@ -63,7 +63,7 @@ export default async function AdminAuditPage({ params, searchParams }: AuditProp
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <form method="get" aria-label={t("filtersLabel")} className="flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor="audit-action" className="mb-1 block text-sm font-semibold text-ink">

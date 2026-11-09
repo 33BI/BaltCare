@@ -33,7 +33,7 @@ export async function AuthNav() {
         <Link
           href="/account/notifications"
           aria-label={`${t("bell")}: ${unread}`}
-          className="press relative inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-navy shadow-card transition-colors hover:bg-mint"
+          className="press wiggle-on-hover relative inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-navy shadow-card transition-colors hover:bg-mint"
         >
           <Bell aria-hidden="true" className="size-5" />
           {unread > 0 ? (

@@ -6,6 +6,10 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
+function displayCode(locale: string): string {
+  return locale === "et" ? "EE" : locale.toUpperCase();
+}
+
 export function LanguageSwitcher() {
   const activeLocale = useLocale();
   const t = useTranslations("LanguageSwitcher");
@@ -26,13 +30,13 @@ export function LanguageSwitcher() {
                 lang={locale}
                 hrefLang={locale}
                 aria-current={isActive ? "true" : undefined}
-                aria-label={`${locale.toUpperCase()}: ${t("switchTo", { language: t(`names.${locale}`) })}`}
+                aria-label={`${displayCode(locale)}: ${t("switchTo", { language: t(`names.${locale}`) })}`}
                 className={cn(
                   "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2 text-xs font-semibold uppercase transition-colors",
                   isActive ? "bg-brand text-white" : "text-navy hover:bg-surface",
                 )}
               >
-                {locale}
+                {displayCode(locale)}
               </Link>
             </li>
           );

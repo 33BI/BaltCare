@@ -247,7 +247,7 @@ export function NearYouMap({
         <div
           role="group"
           aria-label={t("mapLabel")}
-          className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-line bg-[#eaf3f6] shadow-card"
+          className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-line bg-mint shadow-card"
           style={
             useGoogle
               ? { aspectRatio: "4 / 5", width: "100%", maxHeight: "78vh" }
@@ -286,8 +286,8 @@ export function NearYouMap({
                 className="absolute inset-0 size-full"
                 preserveAspectRatio="xMidYMid meet"
               >
-                <rect width={mapSize.width} height={mapSize.height} className="fill-[#e6f1f5]" />
-                <g strokeWidth="2" strokeLinejoin="round" className="stroke-white">
+                <rect width={mapSize.width} height={mapSize.height} className="map-sea" />
+                <g strokeWidth="2" strokeLinejoin="round" className="map-stroke">
                   {(
                     Object.entries(countryOutlines) as unknown as Array<
                       [keyof typeof countryOutlines, Outline[]]
@@ -298,17 +298,13 @@ export function NearYouMap({
                         key={`${code}-${index}`}
                         d={outlinePath(ring)}
                         className={
-                          code === "EE"
-                            ? "fill-[#e6f3ef]"
-                            : code === "LV"
-                              ? "fill-[#eef6ee]"
-                              : "fill-[#f5f1e8]"
+                          code === "EE" ? "map-land-a" : code === "LV" ? "map-land-b" : "map-land-c"
                         }
                       />
                     )),
                   )}
                 </g>
-                <g className="fill-[#7c93a0]" fontSize="11" fontWeight="600">
+                <g className="map-label" fontSize="11" fontWeight="600">
                   {orientationCities.map((city) => {
                     const point = projectToMap(city);
                     return (

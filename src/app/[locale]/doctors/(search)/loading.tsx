@@ -1,19 +1,16 @@
-import { PageContainer } from "@/components/shared/page-container";
-
-export default function DoctorsLoading() {
+export default function SearchLoading() {
   return (
-    <PageContainer className="py-8 lg:py-12">
-      <div aria-hidden="true">
-        <div className="h-9 w-56 animate-pulse rounded-control bg-line" />
-        <div className="mt-6 grid gap-8 lg:grid-cols-[20rem_1fr]">
-          <div className="h-96 animate-pulse rounded-card bg-line" />
-          <div className="space-y-4">
-            {[0, 1, 2].map((index) => (
-              <div key={index} className="h-36 animate-pulse rounded-card bg-line" />
-            ))}
-          </div>
+    <div aria-hidden="true" className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div className="skeleton h-10 w-56 rounded-xl" />
+      <div className="mt-6 grid gap-8 lg:grid-cols-[20rem_1fr]">
+        <div className="skeleton hidden h-[32rem] rounded-card lg:block" />
+        <div className="space-y-4">
+          <div className="skeleton h-6 w-40 rounded-lg" />
+          {Array.from({ length: 4 }, (_, index) => (
+            <div key={index} className="skeleton h-44 rounded-card" />
+          ))}
         </div>
       </div>
-    </PageContainer>
+    </div>
   );
 }

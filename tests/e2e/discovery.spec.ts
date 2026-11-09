@@ -8,6 +8,13 @@ async function expectNoAccessibilityViolations(page: Page): Promise<void> {
   expect(results.violations).toEqual([]);
 }
 
+async function openFilters(page: Page): Promise<void> {
+  const toggle = page.locator('label[for="filters-toggle"]');
+  if (await toggle.isVisible()) {
+    await toggle.click();
+  }
+}
+
 test.describe("home page", () => {
   test("shows the discovery sections with real data", async ({ page }) => {
     await page.goto("/en");
@@ -64,6 +71,7 @@ test.describe("doctor search", () => {
 
   test("applies filters interactively and clears them", async ({ page }) => {
     await page.goto("/en/doctors");
+    await openFilters(page);
     await page.getByLabel("Country").selectOption("LV");
     await expect(page).toHaveURL(/country=LV/);
     await expect(page.getByText("10 doctors found")).toBeVisible();
@@ -76,6 +84,7 @@ test.describe("doctor search", () => {
 
   test("debounces typing into the search box", async ({ page }) => {
     await page.goto("/en/doctors", { waitUntil: "networkidle" });
+    await openFilters(page);
     await page.getByLabel("Doctor, clinic, specialty or city").pressSequentially("kask");
     await expect(page).toHaveURL(/q=kask/);
     await expect(page.getByText("1 doctor found")).toBeVisible();

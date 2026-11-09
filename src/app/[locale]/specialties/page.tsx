@@ -31,7 +31,7 @@ export default async function SpecialtiesPage({ params }: SpecialtiesPageProps) 
 
   return (
     <PageContainer className="space-y-6 py-8 lg:py-12">
-      <h1 className="text-3xl font-semibold text-navy">{t("title")}</h1>
+      <h1 className="font-semibold text-navy">{t("title")}</h1>
       <p className="max-w-2xl text-ink-muted">{t("intro")}</p>
       <SpecialtyGrid specialties={specialties} />
     </PageContainer>

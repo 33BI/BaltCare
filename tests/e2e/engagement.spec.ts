@@ -141,6 +141,10 @@ test.describe("patient reviews", () => {
 test.describe("insurance and availability search", () => {
   test("filters by insurer and date from the search form", async ({ page }) => {
     await openWhenHydrated(page, "/en/doctors");
+    const filtersToggle = page.locator('label[for="filters-toggle"]');
+    if (await filtersToggle.isVisible()) {
+      await filtersToggle.click();
+    }
     await page.getByLabel("Insurer").selectOption({ label: "Demo Insurance Coast (fictional)" });
     await expect(
       page.getByText("Insurer filter uses what clinics declare.", { exact: false }),

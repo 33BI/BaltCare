@@ -1,9 +1,11 @@
+import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { NavMenu } from "@/components/ui/nav-menu";
 import { LanguageSwitcher } from "@/features/localization/components/language-switcher";
 import { Link } from "@/i18n/navigation";
 import { AuthNav } from "./auth-nav";
+import { AppearanceMenu } from "./appearance-menu";
 import { Logo } from "./logo";
 import { PageContainer } from "../shared/page-container";
 
@@ -15,6 +17,10 @@ export async function SiteHeader() {
     getTranslations("Footer"),
     getTranslations("Help"),
   ]);
+
+  const jar = await cookies();
+  const themeValue = jar.get("theme")?.value;
+  const appearance = await getTranslations("Appearance");
 
   const doctorsMenu = [
     { href: "/doctors", label: navigation("menu.allDoctors") },
@@ -90,6 +96,18 @@ export async function SiteHeader() {
           <Suspense fallback={null}>
             <LanguageSwitcher />
           </Suspense>
+          <AppearanceMenu
+            initialTheme={themeValue === "light" || themeValue === "dark" ? themeValue : "system"}
+            initialHigh={jar.get("contrast")?.value === "high"}
+            labels={{
+              button: appearance("button"),
+              theme: appearance("theme"),
+              light: appearance("light"),
+              dark: appearance("dark"),
+              system: appearance("system"),
+              contrast: appearance("contrast"),
+            }}
+          />
         </div>
       </PageContainer>
     </header>

@@ -12,7 +12,7 @@ export async function ContactSection() {
       <PageContainer className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <h2 id="contact-heading" className="text-3xl font-semibold tracking-tight text-navy">
+            <h2 id="contact-heading" className="font-semibold tracking-tight text-navy">
               {t("homeHeading")}
             </h2>
             <p className="text-ink-muted">{t("homeText")}</p>

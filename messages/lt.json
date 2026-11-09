@@ -48,7 +48,8 @@
       "allDoctors": "Visi gydytojai",
       "soonest": "Ankstyviausias laikas",
       "doctors": "Gydytojai"
-    }
+    },
+    "home": "Pradžia"
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -231,7 +232,8 @@
     "ctaAction": "Naršyti teikėjus",
     "contactLink": "Susisiekite",
     "clinicDirectory": "Klinikų katalogas",
-    "help": "Pagalba ir DUK"
+    "help": "Pagalba ir DUK",
+    "careers": "Karjera"
   },
   "NotFound": {
     "title": "Puslapis nerastas",
@@ -472,7 +474,12 @@
       "times": "Laisvi laikai",
       "timeZone": "Laikai rodomi klinikos laiku ({zone}).",
       "service": "Paslauga",
-      "noServices": "Šis gydytojas dar neturi paslaugų, kurioms galima registruotis."
+      "noServices": "Šis gydytojas dar neturi paslaugų, kurioms galima registruotis.",
+      "morning": "Rytas",
+      "afternoon": "Popietė",
+      "evening": "Vakaras",
+      "moreDates": "Rodyti dar {count} datų",
+      "fewerDates": "Rodyti mažiau datų"
     },
     "review": {
       "title": "Peržiūrėkite savo vizitą",
@@ -1213,6 +1220,76 @@
       "talkTitle": "Kalbėti su žmogumi",
       "email": "Rašyti palaikymui",
       "call": "Skambinti palaikymui"
+    }
+  },
+  "Appearance": {
+    "button": "Išvaizda",
+    "theme": "Tema",
+    "light": "Šviesi",
+    "dark": "Tamsi",
+    "system": "Kaip įrenginyje",
+    "contrast": "Didelis kontrastas"
+  },
+  "Careers": {
+    "title": "Kurkite prieinamesnę sveikatos priežiūrą Baltijos šalyse",
+    "text": "Prisijunkite prie mažos, tikslinės komandos, kuri palengvina priežiūros paiešką ir rezervaciją Latvijoje, Lietuvoje ir Estijoje.",
+    "viewRoles": "Peržiūrėti pozicijas",
+    "valuesHeading": "Kaip dirbame",
+    "values": {
+      "patients": {
+        "title": "Pirmiausia pacientai",
+        "text": "Kiekvienas sprendimas prasideda nuo to, kas rezervaciją daro paprastesnę ir sąžiningesnę."
+      },
+      "privacy": {
+        "title": "Privatumas pagal numatymą",
+        "text": "Niekada nesaugome diagnozių ar klinikinių pastabų, o duomenų mažinimas mums yra privalumas."
+      },
+      "region": {
+        "title": "Sukurta regionui",
+        "text": "Keturios kalbos, trys šalys ir tikrosios kiekvienos sveikatos sistemos taisyklės."
+      },
+      "craft": {
+        "title": "Rūpestis kokybe",
+        "text": "Prieinama, greita ir ištestuota. Išleidžiame mažus patobulinimus, matuojame ir tobuliname."
+      }
+    },
+    "rolesHeading": "Atviros pozicijos",
+    "rolesNote": "Tai pavyzdinės pozicijos, kol kuriamas BaltCare. Įdarbinimas dar nepradėtas, bet galite atsiųsti savo duomenis.",
+    "fullTime": "Visas etatas",
+    "apply": "Teikti paraišką el. paštu",
+    "general": "Nematote savo pozicijos? Siųskite bendrą paraišką adresu",
+    "roles": {
+      "engineer": {
+        "title": "Full-stack inžinierius",
+        "team": "Produktas ir inžinerija"
+      },
+      "designer": {
+        "title": "Produkto dizaineris",
+        "team": "Dizainas"
+      },
+      "support": {
+        "title": "Klientų palaikymo specialistas",
+        "team": "Pacientų ir klinikų palaikymas"
+      },
+      "partnerships": {
+        "title": "Klinikų partnerysčių vadovas",
+        "team": "Augimas"
+      }
+    },
+    "processHeading": "Kaip vyksta atranka",
+    "steps": {
+      "one": {
+        "title": "Atsiųskite duomenis",
+        "text": "Parašykite trumpą laišką ir pridėkite CV ar portfolio."
+      },
+      "two": {
+        "title": "Pokalbis",
+        "text": "Laisvas pokalbis apie jūsų patirtį ir tai, ką norite kurti."
+      },
+      "three": {
+        "title": "Praktinė užduotis ir pasiūlymas",
+        "text": "Nedidelė apmokama užduotis, tada aiškus mūsų sprendimas."
+      }
     }
   }
 }

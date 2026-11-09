@@ -21,9 +21,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
   return (
     <PageContainer className="space-y-10 py-8 lg:py-12">
       <header className="max-w-2xl space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-          {t("title")}
-        </h1>
+        <h1 className="font-semibold tracking-tight text-navy">{t("title")}</h1>
         <p className="text-lg text-ink-muted">{t("text")}</p>
       </header>
 

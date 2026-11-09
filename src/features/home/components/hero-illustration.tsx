@@ -1,14 +1,16 @@
 const cardShadow = { filter: "drop-shadow(0 8px 14px rgb(7 59 86 / 0.16))" } as const;
 
-function Pin({ x, y }: { x: number; y: number }) {
+function Pin({ x, y, delay }: { x: number; y: number; delay: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <path
-        d="M0 0c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28C16 7 9 0 0 0z"
-        fill="#073b56"
-        transform="translate(0 -44)"
-      />
-      <circle cx="0" cy="-28" r="6" fill="#ffffff" />
+      <g className="pin-drop" style={{ "--delay": `${delay}ms` } as React.CSSProperties}>
+        <path
+          d="M0 0c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28C16 7 9 0 0 0z"
+          fill="#073b56"
+          transform="translate(0 -44)"
+        />
+        <circle cx="0" cy="-28" r="6" fill="#ffffff" />
+      </g>
     </g>
   );
 }
@@ -39,9 +41,9 @@ export function HeroIllustration({ className }: { className?: string }) {
         <path d="M228 238C262 268 258 300 244 360" />
       </g>
 
-      <Pin x={262} y={128} />
-      <Pin x={230} y={248} />
-      <Pin x={246} y={378} />
+      <Pin x={262} y={128} delay={500} />
+      <Pin x={230} y={248} delay={750} />
+      <Pin x={246} y={378} delay={1000} />
 
       {(
         [

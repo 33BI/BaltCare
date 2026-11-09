@@ -72,6 +72,13 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 - The production image runs as a non-root user with a health check; deployment secrets come only from the environment and the compose reference refuses to start without them.
 - CI fails on high or critical vulnerabilities in production dependencies.
 
+## Additions after Phase 8
+
+- **Google Maps (optional):** when a key is configured, the browser loads Google's script and tiles, which shares the visitor's IP address with Google; the page says so. The key must be a browser key restricted by HTTP referrer and API. The CSP is widened only when a key is set.
+- **Location:** the near-you page uses the browser's location only after a click; it is never sent to or stored by BaltCare.
+- **Calendar files** contain doctor, clinic, address and time only, never a reason for the visit; the `.ics` endpoint requires the signed-in patient who owns the appointment.
+- **Help assistant** runs entirely in the browser and sends nothing.
+
 ## Checklist for upcoming phases
 
 - Content-Security-Policy with nonces (moved to Phase 8; requires dynamic rendering of every page, which public pages now mostly have).

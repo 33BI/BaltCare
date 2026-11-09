@@ -21,7 +21,7 @@ export default async function AdminSecurityPage({ params }: SecurityProps) {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       {admin.twoFactorEnabled ? null : (
         <p className="rounded-control bg-amber-50 p-3 text-sm text-amber-900">{t("required")}</p>
       )}

@@ -25,7 +25,7 @@ export default async function ClinicSettingsPage({ params }: SettingsProps) {
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <dl className="grid gap-3 rounded-card border border-line bg-surface p-5 shadow-card sm:grid-cols-2">
         <div>
           <dt className="text-sm font-semibold text-ink">{t("timeZone")}</dt>

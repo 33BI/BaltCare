@@ -27,7 +27,7 @@ export default async function ClinicLayout({ children, params }: ClinicLayoutPro
           {t(`status.${clinic.verificationStatus}`)}
         </Badge>
       </div>
-      <h1 className="-mt-3 text-3xl font-semibold text-navy">{clinic.displayName}</h1>
+      <h1 className="-mt-3 font-semibold text-navy">{clinic.displayName}</h1>
       <div className="grid gap-6 lg:grid-cols-[14rem_1fr] lg:gap-10">
         <ClinicNav slug={slug} />
         <div className="min-w-0 space-y-6">{children}</div>

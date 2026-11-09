@@ -52,7 +52,7 @@ export default async function ClinicPage({ params }: ClinicPageProps) {
   return (
     <PageContainer className="space-y-8 py-8 lg:py-12">
       <header className="space-y-3 rounded-card border border-line bg-surface p-5 shadow-card">
-        <h1 className="text-3xl font-semibold text-navy">{clinic.displayName}</h1>
+        <h1 className="font-semibold text-navy">{clinic.displayName}</h1>
         <p className="flex items-center gap-1.5 text-ink-muted">
           <MapPin aria-hidden="true" className="size-4 text-teal-strong" />
           {clinic.address}, {countries(clinic.countryCode)}

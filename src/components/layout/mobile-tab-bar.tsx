@@ -2,6 +2,7 @@
 
 import { CalendarDays, House, Search, User, type LucideIcon } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
+import { HelpWidget } from "./help-widget";
 import { cn } from "@/lib/utils";
 
 type Tab = { href: string; key: "home" | "search" | "bookings" | "profile"; icon: LucideIcon };
@@ -43,7 +44,7 @@ export function MobileTabBar({ label, labels }: MobileTabBarProps) {
       aria-label={label}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-4">
+      <ul className="mx-auto grid max-w-lg grid-cols-5">
         {tabs.map((tab) => {
           const active = isActive(pathname, tab);
           const Icon = tab.icon;
@@ -66,6 +67,9 @@ export function MobileTabBar({ label, labels }: MobileTabBarProps) {
             </li>
           );
         })}
+        <li>
+          <HelpWidget variant="tab" />
+        </li>
       </ul>
     </nav>
   );

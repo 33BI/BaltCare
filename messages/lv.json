@@ -48,7 +48,8 @@
       "allDoctors": "Visi ārsti",
       "soonest": "Agrākais pieejamais laiks",
       "doctors": "Ārsti"
-    }
+    },
+    "home": "Sākums"
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -231,7 +232,8 @@
     "ctaAction": "Pārlūkot sniedzējus",
     "contactLink": "Sazināties",
     "clinicDirectory": "Klīniku katalogs",
-    "help": "Palīdzība un BUJ"
+    "help": "Palīdzība un BUJ",
+    "careers": "Karjera"
   },
   "NotFound": {
     "title": "Lapa nav atrasta",
@@ -472,7 +474,12 @@
       "times": "Pieejamie laiki",
       "timeZone": "Laiki norādīti klīnikas laikā ({zone}).",
       "service": "Pakalpojums",
-      "noServices": "Šim ārstam vēl nav pakalpojumu, kuriem var pierakstīties."
+      "noServices": "Šim ārstam vēl nav pakalpojumu, kuriem var pierakstīties.",
+      "morning": "Rīts",
+      "afternoon": "Pēcpusdiena",
+      "evening": "Vakars",
+      "moreDates": "Rādīt vēl {count} datumus",
+      "fewerDates": "Rādīt mazāk datumu"
     },
     "review": {
       "title": "Pārbaudiet savu vizīti",
@@ -1213,6 +1220,76 @@
       "talkTitle": "Runāt ar cilvēku",
       "email": "Rakstīt atbalstam",
       "call": "Zvanīt atbalstam"
+    }
+  },
+  "Appearance": {
+    "button": "Izskats",
+    "theme": "Motīvs",
+    "light": "Gaišs",
+    "dark": "Tumšs",
+    "system": "Kā ierīcei",
+    "contrast": "Augsts kontrasts"
+  },
+  "Careers": {
+    "title": "Veidojiet pieejamāku veselības aprūpi Baltijā",
+    "text": "Pievienojieties mazai, mērķtiecīgai komandai, kas atvieglo aprūpes atrašanu un pieteikšanos Latvijā, Lietuvā un Igaunijā.",
+    "viewRoles": "Skatīt vakances",
+    "valuesHeading": "Kā mēs strādājam",
+    "values": {
+      "patients": {
+        "title": "Vispirms pacienti",
+        "text": "Katrs lēmums sākas ar jautājumu, kas padara pieteikšanos vienkāršāku un godīgāku."
+      },
+      "privacy": {
+        "title": "Privātums pēc noklusējuma",
+        "text": "Mēs nekad neglabājam diagnozes vai klīniskas piezīmes, un datu minimizēšana mums ir priekšrocība."
+      },
+      "region": {
+        "title": "Veidots reģionam",
+        "text": "Četras valodas, trīs valstis un katras veselības sistēmas reālie noteikumi."
+      },
+      "craft": {
+        "title": "Rūpes par kvalitāti",
+        "text": "Pieejams, ātrs un testēts. Mēs izlaižam mazus uzlabojumus, mērām un pilnveidojam."
+      }
+    },
+    "rolesHeading": "Vakances",
+    "rolesNote": "Šīs ir parauga vakances, kamēr tiek veidota BaltCare. Pieņemšana vēl nav sākusies, taču jūs varat atsūtīt savus datus.",
+    "fullTime": "Pilna slodze",
+    "apply": "Pieteikties pa e-pastu",
+    "general": "Neredzat savu amatu? Sūtiet vispārīgu pieteikumu uz",
+    "roles": {
+      "engineer": {
+        "title": "Full-stack izstrādātājs",
+        "team": "Produkts un izstrāde"
+      },
+      "designer": {
+        "title": "Produkta dizainers",
+        "team": "Dizains"
+      },
+      "support": {
+        "title": "Klientu atbalsta speciālists",
+        "team": "Pacientu un klīniku atbalsts"
+      },
+      "partnerships": {
+        "title": "Klīniku partnerību vadītājs",
+        "team": "Izaugsme"
+      }
+    },
+    "processHeading": "Kā notiek atlase",
+    "steps": {
+      "one": {
+        "title": "Atsūtiet datus",
+        "text": "Uzrakstiet īsu e-pastu un pievienojiet CV vai portfolio."
+      },
+      "two": {
+        "title": "Saruna",
+        "text": "Brīva saruna par jūsu pieredzi un to, ko vēlaties veidot."
+      },
+      "three": {
+        "title": "Praktisks uzdevums un piedāvājums",
+        "text": "Neliels apmaksāts uzdevums, pēc tam skaidrs lēmums no mums."
+      }
     }
   }
 }

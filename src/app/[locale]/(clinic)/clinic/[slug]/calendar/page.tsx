@@ -60,7 +60,7 @@ export default async function ClinicCalendarPage({ params, searchParams }: Calen
 
   return (
     <>
-      <h2 className="text-2xl font-semibold text-navy">{t("title")}</h2>
+      <h2 className="font-semibold text-navy">{t("title")}</h2>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label={t("viewLabel")}>
           <ul className="flex gap-2">

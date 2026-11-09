@@ -44,17 +44,29 @@ export async function BookingPanel({ doctorSlug, clinics, serviceId, date }: Boo
                     href={`/doctors/${doctorSlug}?service=${service.id}`}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "block rounded-control border p-3 text-sm transition-colors",
+                      "flex items-center gap-3 rounded-control border p-3 text-sm transition-colors",
                       isActive
-                        ? "border-navy bg-brand text-white"
-                        : "border-line bg-surface text-ink hover:bg-mint",
+                        ? "border-brand bg-mint ring-2 ring-brand"
+                        : "border-line bg-surface hover:bg-mint",
                     )}
                   >
-                    <span className="block font-semibold">
-                      {service.name} · {common(`consultationType.${service.consultationType}`)}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2",
+                        isActive ? "border-brand bg-brand" : "border-line bg-surface",
+                      )}
+                    >
+                      {isActive ? <span className="size-2 rounded-full bg-white" /> : null}
                     </span>
-                    <span className="block">
-                      {clinic.displayName} · {formatEuroCents(service.priceCents, locale)}
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-navy">
+                        {service.name} · {common(`consultationType.${service.consultationType}`)}
+                      </span>
+                      <span className="block text-ink-muted">{clinic.displayName}</span>
+                    </span>
+                    <span className="font-semibold text-navy">
+                      {formatEuroCents(service.priceCents, locale)}
                     </span>
                   </Link>
                 </li>
