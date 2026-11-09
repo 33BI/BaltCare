@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 1 (Foundation) complete.** Search, accounts and booking are not implemented yet. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 2 (Public discovery) complete.** Home, specialties, doctor search, doctor and clinic profiles work against demo data. Accounts, booking and online availability are not implemented yet. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -39,7 +39,9 @@ Variables are validated with Zod in `src/lib/env.ts`. Never commit `.env.local`.
 - Schema: `src/server/db/schema`
 - Generate a migration after schema changes: `pnpm db:generate`
 - Apply migrations: `pnpm db:migrate`
-- Seed reference data (countries, cities, specialties), idempotent: `pnpm db:seed`
+- Seed reference data and fictional demo providers (18 doctors, 9 clinics, 25 services), idempotent: `pnpm db:seed`
+- Demo providers are flagged `is_demo`, are never marked verified, and are excluded from search engine indexing
+- Search needs the `unaccent` and `pg_trgm` extensions, created by migration `0002_search_extensions`
 
 ## Commands
 

@@ -1,10 +1,17 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-export async function LanguageSwitcher() {
-  const [activeLocale, t] = await Promise.all([getLocale(), getTranslations("LanguageSwitcher")]);
+export function LanguageSwitcher() {
+  const activeLocale = useLocale();
+  const t = useTranslations("LanguageSwitcher");
+  const pathname = usePathname();
+  const query = useSearchParams().toString();
+  const href = query === "" ? pathname : `${pathname}?${query}`;
 
   return (
     <nav aria-label={t("label")}>
@@ -14,7 +21,7 @@ export async function LanguageSwitcher() {
           return (
             <li key={locale}>
               <Link
-                href="/"
+                href={href}
                 locale={locale}
                 lang={locale}
                 hrefLang={locale}

@@ -35,3 +35,31 @@ Only country, city and specialty tables exist now. Other entities arrive with th
 ## pnpm build scripts disabled
 
 `pnpm-workspace.yaml` sets `allowBuilds` to false for `@parcel/watcher`, `@swc/core` and `esbuild`. They run with prebuilt binaries; nothing executes install scripts.
+
+## Demo providers are never verified
+
+All seeded doctors and clinics are fictional, flagged `is_demo`, labelled "Demo profile" in every language, excluded from indexing, and have status `pending`. The "verified only" filter therefore returns nothing until real, verified providers exist. That is the accurate result.
+
+## Search with PostgreSQL only
+
+`unaccent` plus `pg_trgm` give accent-insensitive substring search that is index-backed (so "berzina" finds "Bērziņa"), without an external search service. Relevance orders verified providers first, then trigram similarity of the name. Revisit if result sets grow beyond what trigram indexes handle well.
+
+## One result per doctor
+
+Search returns doctors, not doctor-clinic pairs. The card shows the clinic with the cheapest service inside the active location filter, and the price is the lowest matching service price.
+
+## Dynamic rendering for database pages
+
+Pages that read the database use dynamic rendering so builds do not need a database and data is never frozen at build time. Shared caching is deferred to Phase 8.
+
+## Filters are uncontrolled form fields
+
+The filter form syncs to the URL on submit and after a 350 ms debounce. Browser back and forward update results but do not reset the form fields; acceptable for now.
+
+## loading.tsx must not use next-intl
+
+A `loading.tsx` that calls `getTranslations()` runs before the layout has set the request locale and makes the whole request render in the default language. Loading skeletons are therefore text-free. Verified by an E2E test.
+
+## Clinic map deferred
+
+MapLibre needs a licensed tile provider. Choosing one is a cost and licensing decision, so the clinic profile links to OpenStreetMap until that decision is made.

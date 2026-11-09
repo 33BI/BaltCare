@@ -27,10 +27,13 @@ export async function seedReferenceData(database: Database): Promise<void> {
 
     await transaction
       .insert(specialties)
-      .values([...specialtySeeds])
+      .values(specialtySeeds.map((specialty, sortOrder) => ({ ...specialty, sortOrder })))
       .onConflictDoUpdate({
         target: specialties.slug,
-        set: { localizedName: sql`excluded.localized_name` },
+        set: {
+          localizedName: sql`excluded.localized_name`,
+          sortOrder: sql`excluded.sort_order`,
+        },
       });
   });
 }

@@ -8,6 +8,27 @@
       "when": 1794211322948,
       "tag": "0000_plain_edwin_jarvis",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794211749460,
+      "tag": "0001_wealthy_nuke",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794211750079,
+      "tag": "0002_search_extensions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794211934353,
+      "tag": "0003_zippy_ikaris",
+      "breakpoints": true
     }
   ]
 }

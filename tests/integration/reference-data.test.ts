@@ -1,4 +1,4 @@
-import { count } from "drizzle-orm";
+import { count, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { getDatabase, getPool } from "@/server/db/client";
 import { cities, countries, specialties } from "@/server/db/schema";
@@ -32,9 +32,9 @@ describe("reference data seeding", () => {
 
   it("rejects a country code outside the Baltic launch markets", async () => {
     await expect(
-      getDatabase()
-        .insert(countries)
-        .values({ code: "FI", name: "Finland", timeZone: "Europe/Helsinki" }),
+      getDatabase().execute(
+        sql`insert into country (code, name, time_zone) values (${"FI"}, ${"Finland"}, ${"Europe/Helsinki"})`,
+      ),
     ).rejects.toThrow();
   });
 });

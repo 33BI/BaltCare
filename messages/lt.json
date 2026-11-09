@@ -4,11 +4,20 @@
     "tagline": "Sveikatos priežiūra arčiau namų."
   },
   "Metadata": {
-    "description": "Ieškokite patikimų sveikatos priežiūros paslaugų teikėjų, palyginkite kainas ir užsiregistruokite vizitui Latvijoje, Lietuvoje ir Estijoje."
+    "description": "Ieškokite patikimų sveikatos priežiūros paslaugų teikėjų, palyginkite kainas ir užsiregistruokite vizitui Latvijoje, Lietuvoje ir Estijoje.",
+    "doctorsTitle": "Rasti gydytoją",
+    "doctorsDescription": "Ieškokite gydytojų pagal specialybę, miestą, kalbą, kainą ir konsultacijos tipą Latvijoje, Lietuvoje ir Estijoje.",
+    "specialtiesTitle": "Medicinos specialybės",
+    "specialtiesDescription": "Naršykite medicinos specialybes ir raskite gydytojų Baltijos šalyse."
   },
   "Accessibility": {
     "skipToContent": "Pereiti prie pagrindinio turinio",
-    "homeLink": "BaltCare pradžia"
+    "homeLink": "BaltCare pradžia",
+    "mainNavigation": "Pagrindinė navigacija"
+  },
+  "Navigation": {
+    "doctors": "Rasti gydytoją",
+    "specialties": "Specialybės"
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -26,10 +35,139 @@
     "LT": "Lietuva",
     "EE": "Estija"
   },
+  "Common": {
+    "demoBadge": "Demonstracinis profilis",
+    "verified": "Patikrintas",
+    "notVerified": "BaltCare dar nepatikrino",
+    "from": "nuo {price}",
+    "minutes": "{count} min.",
+    "consultationType": {
+      "in_person": "Vietoje",
+      "video": "Vaizdo"
+    },
+    "languages": {
+      "en": "Anglų",
+      "lv": "Latvių",
+      "lt": "Lietuvių",
+      "et": "Estų",
+      "ru": "Rusų"
+    },
+    "experience": "Patirtis: {count, plural, one {# metai} few {# metai} other {# metų}}",
+    "demoNotice": "Tai išgalvoti demonstraciniai profiliai, naudojami kuriant BaltCare. Tai nėra tikri gydytojai ar klinikos."
+  },
   "Home": {
     "title": "Raskite tinkamą gydytoją visoje Baltijoje.",
     "text": "Ieškokite patikimų sveikatos priežiūros paslaugų teikėjų, palyginkite kainas ir užsiregistruokite vizitui Latvijoje, Lietuvoje ir Estijoje.",
-    "status": "BaltCare dar kuriamas. Paieška ir registracija internetu kol kas neprieinamos."
+    "searchLabel": "Ieškoti gydytojų, klinikų, specialybių ar miestų",
+    "searchPlaceholder": "Gydytojas, klinika, specialybė ar miestas",
+    "findDoctor": "Rasti gydytoją",
+    "forClinics": "Klinikoms",
+    "countriesHeading": "Pasirinkite šalį",
+    "specialtiesHeading": "Naršyti pagal specialybę",
+    "seeAll": "Visos specialybės",
+    "featuredHeading": "Gydytojai BaltCare",
+    "featuredAll": "Visi gydytojai",
+    "howHeading": "Kaip veikia BaltCare",
+    "steps": {
+      "search": {
+        "title": "Ieškokite",
+        "text": "Raskite paslaugų teikėjus pagal specialybę, miestą, kalbą ir kainą."
+      },
+      "compare": {
+        "title": "Palyginkite",
+        "text": "Peržiūrėkite profilius, paslaugas ir kainas vienoje vietoje."
+      },
+      "book": {
+        "title": "Registruokitės",
+        "text": "Registracija internetu netrukus bus galima."
+      }
+    },
+    "whyHeading": "Kodėl rinktis BaltCare",
+    "why": {
+      "region": {
+        "title": "Sukurta Baltijai",
+        "text": "Viena vieta Latvijai, Lietuvai ir Estijai."
+      },
+      "language": {
+        "title": "Jūsų kalba",
+        "text": "Naršykite keturiomis kalbomis ir filtruokite gydytojus pagal jų kalbas."
+      },
+      "prices": {
+        "title": "Skaidrios kainos",
+        "text": "Konsultacijų kainos rodomos eurais prieš pasirenkant."
+      },
+      "privacy": {
+        "title": "Privatumas pirmiausia",
+        "text": "BaltCare nesaugo diagnozių, receptų ar medicininių įrašų."
+      }
+    },
+    "clinicsHeading": "Vadovaujate klinikai?",
+    "clinicsText": "BaltCare leis klinikoms vienoje vietoje valdyti gydytojus, tvarkaraščius ir registracijas.",
+    "clinicsNote": "Klinikų registracija dar neatidaryta."
+  },
+  "Search": {
+    "title": "Rasti gydytoją",
+    "filtersHeading": "Filtrai",
+    "queryLabel": "Gydytojas, klinika, specialybė ar miestas",
+    "country": "Šalis",
+    "anyCountry": "Bet kuri šalis",
+    "city": "Miestas",
+    "anyCity": "Bet kuris miestas",
+    "specialty": "Specialybė",
+    "anySpecialty": "Bet kuri specialybė",
+    "language": "Kalba",
+    "anyLanguage": "Bet kuri kalba",
+    "visitType": "Konsultacijos tipas",
+    "anyType": "Bet kuris tipas",
+    "priceRange": "Konsultacijos kaina (€)",
+    "minPrice": "Nuo",
+    "maxPrice": "Iki",
+    "verifiedOnly": "Tik patikrinti paslaugų teikėjai",
+    "sortBy": "Rikiuoti pagal",
+    "sort": {
+      "relevance": "Tinkamumo",
+      "price_asc": "Kaina: nuo mažiausios",
+      "price_desc": "Kaina: nuo didžiausios"
+    },
+    "apply": "Taikyti filtrus",
+    "clear": "Išvalyti filtrus",
+    "results": "{count, plural, one {Rastas # gydytojas} few {Rasti # gydytojai} other {Rasta # gydytojų}}",
+    "searching": "Atnaujinami rezultatai…",
+    "emptyTitle": "Nė vienas gydytojas neatitinka paieškos",
+    "emptyText": "Pabandykite pašalinti filtrą arba ieškoti kažko kito. Rezultatuose yra tik BaltCare registruoti paslaugų teikėjai.",
+    "viewProfile": "Peržiūrėti profilį",
+    "noAvailability": "Laisvi laikai bus rodomi čia, kai atsidarys registracija internetu.",
+    "paginationLabel": "Puslapiavimas",
+    "previous": "Ankstesnis",
+    "next": "Kitas",
+    "pageOf": "{page} puslapis iš {total}"
+  },
+  "Doctor": {
+    "about": "Apie gydytoją",
+    "specialties": "Specialybės",
+    "languages": "Kalbos",
+    "clinics": "Klinikos ir paslaugos",
+    "appointments": "Registracija",
+    "bookingUnavailable": "Registracija internetu dar neprieinama. Kai ji atsidarys, čia bus rodomos laisvos datos ir laikai.",
+    "bookButton": "Registruotis",
+    "reviews": "Atsiliepimai",
+    "noReviews": "Patikrintų atsiliepimų dar nėra.",
+    "breadcrumbLabel": "Naršymo kelias"
+  },
+  "Clinic": {
+    "contact": "Kontaktai",
+    "address": "Adresas",
+    "phone": "Telefonas",
+    "email": "El. paštas",
+    "location": "Vieta",
+    "openMap": "Atidaryti „OpenStreetMap“",
+    "doctors": "Gydytojai ir konsultacijų kainos",
+    "noDoctors": "Šiai klinikai dar nėra priskirtų gydytojų.",
+    "bookingUnavailable": "Registracija internetu dar neprieinama."
+  },
+  "Specialties": {
+    "title": "Medicinos specialybės",
+    "intro": "Pasirinkite specialybę ir pamatykite gydytojus Latvijoje, Lietuvoje ir Estijoje."
   },
   "Footer": {
     "disclaimer": "BaltCare padeda rasti sveikatos priežiūros paslaugų teikėjus ir užsiregistruoti vizitui. Platforma neteikia medicininių konsultacijų ar skubios pagalbos.",

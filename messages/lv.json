@@ -4,11 +4,20 @@
     "tagline": "Veselības aprūpe tuvāk mājām."
   },
   "Metadata": {
-    "description": "Meklējiet uzticamus veselības aprūpes sniedzējus, salīdziniet cenas un pierakstieties vizītei Latvijā, Lietuvā un Igaunijā."
+    "description": "Meklējiet uzticamus veselības aprūpes sniedzējus, salīdziniet cenas un pierakstieties vizītei Latvijā, Lietuvā un Igaunijā.",
+    "doctorsTitle": "Atrast ārstu",
+    "doctorsDescription": "Meklējiet ārstus pēc specialitātes, pilsētas, valodas, cenas un konsultācijas veida Latvijā, Lietuvā un Igaunijā.",
+    "specialtiesTitle": "Medicīnas specialitātes",
+    "specialtiesDescription": "Pārlūkojiet medicīnas specialitātes un atrodiet ārstus Baltijas valstīs."
   },
   "Accessibility": {
     "skipToContent": "Pāriet uz galveno saturu",
-    "homeLink": "BaltCare sākumlapa"
+    "homeLink": "BaltCare sākumlapa",
+    "mainNavigation": "Galvenā navigācija"
+  },
+  "Navigation": {
+    "doctors": "Atrast ārstu",
+    "specialties": "Specialitātes"
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -26,10 +35,139 @@
     "LT": "Lietuva",
     "EE": "Igaunija"
   },
+  "Common": {
+    "demoBadge": "Demonstrācijas profils",
+    "verified": "Pārbaudīts",
+    "notVerified": "BaltCare vēl nav pārbaudījis",
+    "from": "no {price}",
+    "minutes": "{count} min",
+    "consultationType": {
+      "in_person": "Klātienē",
+      "video": "Video"
+    },
+    "languages": {
+      "en": "Angļu",
+      "lv": "Latviešu",
+      "lt": "Lietuviešu",
+      "et": "Igauņu",
+      "ru": "Krievu"
+    },
+    "experience": "Pieredze: {count, plural, zero {# gadi} one {# gads} other {# gadi}}",
+    "demoNotice": "Šie ir izdomāti demonstrācijas profili, ko izmanto BaltCare izstrādes laikā. Tie nav īsti ārsti vai klīnikas."
+  },
   "Home": {
     "title": "Atrodiet piemērotāko ārstu Baltijā.",
     "text": "Meklējiet uzticamus veselības aprūpes sniedzējus, salīdziniet cenas un pierakstieties vizītei Latvijā, Lietuvā un Igaunijā.",
-    "status": "BaltCare tiek izstrādāts. Meklēšana un tiešsaistes pieraksts vēl nav pieejami."
+    "searchLabel": "Meklēt ārstus, klīnikas, specialitātes vai pilsētas",
+    "searchPlaceholder": "Ārsts, klīnika, specialitāte vai pilsēta",
+    "findDoctor": "Atrast ārstu",
+    "forClinics": "Klīnikām",
+    "countriesHeading": "Izvēlieties valsti",
+    "specialtiesHeading": "Pārlūkot pēc specialitātes",
+    "seeAll": "Skatīt visas specialitātes",
+    "featuredHeading": "Ārsti BaltCare",
+    "featuredAll": "Skatīt visus ārstus",
+    "howHeading": "Kā darbojas BaltCare",
+    "steps": {
+      "search": {
+        "title": "Meklējiet",
+        "text": "Atrodiet sniedzējus pēc specialitātes, pilsētas, valodas un cenas."
+      },
+      "compare": {
+        "title": "Salīdziniet",
+        "text": "Apskatiet profilus, pakalpojumus un cenas blakus."
+      },
+      "book": {
+        "title": "Pierakstieties",
+        "text": "Tiešsaistes pieraksts drīzumā būs pieejams."
+      }
+    },
+    "whyHeading": "Kāpēc izvēlēties BaltCare",
+    "why": {
+      "region": {
+        "title": "Veidots Baltijai",
+        "text": "Viena vieta Latvijai, Lietuvai un Igaunijai."
+      },
+      "language": {
+        "title": "Jūsu valodā",
+        "text": "Pārlūkojiet četrās valodās un filtrējiet ārstus pēc valodām, kurās viņi runā."
+      },
+      "prices": {
+        "title": "Caurspīdīgas cenas",
+        "text": "Konsultāciju cenas tiek rādītas eiro jau pirms izvēles."
+      },
+      "privacy": {
+        "title": "Privātums pirmajā vietā",
+        "text": "BaltCare neglabā diagnozes, receptes vai medicīniskos ierakstus."
+      }
+    },
+    "clinicsHeading": "Vadāt klīniku?",
+    "clinicsText": "BaltCare ļaus klīnikām pārvaldīt ārstus, grafikus un pierakstus vienuviet.",
+    "clinicsNote": "Klīniku pieteikšanās vēl nav atvērta."
+  },
+  "Search": {
+    "title": "Atrast ārstu",
+    "filtersHeading": "Filtri",
+    "queryLabel": "Ārsts, klīnika, specialitāte vai pilsēta",
+    "country": "Valsts",
+    "anyCountry": "Jebkura valsts",
+    "city": "Pilsēta",
+    "anyCity": "Jebkura pilsēta",
+    "specialty": "Specialitāte",
+    "anySpecialty": "Jebkura specialitāte",
+    "language": "Runātā valoda",
+    "anyLanguage": "Jebkura valoda",
+    "visitType": "Konsultācijas veids",
+    "anyType": "Jebkurš veids",
+    "priceRange": "Cena par konsultāciju (€)",
+    "minPrice": "No",
+    "maxPrice": "Līdz",
+    "verifiedOnly": "Tikai pārbaudīti sniedzēji",
+    "sortBy": "Kārtot pēc",
+    "sort": {
+      "relevance": "Atbilstības",
+      "price_asc": "Cena: no zemākās",
+      "price_desc": "Cena: no augstākās"
+    },
+    "apply": "Lietot filtrus",
+    "clear": "Notīrīt filtrus",
+    "results": "{count, plural, zero {Atrasti # ārsti} one {Atrasts # ārsts} other {Atrasti # ārsti}}",
+    "searching": "Atjaunina rezultātus…",
+    "emptyTitle": "Neviens ārsts neatbilst meklēšanai",
+    "emptyText": "Mēģiniet noņemt kādu filtru vai meklēt ko citu. Rezultātos ir tikai BaltCare reģistrētie sniedzēji.",
+    "viewProfile": "Skatīt profilu",
+    "noAvailability": "Pieejamie laiki parādīsies šeit, kad tiks atvērts tiešsaistes pieraksts.",
+    "paginationLabel": "Lapošana",
+    "previous": "Iepriekšējā",
+    "next": "Nākamā",
+    "pageOf": "{page}. lapa no {total}"
+  },
+  "Doctor": {
+    "about": "Par ārstu",
+    "specialties": "Specialitātes",
+    "languages": "Valodas",
+    "clinics": "Klīnikas un pakalpojumi",
+    "appointments": "Pieraksts",
+    "bookingUnavailable": "Tiešsaistes pieraksts vēl nav pieejams. Pieejamie datumi un laiki tiks rādīti šeit, kad tas tiks atvērts.",
+    "bookButton": "Pierakstīties",
+    "reviews": "Atsauksmes",
+    "noReviews": "Pārbaudītu atsauksmju vēl nav.",
+    "breadcrumbLabel": "Navigācijas ceļš"
+  },
+  "Clinic": {
+    "contact": "Kontakti",
+    "address": "Adrese",
+    "phone": "Tālrunis",
+    "email": "E-pasts",
+    "location": "Atrašanās vieta",
+    "openMap": "Atvērt OpenStreetMap",
+    "doctors": "Ārsti un konsultāciju cenas",
+    "noDoctors": "Šai klīnikai vēl nav pievienotu ārstu.",
+    "bookingUnavailable": "Tiešsaistes pieraksts vēl nav pieejams."
+  },
+  "Specialties": {
+    "title": "Medicīnas specialitātes",
+    "intro": "Izvēlieties specialitāti, lai redzētu ārstus Latvijā, Lietuvā un Igaunijā."
   },
   "Footer": {
     "disclaimer": "BaltCare palīdz atrast veselības aprūpes sniedzējus un pieteikties vizītei. Tas nesniedz medicīniskas konsultācijas vai neatliekamo palīdzību.",

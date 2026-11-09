@@ -4,11 +4,20 @@
     "tagline": "Healthcare, closer to home."
   },
   "Metadata": {
-    "description": "Search trusted healthcare providers, compare prices, and book appointments in Latvia, Lithuania, and Estonia."
+    "description": "Search trusted healthcare providers, compare prices, and book appointments in Latvia, Lithuania, and Estonia.",
+    "doctorsTitle": "Find a doctor",
+    "doctorsDescription": "Search doctors by specialty, city, language, price and consultation type across Latvia, Lithuania and Estonia.",
+    "specialtiesTitle": "Medical specialties",
+    "specialtiesDescription": "Browse medical specialties and find doctors in the Baltic countries."
   },
   "Accessibility": {
     "skipToContent": "Skip to main content",
-    "homeLink": "BaltCare home"
+    "homeLink": "BaltCare home",
+    "mainNavigation": "Main navigation"
+  },
+  "Navigation": {
+    "doctors": "Find a doctor",
+    "specialties": "Specialties"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -26,10 +35,139 @@
     "LT": "Lithuania",
     "EE": "Estonia"
   },
+  "Common": {
+    "demoBadge": "Demo profile",
+    "verified": "Verified",
+    "notVerified": "Not yet verified by BaltCare",
+    "from": "from {price}",
+    "minutes": "{count} min",
+    "consultationType": {
+      "in_person": "In person",
+      "video": "Video"
+    },
+    "languages": {
+      "en": "English",
+      "lv": "Latvian",
+      "lt": "Lithuanian",
+      "et": "Estonian",
+      "ru": "Russian"
+    },
+    "experience": "Experience: {count, plural, one {# year} other {# years}}",
+    "demoNotice": "These are fictional demo profiles used while BaltCare is being built. They are not real doctors or clinics."
+  },
   "Home": {
     "title": "Find the right doctor across the Baltics.",
     "text": "Search trusted healthcare providers, compare prices, and book appointments in Latvia, Lithuania, and Estonia.",
-    "status": "BaltCare is under construction. Search and online booking are not available yet."
+    "searchLabel": "Search doctors, clinics, specialties or cities",
+    "searchPlaceholder": "Doctor, clinic, specialty or city",
+    "findDoctor": "Find a doctor",
+    "forClinics": "For clinics",
+    "countriesHeading": "Choose a country",
+    "specialtiesHeading": "Browse by specialty",
+    "seeAll": "See all specialties",
+    "featuredHeading": "Doctors on BaltCare",
+    "featuredAll": "See all doctors",
+    "howHeading": "How BaltCare works",
+    "steps": {
+      "search": {
+        "title": "Search",
+        "text": "Find providers by specialty, city, language and price."
+      },
+      "compare": {
+        "title": "Compare",
+        "text": "Review profiles, services and prices side by side."
+      },
+      "book": {
+        "title": "Book",
+        "text": "Online booking is coming soon."
+      }
+    },
+    "whyHeading": "Why choose BaltCare",
+    "why": {
+      "region": {
+        "title": "Built for the Baltics",
+        "text": "One place for Latvia, Lithuania and Estonia."
+      },
+      "language": {
+        "title": "Your language",
+        "text": "Browse in four languages and filter doctors by the languages they speak."
+      },
+      "prices": {
+        "title": "Transparent prices",
+        "text": "Consultation prices are shown in euros before you choose."
+      },
+      "privacy": {
+        "title": "Privacy first",
+        "text": "BaltCare does not store diagnoses, prescriptions or medical records."
+      }
+    },
+    "clinicsHeading": "Run a clinic?",
+    "clinicsText": "BaltCare will let clinics manage doctors, schedules and bookings in one workspace.",
+    "clinicsNote": "Clinic onboarding is not open yet."
+  },
+  "Search": {
+    "title": "Find a doctor",
+    "filtersHeading": "Filters",
+    "queryLabel": "Doctor, clinic, specialty or city",
+    "country": "Country",
+    "anyCountry": "Any country",
+    "city": "City",
+    "anyCity": "Any city",
+    "specialty": "Specialty",
+    "anySpecialty": "Any specialty",
+    "language": "Spoken language",
+    "anyLanguage": "Any language",
+    "visitType": "Consultation type",
+    "anyType": "Any type",
+    "priceRange": "Price per consultation (€)",
+    "minPrice": "From",
+    "maxPrice": "To",
+    "verifiedOnly": "Verified providers only",
+    "sortBy": "Sort by",
+    "sort": {
+      "relevance": "Relevance",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low"
+    },
+    "apply": "Apply filters",
+    "clear": "Clear filters",
+    "results": "{count, plural, one {# doctor found} other {# doctors found}}",
+    "searching": "Updating results…",
+    "emptyTitle": "No doctors match your search",
+    "emptyText": "Try removing a filter or searching for something else. Results only include providers listed on BaltCare.",
+    "viewProfile": "View profile",
+    "noAvailability": "Appointment times will appear here once online booking opens.",
+    "paginationLabel": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
+  },
+  "Doctor": {
+    "about": "About",
+    "specialties": "Specialties",
+    "languages": "Languages",
+    "clinics": "Clinics and services",
+    "appointments": "Appointments",
+    "bookingUnavailable": "Online booking is not available yet. Available dates and times will be shown here when it opens.",
+    "bookButton": "Book appointment",
+    "reviews": "Reviews",
+    "noReviews": "No verified reviews yet.",
+    "breadcrumbLabel": "Breadcrumb"
+  },
+  "Clinic": {
+    "contact": "Contact",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "location": "Location",
+    "openMap": "Open in OpenStreetMap",
+    "doctors": "Doctors and consultation prices",
+    "noDoctors": "No doctors are listed for this clinic yet.",
+    "bookingUnavailable": "Online booking is not available yet."
+  },
+  "Specialties": {
+    "title": "Medical specialties",
+    "intro": "Choose a specialty to see doctors across Latvia, Lithuania and Estonia."
   },
   "Footer": {
     "disclaimer": "BaltCare helps you find and book healthcare providers. It does not provide medical advice or emergency services.",

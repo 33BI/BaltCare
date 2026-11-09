@@ -24,13 +24,21 @@ tests/                 unit, integration, e2e.
 - Feature services hold business rules and depend on repository functions, not on SQL.
 - Repositories are the only code that touches Drizzle. Public response types are separate from table types so private columns cannot leak.
 - All untrusted input is parsed with Zod at the boundary (server actions, route handlers, search params).
-- Server Components by default; Client Components only where interaction requires them (currently only the route error boundary).
+- Server Components by default; Client Components only where interaction requires them: the route error boundary, the language switcher and the filter form.
 
 ## Internationalization
 
 next-intl with `localePrefix: "always"`. `src/proxy.ts` (the Next.js 16 replacement for middleware) negotiates the locale. Messages are typed from `messages/en.json` through `src/types/next-intl.d.ts`, and a unit test enforces that all dictionaries have identical keys and ICU placeholders. Specialty names are stored localized in the database.
 
-## Data flow (current)
+## Public discovery (Phase 2)
+
+- `features/search/search-criteria.ts` parses URL query parameters with Zod. Invalid values are dropped, never rejected, so every URL renders.
+- `features/doctors/doctor-search-repository.ts` runs one ranked, filtered, paginated query (aggregating the lowest matching price per doctor, with `count(*) over()` for the total) and then four batched queries to hydrate the page. There is no per-row querying.
+- Text search uses `search_normalize()` (lowercase plus `unaccent`, declared immutable) with trigram GIN indexes on doctor, clinic and city names. `LIKE` wildcards in user input are escaped.
+- Filters submit through a small client component (`filter-form.tsx`) that debounces input and pushes the URL. Everything else is a Server Component.
+- Pages that read the database are rendered dynamically. HTTP caching for public pages is a Phase 8 task.
+
+## Data flow
 
 Request → proxy (locale) → Server Component → next-intl messages → HTML. The only dynamic endpoint is `/api/health`, which runs `select 1` and returns 503 when the database is unreachable.
 
@@ -40,7 +48,9 @@ Planned for Phase 3 with Better Auth. Rules fixed now: roles are resolved server
 
 ## Database design
 
-Phase 1 contains reference data: `country` (check-constrained to LV, LT, EE, with IANA time zone), `city` (unique per country slug, coordinate range checks) and `specialty` (localized names as JSONB). Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
+Reference data: `country` (check-constrained to LV, LT, EE, with IANA time zone), `city` (unique per country slug, coordinate range checks) and `specialty` (localized names as JSONB). Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_language` and `service` (price in integer cents, EUR only, one row per clinic, doctor, specialty and consultation type). Verification status is an enum; rejected providers are never shown.
+
+Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 
 ## Booking concurrency strategy (planned, Phase 4)
 

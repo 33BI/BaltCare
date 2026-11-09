@@ -4,11 +4,20 @@
     "tagline": "Tervishoid kodule lähemal."
   },
   "Metadata": {
-    "description": "Otsi usaldusväärseid tervishoiuteenuse osutajaid, võrdle hindu ja broneeri aeg Lätis, Leedus ja Eestis."
+    "description": "Otsi usaldusväärseid tervishoiuteenuse osutajaid, võrdle hindu ja broneeri aeg Lätis, Leedus ja Eestis.",
+    "doctorsTitle": "Leia arst",
+    "doctorsDescription": "Otsi arste eriala, linna, keele, hinna ja vastuvõtu tüübi järgi Lätis, Leedus ja Eestis.",
+    "specialtiesTitle": "Meditsiinierialad",
+    "specialtiesDescription": "Sirvi meditsiinierialasid ja leia arste Baltimaades."
   },
   "Accessibility": {
     "skipToContent": "Liigu põhisisu juurde",
-    "homeLink": "BaltCare avaleht"
+    "homeLink": "BaltCare avaleht",
+    "mainNavigation": "Peamenüü"
+  },
+  "Navigation": {
+    "doctors": "Leia arst",
+    "specialties": "Erialad"
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -26,10 +35,139 @@
     "LT": "Leedu",
     "EE": "Eesti"
   },
+  "Common": {
+    "demoBadge": "Demoprofiil",
+    "verified": "Kontrollitud",
+    "notVerified": "BaltCare pole veel kontrollinud",
+    "from": "alates {price}",
+    "minutes": "{count} min",
+    "consultationType": {
+      "in_person": "Kohapeal",
+      "video": "Video"
+    },
+    "languages": {
+      "en": "Inglise",
+      "lv": "Läti",
+      "lt": "Leedu",
+      "et": "Eesti",
+      "ru": "Vene"
+    },
+    "experience": "Töökogemus: {count, plural, one {# aasta} other {# aastat}}",
+    "demoNotice": "Need on väljamõeldud demoprofiilid, mida kasutatakse BaltCare'i arenduse ajal. Need ei ole päris arstid ega kliinikud."
+  },
   "Home": {
     "title": "Leia sobiv arst kogu Baltikumis.",
     "text": "Otsi usaldusväärseid tervishoiuteenuse osutajaid, võrdle hindu ja broneeri aeg Lätis, Leedus ja Eestis.",
-    "status": "BaltCare on arendamisel. Otsing ja veebipõhine broneerimine ei ole veel saadaval."
+    "searchLabel": "Otsi arste, kliinikuid, erialasid või linnu",
+    "searchPlaceholder": "Arst, kliinik, eriala või linn",
+    "findDoctor": "Leia arst",
+    "forClinics": "Kliinikutele",
+    "countriesHeading": "Vali riik",
+    "specialtiesHeading": "Sirvi eriala järgi",
+    "seeAll": "Vaata kõiki erialasid",
+    "featuredHeading": "Arstid BaltCare'is",
+    "featuredAll": "Vaata kõiki arste",
+    "howHeading": "Kuidas BaltCare töötab",
+    "steps": {
+      "search": {
+        "title": "Otsi",
+        "text": "Leia teenuseosutajad eriala, linna, keele ja hinna järgi."
+      },
+      "compare": {
+        "title": "Võrdle",
+        "text": "Vaata profiile, teenuseid ja hindu ühes kohas."
+      },
+      "book": {
+        "title": "Broneeri",
+        "text": "Veebipõhine broneerimine tuleb peagi."
+      }
+    },
+    "whyHeading": "Miks valida BaltCare",
+    "why": {
+      "region": {
+        "title": "Loodud Baltikumile",
+        "text": "Üks koht Lätile, Leedule ja Eestile."
+      },
+      "language": {
+        "title": "Sinu keeles",
+        "text": "Sirvi neljas keeles ja filtreeri arste nende kõneldavate keelte järgi."
+      },
+      "prices": {
+        "title": "Läbipaistvad hinnad",
+        "text": "Vastuvõtu hinnad on eurodes näha enne valikut."
+      },
+      "privacy": {
+        "title": "Privaatsus esikohal",
+        "text": "BaltCare ei salvesta diagnoose, retsepte ega meditsiinilisi andmeid."
+      }
+    },
+    "clinicsHeading": "Juhid kliinikut?",
+    "clinicsText": "BaltCare võimaldab kliinikutel hallata arste, ajakavasid ja broneeringuid ühes töökeskkonnas.",
+    "clinicsNote": "Kliinikute registreerimine pole veel avatud."
+  },
+  "Search": {
+    "title": "Leia arst",
+    "filtersHeading": "Filtrid",
+    "queryLabel": "Arst, kliinik, eriala või linn",
+    "country": "Riik",
+    "anyCountry": "Mis tahes riik",
+    "city": "Linn",
+    "anyCity": "Mis tahes linn",
+    "specialty": "Eriala",
+    "anySpecialty": "Mis tahes eriala",
+    "language": "Kõneldav keel",
+    "anyLanguage": "Mis tahes keel",
+    "visitType": "Vastuvõtu tüüp",
+    "anyType": "Mis tahes tüüp",
+    "priceRange": "Vastuvõtu hind (€)",
+    "minPrice": "Alates",
+    "maxPrice": "Kuni",
+    "verifiedOnly": "Ainult kontrollitud teenuseosutajad",
+    "sortBy": "Sorteeri",
+    "sort": {
+      "relevance": "Asjakohasus",
+      "price_asc": "Hind: odavamast",
+      "price_desc": "Hind: kallimast"
+    },
+    "apply": "Rakenda filtrid",
+    "clear": "Tühjenda filtrid",
+    "results": "{count, plural, one {Leitud # arst} other {Leitud # arsti}}",
+    "searching": "Tulemusi uuendatakse…",
+    "emptyTitle": "Ükski arst ei vasta otsingule",
+    "emptyText": "Proovi mõni filter eemaldada või otsi midagi muud. Tulemustes on ainult BaltCare'is registreeritud teenuseosutajad.",
+    "viewProfile": "Vaata profiili",
+    "noAvailability": "Vabad ajad ilmuvad siia, kui veebipõhine broneerimine avatakse.",
+    "paginationLabel": "Lehekülgede vahetus",
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "pageOf": "Lehekülg {page} / {total}"
+  },
+  "Doctor": {
+    "about": "Arsti kohta",
+    "specialties": "Erialad",
+    "languages": "Keeled",
+    "clinics": "Kliinikud ja teenused",
+    "appointments": "Broneerimine",
+    "bookingUnavailable": "Veebipõhine broneerimine ei ole veel saadaval. Vabad kuupäevad ja ajad ilmuvad siia, kui see avatakse.",
+    "bookButton": "Broneeri aeg",
+    "reviews": "Arvustused",
+    "noReviews": "Kontrollitud arvustusi veel ei ole.",
+    "breadcrumbLabel": "Navigatsiooniteekond"
+  },
+  "Clinic": {
+    "contact": "Kontakt",
+    "address": "Aadress",
+    "phone": "Telefon",
+    "email": "E-post",
+    "location": "Asukoht",
+    "openMap": "Ava OpenStreetMapis",
+    "doctors": "Arstid ja vastuvõtu hinnad",
+    "noDoctors": "Sellele kliinikule pole veel arste lisatud.",
+    "bookingUnavailable": "Veebipõhine broneerimine ei ole veel saadaval."
+  },
+  "Specialties": {
+    "title": "Meditsiinierialad",
+    "intro": "Vali eriala, et näha arste Lätis, Leedus ja Eestis."
   },
   "Footer": {
     "disclaimer": "BaltCare aitab leida tervishoiuteenuse osutajaid ja aega broneerida. See ei paku meditsiinilist nõustamist ega kiirabi.",
