@@ -4,3 +4,4 @@ export * from "./auth";
 export * from "./patients";
 export * from "./booking";
 export * from "./clinic-members";
+export * from "./admin";

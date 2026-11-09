@@ -22,7 +22,8 @@
     "register": "Sukurti paskyrą",
     "account": "Mano paskyra",
     "signOut": "Atsijungti",
-    "workspace": "Klinikos darbo erdvė"
+    "workspace": "Klinikos darbo erdvė",
+    "admin": "Administravimas"
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -260,7 +261,19 @@
       "accountSuspended": "Ši paskyra sustabdyta.",
       "invalidToken": "Ši nuoroda negalioja arba nebegalioja.",
       "invalidPassword": "Dabartinis slaptažodis neteisingas.",
-      "generic": "Įvyko klaida. Bandykite dar kartą."
+      "generic": "Įvyko klaida. Bandykite dar kartą.",
+      "invalidCode": "Šis kodas netinkamas. Bandykite dar kartą."
+    },
+    "twoFactor": {
+      "title": "Dviejų veiksnių autentifikavimas",
+      "text": "Įveskite 6 skaitmenų kodą iš autentifikavimo programėlės.",
+      "backupText": "Įveskite vieną iš atsarginių kodų. Kiekvienas kodas galioja vieną kartą.",
+      "code": "Autentifikavimo kodas",
+      "backupCode": "Atsarginis kodas",
+      "submit": "Patvirtinti",
+      "submitting": "Tikrinama…",
+      "useBackup": "Naudoti atsarginį kodą",
+      "useApp": "Naudoti autentifikavimo programėlę"
     }
   },
   "Account": {
@@ -559,7 +572,9 @@
       "verification": "Patikrinimo būsena",
       "members": "Klinikos administratoriai",
       "membersNote": "Susisiekite su BaltCare, kad pridėtumėte ar pašalintumėte administratorius."
-    },
+    }
+  },
+  "Forms": {
     "codes": {
       "required": "Šis laukas privalomas.",
       "nameLength": "Įveskite nuo 2 iki 100 simbolių vardą.",
@@ -602,7 +617,190 @@
       "exceptionAdded": "Laisvas laikas pridėtas. Viešoji registracija atnaujinta.",
       "exceptionAddedAffected": "Laisvas laikas pridėtas. {count, plural, one {Persidengia # esamas vizitas} few {Persidengia # esami vizitai} other {Persidengia # esamų vizitų}}; susisiekite su pacientais arba atšaukite juos.",
       "exceptionRemoved": "Laisvas laikas pašalintas. Viešoji registracija atnaujinta.",
-      "statusChanged": "Vizitas atnaujintas."
+      "statusChanged": "Vizitas atnaujintas.",
+      "noteRequired": "Atmetant reikia nurodyti priežastį.",
+      "noteLong": "Naudokite ne daugiau kaip 500 simbolių.",
+      "slugInvalid": "Naudokite 2–50 mažųjų raidžių, skaitmenų ir pavienių brūkšnelių.",
+      "slugTaken": "Šis identifikatorius jau naudojamas.",
+      "coordinateInvalid": "Įveskite tinkamą koordinatę.",
+      "sortOrderInvalid": "Įveskite sveikąjį skaičių nuo 0 iki 1000.",
+      "selfAction": "Šio veiksmo su savo paskyra atlikti negalima.",
+      "adminProtected": "Platformos administratorių čia sustabdyti negalima.",
+      "alreadyMember": "Šis naudotojas jau administruoja šią kliniką.",
+      "notMember": "Šis naudotojas neadministruoja šios klinikos.",
+      "unchanged": "Niekas nepasikeitė.",
+      "verificationSaved": "Patikrinimo būsena išsaugota.",
+      "userStatusSaved": "Paskyros būsena išsaugota.",
+      "membershipAdded": "Klinikos administratorius pridėtas.",
+      "membershipRemoved": "Klinikos administratorius pašalintas.",
+      "specialtyCreated": "Specialybė pridėta.",
+      "specialtySaved": "Specialybė išsaugota.",
+      "cityCreated": "Miestas pridėtas.",
+      "citySaved": "Miestas išsaugotas.",
+      "reviewModerated": "Atsiliepimas peržiūrėtas."
+    }
+  },
+  "Admin": {
+    "nav": {
+      "label": "Administravimo navigacija",
+      "overview": "Apžvalga",
+      "clinics": "Klinikų tvirtinimas",
+      "doctors": "Gydytojų patikrinimas",
+      "users": "Naudotojai",
+      "specialties": "Specialybės",
+      "cities": "Miestai",
+      "reviews": "Atsiliepimų moderavimas",
+      "audit": "Audito žurnalas",
+      "security": "Sauga"
+    },
+    "workspace": {
+      "title": "Platformos administravimas"
+    },
+    "overview": {
+      "stats": {
+        "pendingClinics": "Klinikos, laukiančios patikrinimo",
+        "pendingDoctors": "Gydytojai, laukiantys patikrinimo",
+        "pendingReviews": "Atsiliepimai moderuoti",
+        "users": "Paskyros",
+        "upcomingAppointments": "Artimiausi vizitai"
+      },
+      "shortcuts": "Eiti į"
+    },
+    "verification": {
+      "scopeLabel": "Patikrinimo būsena",
+      "scopes": {
+        "pending": "Laukiama patikrinimo",
+        "verified": "Patikrinti",
+        "rejected": "Atmesti",
+        "all": "Visi"
+      },
+      "statuses": {
+        "pending": "Laukiama patikrinimo",
+        "verified": "Patikrintas",
+        "rejected": "Atmestas"
+      },
+      "status": "Būsena",
+      "note": "Priežastis ar pastaba (privaloma atmetant)",
+      "save": "Išsaugoti sprendimą",
+      "empty": "Nėra ką rodyti.",
+      "demo": "Demo",
+      "clinicsTitle": "Klinikų tvirtinimas",
+      "doctorsTitle": "Gydytojų patikrinimas",
+      "legalName": "Juridinis pavadinimas",
+      "worksAt": "Dirba",
+      "currentNote": "Dabartinė pastaba",
+      "rejectedHint": "Atmestas paslaugų teikėjas pašalinamas iš paieškos, profilių ir registracijos."
+    },
+    "users": {
+      "title": "Naudotojai",
+      "searchLabel": "Ieškoti pagal vardą ar el. paštą",
+      "search": "Ieškoti",
+      "results": "{count, plural, one {# paskyra} few {# paskyros} other {# paskyrų}}",
+      "empty": "Nėra atitinkančių paskyrų.",
+      "roles": {
+        "patient": "Pacientas",
+        "doctor": "Gydytojas",
+        "clinic_admin": "Klinikos administratorius",
+        "platform_admin": "Platformos administratorius"
+      },
+      "statuses": {
+        "active": "Aktyvi",
+        "suspended": "Sustabdyta"
+      },
+      "emailVerified": "El. paštas patvirtintas",
+      "emailUnverified": "El. paštas nepatvirtintas",
+      "twoFactor": "Dviejų veiksnių įjungta",
+      "suspend": "Sustabdyti paskyrą",
+      "reactivate": "Atnaujinti paskyrą",
+      "clinics": "Klinikų administratorius",
+      "noClinics": "Klinikų nėra.",
+      "removeAdmin": "Pašalinti",
+      "addAdmin": "Pridėti kaip klinikos administratorių",
+      "clinic": "Klinika",
+      "add": "Pridėti",
+      "you": "Jūs",
+      "previous": "Ankstesnis",
+      "next": "Kitas",
+      "pageOf": "{page} puslapis iš {total}",
+      "paginationLabel": "Puslapiavimas"
+    },
+    "specialties": {
+      "title": "Specialybės",
+      "add": "Pridėti specialybę",
+      "slug": "Identifikatorius (mažosios raidės, brūkšneliai)",
+      "nameEn": "Pavadinimas (angliškai)",
+      "nameLv": "Pavadinimas (latviškai)",
+      "nameLt": "Pavadinimas (lietuviškai)",
+      "nameEt": "Pavadinimas (estiškai)",
+      "sortOrder": "Rodymo tvarka",
+      "create": "Pridėti specialybę",
+      "save": "Išsaugoti specialybę",
+      "edit": "Redaguoti"
+    },
+    "cities": {
+      "title": "Miestai",
+      "add": "Pridėti miestą",
+      "country": "Šalis",
+      "slug": "Identifikatorius (mažosios raidės, brūkšneliai)",
+      "name": "Pavadinimas",
+      "latitude": "Platuma",
+      "longitude": "Ilguma",
+      "create": "Pridėti miestą",
+      "save": "Išsaugoti miestą",
+      "edit": "Redaguoti"
+    },
+    "reviews": {
+      "title": "Atsiliepimų moderavimas",
+      "scopeLabel": "Moderavimo būsena",
+      "scopes": {
+        "pending": "Laukia",
+        "approved": "Patvirtinti",
+        "rejected": "Atmesti"
+      },
+      "empty": "Nėra atsiliepimų, kuriuos būtų galima rodyti.",
+      "rating": "Įvertinimas: {rating} iš 5",
+      "doctor": "Gydytojas",
+      "author": "Pacientas",
+      "approve": "Patvirtinti",
+      "reject": "Atmesti"
+    },
+    "audit": {
+      "title": "Audito žurnalas",
+      "filtersLabel": "Filtrai",
+      "action": "Veiksmas",
+      "resource": "Išteklius",
+      "all": "Visi",
+      "apply": "Taikyti",
+      "when": "Kada",
+      "who": "Kas",
+      "details": "Išsami informacija",
+      "system": "Operatoriaus komanda",
+      "deletedActor": "Ištrinta paskyra",
+      "empty": "Atitinkančių įrašų nėra.",
+      "total": "{count, plural, one {# įrašas} few {# įrašai} other {# įrašų}}"
+    },
+    "security": {
+      "title": "Sauga",
+      "required": "Administratoriai privalo naudoti dviejų veiksnių autentifikavimą. Nustatykite jį, kad tęstumėte.",
+      "enabledTitle": "Dviejų veiksnių autentifikavimas įjungtas",
+      "enabledText": "Jūsų paskyra kaskart prisijungiant paprašo kodo iš autentifikavimo programėlės.",
+      "startTitle": "Nustatyti dviejų veiksnių autentifikavimą",
+      "startText": "Patvirtinkite slaptažodį, kad sugeneruotumėte slaptą raktą autentifikavimo programėlei.",
+      "password": "Slaptažodis",
+      "start": "Sugeneruoti raktą",
+      "starting": "Generuojama…",
+      "secretTitle": "1. Pridėkite raktą prie programėlės",
+      "secretText": "Autentifikavimo programėlėje pridėkite paskyrą rankiniu būdu ir įveskite šį raktą (pagal laiką, 6 skaitmenys).",
+      "secretLabel": "Slaptas raktas",
+      "backupTitle": "2. Išsaugokite atsarginius kodus",
+      "backupText": "Kiekvienas kodas galioja vieną kartą, jei prarasite prieigą prie programėlės. Jie rodomi tik dabar.",
+      "verifyTitle": "3. Patvirtinkite kodu",
+      "code": "6 skaitmenų kodas",
+      "verify": "Įjungti dviejų veiksnių",
+      "verifying": "Tikrinama…",
+      "disableTitle": "Išjungti dviejų veiksnių",
+      "disableText": "Prarasite prieigą prie administravimo, kol nustatysite iš naujo.",
+      "disable": "Išjungti"
     }
   }
 }

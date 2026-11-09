@@ -43,6 +43,14 @@ Reference: OWASP ASVS 5. Nothing here is a claim of legal or GDPR compliance; se
 - Appointment status changes are transactional, follow the state machine and record the acting user.
 - Granting clinic access is an operator command, not an endpoint.
 
+## Administration security (Phase 6)
+
+- Administrators must use TOTP two-factor authentication; pages redirect to enrollment and every server action refuses without it. Backup codes are shown once at enrollment.
+- Administration is invisible to others (404). Privileged roles are granted only by operator command.
+- Suspension revokes sessions immediately; administrators cannot suspend themselves or each other.
+- Every administrative mutation is audited transactionally with the actor and the before and after state.
+- Search input in the user list is escaped for wildcard characters and length limited.
+
 ## Data handling
 
 The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appointment context can still reveal health information, so notification subjects and logs must not contain it. Development uses fictional data only.
@@ -57,7 +65,7 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 
 ## Unresolved risks
 
-- No second factor yet; required for clinic and platform administrators (clinic administrators currently use email and password only).
+- Two-factor is enforced for platform administrators only; clinic administrators still use email and password, and the administration gate does not re-verify the second factor per session (see ROADMAP).
 - Clinic administrators can see patient names and phone numbers for their appointments; the legal basis and retention for this need privacy review.
 - Email failures are not recorded or retried (see DECISIONS.md).
 - Consent, terms and privacy notice pages do not exist; they need legal review.

@@ -64,6 +64,7 @@
     "db:generate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "tsx --env-file-if-exists=.env.local src/server/db/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=.env.local src/server/db/seeds/run.ts",
-    "clinic:grant": "tsx --env-file-if-exists=.env.local src/server/db/grant-clinic-admin.ts"
+    "clinic:grant": "tsx --env-file-if-exists=.env.local src/server/db/grant-clinic-admin.ts",
+    "admin:grant": "tsx --env-file-if-exists=.env.local src/server/db/grant-platform-admin.ts"
   }
 }

@@ -139,3 +139,27 @@ Clinic forms are validated only on the server (Zod) and return codes the client 
 ## A separate E2E phase for fixture data
 
 Clinic tests create fixture clinics and doctors, which would change the exact counts that discovery tests assert. The clinic projects therefore declare the other projects as dependencies and run afterwards.
+
+## TOTP two-factor for administrators
+
+Better Auth's two-factor plugin provides TOTP, backup codes and the sign in challenge. Administrators cannot use the area without it. Email OTP is not offered because there is no email provider yet.
+
+## Manual key entry instead of a QR code
+
+The authenticator secret is shown as text. This avoids adding a QR library for a small group of users and keeps the secret out of an image; it works with every authenticator app.
+
+## Platform administrators are never created in the interface
+
+Granting `platform_admin` is an operator command with an audit entry. An administrator account being compromised therefore cannot mint new administrators.
+
+## Pending providers are labelled, not hidden
+
+The product needs supply before verification can keep up, so pending providers remain discoverable with a clear label and are filterable by verified status. Rejected providers are removed everywhere.
+
+## Audit entries in the same transaction
+
+Each administrative change writes its audit row in the same transaction, so a change cannot exist without its record or the reverse.
+
+## Shared form kit
+
+The server-validated `ActionForm` moved to `components/forms` with a shared set of message codes (`Forms.codes`) so clinic and administration screens behave identically.

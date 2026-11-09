@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FieldLabel, Input, Select } from "@/components/ui/form-controls";
 import { cn } from "@/lib/utils";
-import { idleState, type ActionState, type ClinicCode } from "../action-state";
+import { idleState, type ActionState, type FormCode } from "@/lib/form-state";
 
 type FormContextValue = { state: ActionState; pending: boolean; formId: string };
 
@@ -27,12 +27,12 @@ const FormContext = createContext<FormContextValue>({
 
 type ActionFormProps = {
   action: (previous: ActionState, formData: FormData) => Promise<ActionState>;
-  clinicSlug: string;
+  hidden?: Record<string, string>;
   children: ReactNode;
   className?: string;
 };
 
-export function ActionForm({ action, clinicSlug, children, className }: ActionFormProps) {
+export function ActionForm({ action, hidden = {}, children, className }: ActionFormProps) {
   const [state, formAction] = useActionState(action, idleState);
   const [pending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
@@ -53,7 +53,9 @@ export function ActionForm({ action, clinicSlug, children, className }: ActionFo
   return (
     <FormContext value={{ state, pending, formId }}>
       <form ref={formRef} onSubmit={handleSubmit} className={cn("space-y-4", className)}>
-        <input type="hidden" name="clinicSlug" value={clinicSlug} />
+        {Object.entries(hidden).map(([name, value]) => (
+          <input key={name} type="hidden" name={name} value={value} />
+        ))}
         {children}
         <FormFeedback />
       </form>
@@ -63,7 +65,7 @@ export function ActionForm({ action, clinicSlug, children, className }: ActionFo
 
 export function FormFeedback() {
   const { state } = useContext(FormContext);
-  const t = useTranslations("ClinicAdmin.codes");
+  const t = useTranslations("Forms.codes");
   if (state.status === "idle") {
     return null;
   }
@@ -85,8 +87,8 @@ export function FormFeedback() {
 
 function useFieldError(name: string, controlId: string) {
   const { state } = useContext(FormContext);
-  const t = useTranslations("ClinicAdmin.codes");
-  const code: ClinicCode | undefined = state.status === "error" ? state.fields[name] : undefined;
+  const t = useTranslations("Forms.codes");
+  const code: FormCode | undefined = state.status === "error" ? state.fields[name] : undefined;
   return {
     message: code ? t(code, { count: 0 }) : undefined,
     errorId: `${controlId}-error`,

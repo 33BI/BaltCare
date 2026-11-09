@@ -9,7 +9,7 @@ import {
   FormInput,
   FormSelect,
   SubmitButton,
-} from "@/features/clinic-admin/components/action-form";
+} from "@/components/forms/action-form";
 import { listClinicDoctors } from "@/features/clinic-admin/doctors-repository";
 import { listClinicServices } from "@/features/clinic-admin/services-repository";
 import { consultationTypes } from "@/features/search/search-criteria";
@@ -61,7 +61,7 @@ export default async function ClinicServicesPage({ params }: ServicesProps) {
         {pairs.length === 0 ? (
           <p className="text-ink-muted">{t("needsDoctor")}</p>
         ) : (
-          <ActionForm action={createServiceAction} clinicSlug={slug}>
+          <ActionForm action={createServiceAction} hidden={{ clinicSlug: slug }}>
             <div className="grid gap-4 sm:grid-cols-2">
               <FormSelect name="doctorSpecialty" label={t("doctorSpecialty")} options={pairs} />
               <FormSelect
@@ -119,7 +119,7 @@ export default async function ClinicServicesPage({ params }: ServicesProps) {
                     {t("edit")}
                   </summary>
                   <div className="pt-3">
-                    <ActionForm action={updateServiceAction} clinicSlug={slug}>
+                    <ActionForm action={updateServiceAction} hidden={{ clinicSlug: slug }}>
                       <input type="hidden" name="serviceId" value={service.id} />
                       <div className="grid gap-4 sm:grid-cols-2">
                         <FormInput

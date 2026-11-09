@@ -1,4 +1,4 @@
-export const clinicCodes = [
+export const formCodes = [
   "required",
   "nameLength",
   "titleLength",
@@ -41,23 +41,43 @@ export const clinicCodes = [
   "exceptionAddedAffected",
   "exceptionRemoved",
   "statusChanged",
+  "noteRequired",
+  "noteLong",
+  "slugInvalid",
+  "slugTaken",
+  "coordinateInvalid",
+  "sortOrderInvalid",
+  "selfAction",
+  "adminProtected",
+  "alreadyMember",
+  "notMember",
+  "unchanged",
+  "verificationSaved",
+  "userStatusSaved",
+  "membershipAdded",
+  "membershipRemoved",
+  "specialtyCreated",
+  "specialtySaved",
+  "cityCreated",
+  "citySaved",
+  "reviewModerated",
 ] as const;
 
-export type ClinicCode = (typeof clinicCodes)[number];
+export type FormCode = (typeof formCodes)[number];
 
-export type FieldErrors = Partial<Record<string, ClinicCode>>;
+export type FieldErrors = Partial<Record<string, FormCode>>;
 
 export type ActionState =
   | { status: "idle" }
-  | { status: "success"; code: ClinicCode; count?: number }
-  | { status: "error"; code: ClinicCode; fields: FieldErrors };
+  | { status: "success"; code: FormCode; count?: number }
+  | { status: "error"; code: FormCode; fields: FieldErrors };
 
 export const idleState: ActionState = { status: "idle" };
 
-export function failure(code: ClinicCode, fields: FieldErrors = {}): ActionState {
+export function failure(code: FormCode, fields: FieldErrors = {}): ActionState {
   return { status: "error", code, fields };
 }
 
-export function success(code: ClinicCode, count?: number): ActionState {
+export function success(code: FormCode, count?: number): ActionState {
   return count === undefined ? { status: "success", code } : { status: "success", code, count };
 }

@@ -9,7 +9,7 @@ import {
   FormInput,
   FormTextarea,
   SubmitButton,
-} from "@/features/clinic-admin/components/action-form";
+} from "@/components/forms/action-form";
 import { listClinicDoctors, type ClinicDoctor } from "@/features/clinic-admin/doctors-repository";
 import { doctorLanguageCodes } from "@/features/search/search-criteria";
 import { listSpecialties } from "@/features/specialties/specialty-repository";
@@ -108,7 +108,7 @@ export default async function ClinicDoctorsPage({ params }: DoctorsProps) {
         <h3 id="add-doctor-heading" className="text-lg font-semibold text-navy">
           {t("add")}
         </h3>
-        <ActionForm action={createDoctorAction} clinicSlug={slug}>
+        <ActionForm action={createDoctorAction} hidden={{ clinicSlug: slug }}>
           <DoctorFields specialtyOptions={specialties} />
           <SubmitButton>{t("create")}</SubmitButton>
         </ActionForm>
@@ -137,7 +137,7 @@ export default async function ClinicDoctorsPage({ params }: DoctorsProps) {
                       {t("edit")}
                     </summary>
                     <div className="pt-3">
-                      <ActionForm action={updateDoctorAction} clinicSlug={slug}>
+                      <ActionForm action={updateDoctorAction} hidden={{ clinicSlug: slug }}>
                         <input type="hidden" name="doctorId" value={doctor.id} />
                         <DoctorFields doctor={doctor} specialtyOptions={specialties} />
                         <SubmitButton>{t("save")}</SubmitButton>

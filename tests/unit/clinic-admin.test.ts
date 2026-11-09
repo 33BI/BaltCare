@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { canRecordOutcome } from "@/features/booking/status";
 import { formatMinutes, parseLocalDateTime, parseTimeOfDay } from "@/features/booking/time-zone";
-import { clinicCodes } from "@/features/clinic-admin/action-state";
+import { formCodes } from "@/lib/form-state";
 import { dayRange, weekdayLabel } from "@/features/clinic-admin/dates";
 import {
   doctorSchema,
@@ -249,8 +249,8 @@ describe("clinic messages", () => {
   it.each(Object.entries({ en, lv, lt, et }))(
     "%s defines every action code",
     (_locale, messages) => {
-      const codes = Object.keys(messages.ClinicAdmin.codes).sort();
-      expect(codes).toEqual([...clinicCodes].sort());
+      const codes = Object.keys(messages.Forms.codes).sort();
+      expect(codes).toEqual([...formCodes].sort());
     },
   );
 });

@@ -22,7 +22,8 @@
     "register": "Izveidot kontu",
     "account": "Mans konts",
     "signOut": "Iziet",
-    "workspace": "Klīnikas darba vide"
+    "workspace": "Klīnikas darba vide",
+    "admin": "Administrēšana"
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -260,7 +261,19 @@
       "accountSuspended": "Šis konts ir apturēts.",
       "invalidToken": "Šī saite nav derīga vai ir beigusies.",
       "invalidPassword": "Pašreizējā parole nav pareiza.",
-      "generic": "Radās kļūda. Lūdzu, mēģiniet vēlreiz."
+      "generic": "Radās kļūda. Lūdzu, mēģiniet vēlreiz.",
+      "invalidCode": "Šis kods nav derīgs. Lūdzu, mēģiniet vēlreiz."
+    },
+    "twoFactor": {
+      "title": "Divfaktoru autentifikācija",
+      "text": "Ievadiet 6 ciparu kodu no autentifikatora lietotnes.",
+      "backupText": "Ievadiet vienu no rezerves kodiem. Katrs kods darbojas vienreiz.",
+      "code": "Autentifikācijas kods",
+      "backupCode": "Rezerves kods",
+      "submit": "Apstiprināt",
+      "submitting": "Apstiprina…",
+      "useBackup": "Izmantot rezerves kodu",
+      "useApp": "Izmantot autentifikatora lietotni"
     }
   },
   "Account": {
@@ -559,7 +572,9 @@
       "verification": "Pārbaudes statuss",
       "members": "Klīnikas administratori",
       "membersNote": "Sazinieties ar BaltCare, lai pievienotu vai noņemtu administratorus."
-    },
+    }
+  },
+  "Forms": {
     "codes": {
       "required": "Šis lauks ir obligāts.",
       "nameLength": "Ievadiet vārdu no 2 līdz 100 rakstzīmēm.",
@@ -602,7 +617,190 @@
       "exceptionAdded": "Brīvs laiks pievienots. Publiskais pieraksts atjaunināts.",
       "exceptionAddedAffected": "Brīvs laiks pievienots. {count, plural, zero {Pārklājas # esošu vizīšu} one {Pārklājas # esoša vizīte} other {Pārklājas # esošu vizīšu}}; sazinieties ar pacientiem vai atceliet tās.",
       "exceptionRemoved": "Brīvs laiks noņemts. Publiskais pieraksts atjaunināts.",
-      "statusChanged": "Vizīte atjaunināta."
+      "statusChanged": "Vizīte atjaunināta.",
+      "noteRequired": "Noraidot jānorāda iemesls.",
+      "noteLong": "Izmantojiet ne vairāk kā 500 rakstzīmes.",
+      "slugInvalid": "Izmantojiet 2 līdz 50 mazos burtus, ciparus un atsevišķus defises.",
+      "slugTaken": "Šis identifikators jau tiek izmantots.",
+      "coordinateInvalid": "Ievadiet derīgu koordinātu.",
+      "sortOrderInvalid": "Ievadiet veselu skaitli no 0 līdz 1000.",
+      "selfAction": "To nevar darīt ar savu kontu.",
+      "adminProtected": "Platformas administratorus šeit nevar apturēt.",
+      "alreadyMember": "Šis lietotājs jau administrē šo klīniku.",
+      "notMember": "Šis lietotājs neadministrē šo klīniku.",
+      "unchanged": "Nekas nav mainīts.",
+      "verificationSaved": "Pārbaudes statuss saglabāts.",
+      "userStatusSaved": "Konta statuss saglabāts.",
+      "membershipAdded": "Klīnikas administrators pievienots.",
+      "membershipRemoved": "Klīnikas administrators noņemts.",
+      "specialtyCreated": "Specialitāte pievienota.",
+      "specialtySaved": "Specialitāte saglabāta.",
+      "cityCreated": "Pilsēta pievienota.",
+      "citySaved": "Pilsēta saglabāta.",
+      "reviewModerated": "Atsauksme izskatīta."
+    }
+  },
+  "Admin": {
+    "nav": {
+      "label": "Administrēšanas navigācija",
+      "overview": "Pārskats",
+      "clinics": "Klīniku apstiprināšana",
+      "doctors": "Ārstu pārbaude",
+      "users": "Lietotāji",
+      "specialties": "Specialitātes",
+      "cities": "Pilsētas",
+      "reviews": "Atsauksmju moderēšana",
+      "audit": "Audita žurnāls",
+      "security": "Drošība"
+    },
+    "workspace": {
+      "title": "Platformas administrēšana"
+    },
+    "overview": {
+      "stats": {
+        "pendingClinics": "Klīnikas, kas gaida pārbaudi",
+        "pendingDoctors": "Ārsti, kas gaida pārbaudi",
+        "pendingReviews": "Moderējamās atsauksmes",
+        "users": "Konti",
+        "upcomingAppointments": "Gaidāmās vizītes"
+      },
+      "shortcuts": "Doties uz"
+    },
+    "verification": {
+      "scopeLabel": "Pārbaudes statuss",
+      "scopes": {
+        "pending": "Gaida pārbaudi",
+        "verified": "Pārbaudīti",
+        "rejected": "Noraidīti",
+        "all": "Visi"
+      },
+      "statuses": {
+        "pending": "Gaida pārbaudi",
+        "verified": "Pārbaudīts",
+        "rejected": "Noraidīts"
+      },
+      "status": "Statuss",
+      "note": "Iemesls vai piezīme (obligāta, noraidot)",
+      "save": "Saglabāt lēmumu",
+      "empty": "Nav ko rādīt.",
+      "demo": "Demo",
+      "clinicsTitle": "Klīniku apstiprināšana",
+      "doctorsTitle": "Ārstu pārbaude",
+      "legalName": "Juridiskais nosaukums",
+      "worksAt": "Strādā",
+      "currentNote": "Pašreizējā piezīme",
+      "rejectedHint": "Noraidīts sniedzējs tiek izņemts no meklēšanas, profiliem un pieraksta."
+    },
+    "users": {
+      "title": "Lietotāji",
+      "searchLabel": "Meklēt pēc vārda vai e-pasta",
+      "search": "Meklēt",
+      "results": "{count, plural, zero {# kontu} one {# konts} other {# konti}}",
+      "empty": "Neviens konts neatbilst.",
+      "roles": {
+        "patient": "Pacients",
+        "doctor": "Ārsts",
+        "clinic_admin": "Klīnikas administrators",
+        "platform_admin": "Platformas administrators"
+      },
+      "statuses": {
+        "active": "Aktīvs",
+        "suspended": "Apturēts"
+      },
+      "emailVerified": "E-pasts apstiprināts",
+      "emailUnverified": "E-pasts neapstiprināts",
+      "twoFactor": "Divfaktoru ieslēgta",
+      "suspend": "Apturēt kontu",
+      "reactivate": "Atjaunot kontu",
+      "clinics": "Klīnikas administrators",
+      "noClinics": "Nav klīniku.",
+      "removeAdmin": "Noņemt",
+      "addAdmin": "Pievienot kā klīnikas administratoru",
+      "clinic": "Klīnika",
+      "add": "Pievienot",
+      "you": "Jūs",
+      "previous": "Iepriekšējā",
+      "next": "Nākamā",
+      "pageOf": "{page}. lapa no {total}",
+      "paginationLabel": "Lapošana"
+    },
+    "specialties": {
+      "title": "Specialitātes",
+      "add": "Pievienot specialitāti",
+      "slug": "Identifikators (mazie burti, defises)",
+      "nameEn": "Nosaukums (angliski)",
+      "nameLv": "Nosaukums (latviski)",
+      "nameLt": "Nosaukums (lietuviski)",
+      "nameEt": "Nosaukums (igauniski)",
+      "sortOrder": "Attēlošanas secība",
+      "create": "Pievienot specialitāti",
+      "save": "Saglabāt specialitāti",
+      "edit": "Rediģēt"
+    },
+    "cities": {
+      "title": "Pilsētas",
+      "add": "Pievienot pilsētu",
+      "country": "Valsts",
+      "slug": "Identifikators (mazie burti, defises)",
+      "name": "Nosaukums",
+      "latitude": "Platums",
+      "longitude": "Garums",
+      "create": "Pievienot pilsētu",
+      "save": "Saglabāt pilsētu",
+      "edit": "Rediģēt"
+    },
+    "reviews": {
+      "title": "Atsauksmju moderēšana",
+      "scopeLabel": "Moderēšanas statuss",
+      "scopes": {
+        "pending": "Gaida",
+        "approved": "Apstiprinātas",
+        "rejected": "Noraidītas"
+      },
+      "empty": "Nav atsauksmju, ko rādīt.",
+      "rating": "Vērtējums: {rating} no 5",
+      "doctor": "Ārsts",
+      "author": "Pacients",
+      "approve": "Apstiprināt",
+      "reject": "Noraidīt"
+    },
+    "audit": {
+      "title": "Audita žurnāls",
+      "filtersLabel": "Filtri",
+      "action": "Darbība",
+      "resource": "Resurss",
+      "all": "Visi",
+      "apply": "Lietot",
+      "when": "Kad",
+      "who": "Kas",
+      "details": "Informācija",
+      "system": "Operatora komanda",
+      "deletedActor": "Dzēsts konts",
+      "empty": "Nav atbilstošu ierakstu.",
+      "total": "{count, plural, zero {# ierakstu} one {# ieraksts} other {# ieraksti}}"
+    },
+    "security": {
+      "title": "Drošība",
+      "required": "Administratoriem jāizmanto divfaktoru autentifikācija. Iestatiet to, lai turpinātu.",
+      "enabledTitle": "Divfaktoru autentifikācija ir ieslēgta",
+      "enabledText": "Jūsu konts katrā pieslēgšanās reizē prasa kodu no autentifikatora lietotnes.",
+      "startTitle": "Iestatīt divfaktoru autentifikāciju",
+      "startText": "Apstipriniet paroli, lai izveidotu slepeno atslēgu autentifikatora lietotnei.",
+      "password": "Parole",
+      "start": "Izveidot atslēgu",
+      "starting": "Izveido…",
+      "secretTitle": "1. Pievienojiet atslēgu lietotnei",
+      "secretText": "Autentifikatora lietotnē pievienojiet kontu manuāli un ievadiet šo atslēgu (laika balstīta, 6 cipari).",
+      "secretLabel": "Slepenā atslēga",
+      "backupTitle": "2. Saglabājiet rezerves kodus",
+      "backupText": "Katrs kods darbojas vienreiz, ja zaudējat piekļuvi lietotnei. Tie tiek rādīti tikai tagad.",
+      "verifyTitle": "3. Apstipriniet ar kodu",
+      "code": "6 ciparu kods",
+      "verify": "Ieslēgt divfaktoru",
+      "verifying": "Apstiprina…",
+      "disableTitle": "Izslēgt divfaktoru",
+      "disableText": "Zaudēsiet piekļuvi administrēšanai, līdz to iestatīsiet no jauna.",
+      "disable": "Izslēgt"
     }
   }
 }

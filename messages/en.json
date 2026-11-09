@@ -22,7 +22,8 @@
     "register": "Create account",
     "account": "My account",
     "signOut": "Sign out",
-    "workspace": "Clinic workspace"
+    "workspace": "Clinic workspace",
+    "admin": "Administration"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -260,7 +261,19 @@
       "accountSuspended": "This account has been suspended.",
       "invalidToken": "This link is invalid or has expired.",
       "invalidPassword": "The current password is incorrect.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "invalidCode": "That code is not valid. Please try again."
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "text": "Enter the 6-digit code from your authenticator app.",
+      "backupText": "Enter one of your backup codes. Each code works once.",
+      "code": "Authentication code",
+      "backupCode": "Backup code",
+      "submit": "Verify",
+      "submitting": "Verifying…",
+      "useBackup": "Use a backup code",
+      "useApp": "Use the authenticator app"
     }
   },
   "Account": {
@@ -559,7 +572,9 @@
       "verification": "Verification status",
       "members": "Clinic administrators",
       "membersNote": "Contact BaltCare to add or remove administrators."
-    },
+    }
+  },
+  "Forms": {
     "codes": {
       "required": "This field is required.",
       "nameLength": "Enter a name of 2 to 100 characters.",
@@ -602,7 +617,190 @@
       "exceptionAdded": "Time off added. Public booking is updated.",
       "exceptionAddedAffected": "Time off added. {count, plural, one {# existing appointment overlaps it} other {# existing appointments overlap it}}; contact the patients or cancel them.",
       "exceptionRemoved": "Time off removed. Public booking is updated.",
-      "statusChanged": "Appointment updated."
+      "statusChanged": "Appointment updated.",
+      "noteRequired": "A reason is required when rejecting.",
+      "noteLong": "Use at most 500 characters.",
+      "slugInvalid": "Use 2 to 50 lowercase letters, digits and single hyphens.",
+      "slugTaken": "That identifier is already in use.",
+      "coordinateInvalid": "Enter a valid coordinate.",
+      "sortOrderInvalid": "Enter a whole number from 0 to 1000.",
+      "selfAction": "You cannot do this to your own account.",
+      "adminProtected": "Platform administrators cannot be suspended here.",
+      "alreadyMember": "This user already administers that clinic.",
+      "notMember": "This user does not administer that clinic.",
+      "unchanged": "Nothing changed.",
+      "verificationSaved": "Verification status saved.",
+      "userStatusSaved": "Account status saved.",
+      "membershipAdded": "Clinic administrator added.",
+      "membershipRemoved": "Clinic administrator removed.",
+      "specialtyCreated": "Specialty added.",
+      "specialtySaved": "Specialty saved.",
+      "cityCreated": "City added.",
+      "citySaved": "City saved.",
+      "reviewModerated": "Review moderated."
+    }
+  },
+  "Admin": {
+    "nav": {
+      "label": "Administration navigation",
+      "overview": "Overview",
+      "clinics": "Clinic approvals",
+      "doctors": "Doctor verification",
+      "users": "Users",
+      "specialties": "Specialties",
+      "cities": "Cities",
+      "reviews": "Review moderation",
+      "audit": "Audit log",
+      "security": "Security"
+    },
+    "workspace": {
+      "title": "Platform administration"
+    },
+    "overview": {
+      "stats": {
+        "pendingClinics": "Clinics awaiting review",
+        "pendingDoctors": "Doctors awaiting review",
+        "pendingReviews": "Reviews to moderate",
+        "users": "Accounts",
+        "upcomingAppointments": "Upcoming appointments"
+      },
+      "shortcuts": "Go to"
+    },
+    "verification": {
+      "scopeLabel": "Verification status",
+      "scopes": {
+        "pending": "Awaiting review",
+        "verified": "Verified",
+        "rejected": "Rejected",
+        "all": "All"
+      },
+      "statuses": {
+        "pending": "Awaiting review",
+        "verified": "Verified",
+        "rejected": "Rejected"
+      },
+      "status": "Status",
+      "note": "Reason or note (required to reject)",
+      "save": "Save decision",
+      "empty": "Nothing to show.",
+      "demo": "Demo",
+      "clinicsTitle": "Clinic approvals",
+      "doctorsTitle": "Doctor verification",
+      "legalName": "Legal name",
+      "worksAt": "Works at",
+      "currentNote": "Current note",
+      "rejectedHint": "A rejected provider is removed from search, profiles and booking."
+    },
+    "users": {
+      "title": "Users",
+      "searchLabel": "Search by name or email",
+      "search": "Search",
+      "results": "{count, plural, one {# account} other {# accounts}}",
+      "empty": "No accounts match.",
+      "roles": {
+        "patient": "Patient",
+        "doctor": "Doctor",
+        "clinic_admin": "Clinic administrator",
+        "platform_admin": "Platform administrator"
+      },
+      "statuses": {
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "emailVerified": "Email verified",
+      "emailUnverified": "Email not verified",
+      "twoFactor": "Two-factor on",
+      "suspend": "Suspend account",
+      "reactivate": "Reactivate account",
+      "clinics": "Clinic administrator of",
+      "noClinics": "No clinics.",
+      "removeAdmin": "Remove",
+      "addAdmin": "Add as clinic administrator",
+      "clinic": "Clinic",
+      "add": "Add",
+      "you": "You",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}",
+      "paginationLabel": "Pagination"
+    },
+    "specialties": {
+      "title": "Specialties",
+      "add": "Add a specialty",
+      "slug": "Identifier (lowercase, hyphens)",
+      "nameEn": "Name (English)",
+      "nameLv": "Name (Latvian)",
+      "nameLt": "Name (Lithuanian)",
+      "nameEt": "Name (Estonian)",
+      "sortOrder": "Display order",
+      "create": "Add specialty",
+      "save": "Save specialty",
+      "edit": "Edit"
+    },
+    "cities": {
+      "title": "Cities",
+      "add": "Add a city",
+      "country": "Country",
+      "slug": "Identifier (lowercase, hyphens)",
+      "name": "Name",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "create": "Add city",
+      "save": "Save city",
+      "edit": "Edit"
+    },
+    "reviews": {
+      "title": "Review moderation",
+      "scopeLabel": "Moderation status",
+      "scopes": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "empty": "No reviews to show.",
+      "rating": "Rating: {rating} of 5",
+      "doctor": "Doctor",
+      "author": "Patient",
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "audit": {
+      "title": "Audit log",
+      "filtersLabel": "Filters",
+      "action": "Action",
+      "resource": "Resource",
+      "all": "All",
+      "apply": "Apply",
+      "when": "When",
+      "who": "Who",
+      "details": "Details",
+      "system": "Operator command",
+      "deletedActor": "Deleted account",
+      "empty": "No entries match.",
+      "total": "{count, plural, one {# entry} other {# entries}}"
+    },
+    "security": {
+      "title": "Security",
+      "required": "Administrators must use two-factor authentication. Set it up to continue.",
+      "enabledTitle": "Two-factor authentication is on",
+      "enabledText": "Your account asks for a code from your authenticator app each time you sign in.",
+      "startTitle": "Set up two-factor authentication",
+      "startText": "Confirm your password to generate a secret key for an authenticator app.",
+      "password": "Password",
+      "start": "Generate key",
+      "starting": "Generating…",
+      "secretTitle": "1. Add the key to your app",
+      "secretText": "In your authenticator app, add an account manually and enter this key (time-based, 6 digits).",
+      "secretLabel": "Secret key",
+      "backupTitle": "2. Save your backup codes",
+      "backupText": "Each code works once if you lose access to your app. They are shown only now.",
+      "verifyTitle": "3. Confirm with a code",
+      "code": "6-digit code",
+      "verify": "Turn on two-factor",
+      "verifying": "Verifying…",
+      "disableTitle": "Turn off two-factor",
+      "disableText": "You will lose access to the administration area until you set it up again.",
+      "disable": "Turn off"
     }
   }
 }

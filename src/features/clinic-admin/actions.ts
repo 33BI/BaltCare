@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getLocale } from "next-intl/server";
 import { localToUtc, parseLocalDateTime } from "@/features/booking/time-zone";
 import { getCurrentUser, type CurrentUser } from "@/server/auth/session";
-import { failure, success, type ActionState } from "./action-state";
+import { failure, success, type ActionState } from "@/lib/form-state";
 import { findClinicAccess, type ClinicAccess } from "./access";
 import { changeAppointmentStatus } from "./appointments-service";
 import { updateClinicProfile } from "./clinic-profile-repository";

@@ -13,7 +13,9 @@ import {
   doctorLanguages,
   doctors,
   doctorSpecialties,
+  cities as cityTable,
   patientProfiles,
+  reviews,
   services,
   specialties,
   user,
@@ -151,6 +153,21 @@ export async function createClinicAdmin(clinicId: string): Promise<{ userId: str
   return { userId };
 }
 
+export async function createPlatformAdmin(): Promise<{ userId: string }> {
+  const userId = `${fixtureUserPrefix}${randomUUID()}`;
+  await getDatabase()
+    .insert(user)
+    .values({
+      id: userId,
+      name: "Integration Platform Admin",
+      email: `${userId}@example.com`,
+      emailVerified: true,
+      role: "platform_admin",
+      twoFactorEnabled: true,
+    });
+  return { userId };
+}
+
 export async function removeFixtures(): Promise<void> {
   const database = getDatabase();
   await database.delete(user).where(like(user.id, `${fixtureUserPrefix}%`));
@@ -210,4 +227,44 @@ export async function insertPastAppointment(doctor: BookableDoctor): Promise<str
     })
     .returning();
   return row?.id ?? "";
+}
+
+export async function grantPlatformAdminByEmail(
+  email: string,
+  twoFactorEnabled: boolean,
+): Promise<void> {
+  const database = getDatabase();
+  const [account] = await database.select().from(user).where(eq(user.email, email));
+  if (!account) {
+    throw new Error("Account not found");
+  }
+  await database
+    .update(user)
+    .set({ role: "platform_admin", twoFactorEnabled })
+    .where(eq(user.id, account.id));
+}
+
+export async function insertPendingReview(doctor: BookableDoctor, text: string): Promise<string> {
+  const appointmentId = await insertPastAppointment(doctor);
+  const [appointment] = await getDatabase()
+    .select()
+    .from(appointments)
+    .where(eq(appointments.id, appointmentId));
+  const [review] = await getDatabase()
+    .insert(reviews)
+    .values({
+      appointmentId,
+      patientId: appointment?.patientId ?? "",
+      doctorId: doctor.doctorId,
+      rating: 4,
+      reviewText: text,
+    })
+    .returning();
+  return review?.id ?? "";
+}
+
+export async function removeCatalogFixtures(): Promise<void> {
+  const database = getDatabase();
+  await database.delete(specialties).where(like(specialties.slug, "e2e-%"));
+  await database.delete(cityTable).where(like(cityTable.slug, "e2e-%"));
 }

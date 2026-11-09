@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { consultationTypes, doctorLanguageCodes } from "@/features/search/search-criteria";
 import { parseTimeOfDay } from "@/features/booking/time-zone";
-import { clinicCodes, type ClinicCode, type FieldErrors } from "./action-state";
+import { formCodes, type FormCode, type FieldErrors } from "@/lib/form-state";
 
 const phonePattern = /^\+?[0-9 ()-]{6,20}$/;
 
@@ -15,10 +15,10 @@ export function parseEuroToCents(value: string): number | null {
   return euros * 100 + cents;
 }
 
-const text = (minimum: number, maximum: number, code: ClinicCode) =>
+const text = (minimum: number, maximum: number, code: FormCode) =>
   z.string().trim().min(minimum, { error: code }).max(maximum, { error: code });
 
-const optionalText = (maximum: number, code: ClinicCode) =>
+const optionalText = (maximum: number, code: FormCode) =>
   z.string().trim().max(maximum, { error: code });
 
 const uuid = z.uuid({ error: "selectionInvalid" });
@@ -129,10 +129,10 @@ export const statusSchema = z.object({
 
 export const idSchema = z.object({ id: uuid });
 
-const knownCodes: readonly string[] = clinicCodes;
+const knownCodes: readonly string[] = formCodes;
 
-function toCode(message: string): ClinicCode {
-  return clinicCodes.find((code) => code === message) ?? "invalid";
+function toCode(message: string): FormCode {
+  return formCodes.find((code) => code === message) ?? "invalid";
 }
 
 export type ParsedForm<Schema extends z.ZodType> =

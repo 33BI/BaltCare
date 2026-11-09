@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { recordAudit } from "@/server/audit/audit";
 import { getDatabase, getPool } from "./client";
 import { clinicMembers, clinics, user } from "./schema";
 
@@ -23,6 +24,13 @@ async function grantClinicAdmin(email: string, clinicSlug: string): Promise<void
       .insert(clinicMembers)
       .values({ clinicId: clinic.id, userId: account.id, role: "admin" })
       .onConflictDoNothing();
+    await recordAudit(transaction, {
+      actorId: null,
+      action: "clinic.administrator_added",
+      resourceType: "clinic",
+      resourceId: clinic.id,
+      metadata: { userId: account.id, via: "command" },
+    });
   });
 }
 

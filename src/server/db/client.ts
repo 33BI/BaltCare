@@ -19,3 +19,6 @@ export function getDatabase() {
 }
 
 export type Database = ReturnType<typeof getDatabase>;
+
+export type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+export type Executor = Database | Transaction;

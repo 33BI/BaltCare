@@ -13,17 +13,21 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   use: { baseURL, trace: "on-first-retry" },
   projects: [
-    { name: "desktop", testIgnore: /clinic.spec.ts/, use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", testIgnore: /clinic.spec.ts/, use: { ...devices["Pixel 7"] } },
+    {
+      name: "desktop",
+      testIgnore: /(clinic|admin).spec.ts/,
+      use: { ...devices["Desktop Chrome"] },
+    },
+    { name: "mobile", testIgnore: /(clinic|admin).spec.ts/, use: { ...devices["Pixel 7"] } },
     {
       name: "clinic-desktop",
-      testMatch: /clinic.spec.ts/,
+      testMatch: /(clinic|admin).spec.ts/,
       dependencies: ["desktop", "mobile"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "clinic-mobile",
-      testMatch: /clinic.spec.ts/,
+      testMatch: /(clinic|admin).spec.ts/,
       dependencies: ["desktop", "mobile"],
       use: { ...devices["Pixel 7"] },
     },

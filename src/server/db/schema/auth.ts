@@ -4,6 +4,7 @@ import {
   check,
   boolean,
   index,
+  integer,
   pgEnum,
   pgTable,
   text,
@@ -35,6 +36,7 @@ export const user = pgTable(
     phone: text("phone"),
     role: userRole("role").notNull().default("patient"),
     status: accountStatus("status").notNull().default("active"),
+    twoFactorEnabled: boolean("two_factor_enabled").notNull().default(false),
     preferredLanguage: varchar("preferred_language", { length: 2 })
       .$type<Locale>()
       .notNull()
@@ -102,6 +104,22 @@ export const verification = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("verification_identifier_idx").on(table.identifier)],
+);
+
+export const twoFactor = pgTable(
+  "two_factor",
+  {
+    id: text("id").primaryKey(),
+    secret: text("secret").notNull(),
+    backupCodes: text("backup_codes").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    verified: boolean("verified").notNull().default(true),
+    failedVerificationCount: integer("failed_verification_count").notNull().default(0),
+    lockedUntil: timestamp("locked_until", { withTimezone: true }),
+  },
+  (table) => [index("two_factor_user_idx").on(table.userId)],
 );
 
 export const rateLimit = pgTable("rate_limit", {

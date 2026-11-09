@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { FormNotice, TextField } from "@/components/ui/fields";
 import { Link, useRouter } from "@/i18n/navigation";
 import { authClient } from "../auth-client";
+import { TwoFactorStep } from "./two-factor-step";
 import { toAuthErrorKey, type AuthErrorKey } from "../auth-errors";
 import { createLoginSchema, type LoginValues } from "../schemas";
 
@@ -18,6 +19,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
   const router = useRouter();
   const schema = useMemo(() => createLoginSchema(validation), [validation]);
   const [failure, setFailure] = useState<AuthErrorKey | null>(null);
+  const [needsCode, setNeedsCode] = useState(false);
   const {
     register,
     handleSubmit,
@@ -29,13 +31,21 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
 
   async function onSubmit(values: LoginValues): Promise<void> {
     setFailure(null);
-    const { error } = await authClient.signIn.email(values);
+    const { data, error } = await authClient.signIn.email(values);
     if (error) {
       setFailure(toAuthErrorKey(error));
       return;
     }
+    if (data && "twoFactorRedirect" in data && data.twoFactorRedirect) {
+      setNeedsCode(true);
+      return;
+    }
     router.push(redirectTo);
     router.refresh();
+  }
+
+  if (needsCode) {
+    return <TwoFactorStep redirectTo={redirectTo} />;
   }
 
   return (

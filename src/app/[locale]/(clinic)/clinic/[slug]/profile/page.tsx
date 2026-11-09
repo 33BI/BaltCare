@@ -4,11 +4,7 @@ import { notFound } from "next/navigation";
 import { requireClinicAccess } from "@/features/clinic-admin/access";
 import { updateClinicProfileAction } from "@/features/clinic-admin/actions";
 import { getClinicProfileDetails } from "@/features/clinic-admin/clinic-profile-repository";
-import {
-  ActionForm,
-  FormInput,
-  SubmitButton,
-} from "@/features/clinic-admin/components/action-form";
+import { ActionForm, FormInput, SubmitButton } from "@/components/forms/action-form";
 import { resolveLocale } from "@/i18n/locale";
 
 type ProfileProps = {
@@ -47,7 +43,11 @@ export default async function ClinicProfilePage({ params }: ProfileProps) {
         </div>
       </dl>
       <p className="text-sm text-ink-muted">{t("readOnlyNote")}</p>
-      <ActionForm action={updateClinicProfileAction} clinicSlug={slug} className="max-w-xl">
+      <ActionForm
+        action={updateClinicProfileAction}
+        hidden={{ clinicSlug: slug }}
+        className="max-w-xl"
+      >
         <FormInput
           name="displayName"
           label={t("displayName")}

@@ -22,7 +22,8 @@
     "register": "Loo konto",
     "account": "Minu konto",
     "signOut": "Logi välja",
-    "workspace": "Kliiniku töökeskkond"
+    "workspace": "Kliiniku töökeskkond",
+    "admin": "Haldus"
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -260,7 +261,19 @@
       "accountSuspended": "See konto on peatatud.",
       "invalidToken": "See link on kehtetu või aegunud.",
       "invalidPassword": "Praegune parool on vale.",
-      "generic": "Midagi läks valesti. Palun proovi uuesti."
+      "generic": "Midagi läks valesti. Palun proovi uuesti.",
+      "invalidCode": "See kood ei kehti. Palun proovi uuesti."
+    },
+    "twoFactor": {
+      "title": "Kaheastmeline autentimine",
+      "text": "Sisesta autentimisrakenduse kuvatav 6-kohaline kood.",
+      "backupText": "Sisesta üks varukoodidest. Iga kood töötab ainult korra.",
+      "code": "Autentimiskood",
+      "backupCode": "Varukood",
+      "submit": "Kinnita",
+      "submitting": "Kontrollimine…",
+      "useBackup": "Kasuta varukoodi",
+      "useApp": "Kasuta autentimisrakendust"
     }
   },
   "Account": {
@@ -559,7 +572,9 @@
       "verification": "Kontrolli olek",
       "members": "Kliiniku administraatorid",
       "membersNote": "Administraatorite lisamiseks või eemaldamiseks võta ühendust BaltCare'iga."
-    },
+    }
+  },
+  "Forms": {
     "codes": {
       "required": "See väli on kohustuslik.",
       "nameLength": "Sisesta 2 kuni 100 märgi pikkune nimi.",
@@ -602,7 +617,190 @@
       "exceptionAdded": "Vaba aeg lisatud. Avalik broneerimine on uuendatud.",
       "exceptionAddedAffected": "Vaba aeg lisatud. {count, plural, one {Kattub # olemasolev vastuvõtt} other {Kattub # olemasolevat vastuvõttu}}; võta patsientidega ühendust või tühista need.",
       "exceptionRemoved": "Vaba aeg eemaldatud. Avalik broneerimine on uuendatud.",
-      "statusChanged": "Vastuvõtt uuendatud."
+      "statusChanged": "Vastuvõtt uuendatud.",
+      "noteRequired": "Tagasilükkamisel on põhjus kohustuslik.",
+      "noteLong": "Kasuta kuni 500 märki.",
+      "slugInvalid": "Kasuta 2 kuni 50 väiketähte, numbrit ja üksikuid sidekriipse.",
+      "slugTaken": "See tunnus on juba kasutusel.",
+      "coordinateInvalid": "Sisesta kehtiv koordinaat.",
+      "sortOrderInvalid": "Sisesta täisarv vahemikus 0 kuni 1000.",
+      "selfAction": "Seda ei saa oma kontoga teha.",
+      "adminProtected": "Platvormi administraatoreid ei saa siin peatada.",
+      "alreadyMember": "See kasutaja juba haldab seda kliinikut.",
+      "notMember": "See kasutaja ei halda seda kliinikut.",
+      "unchanged": "Midagi ei muutunud.",
+      "verificationSaved": "Kontrolli olek salvestatud.",
+      "userStatusSaved": "Konto olek salvestatud.",
+      "membershipAdded": "Kliiniku administraator lisatud.",
+      "membershipRemoved": "Kliiniku administraator eemaldatud.",
+      "specialtyCreated": "Eriala lisatud.",
+      "specialtySaved": "Eriala salvestatud.",
+      "cityCreated": "Linn lisatud.",
+      "citySaved": "Linn salvestatud.",
+      "reviewModerated": "Arvustus modereeritud."
+    }
+  },
+  "Admin": {
+    "nav": {
+      "label": "Halduse navigatsioon",
+      "overview": "Ülevaade",
+      "clinics": "Kliinikute kinnitamine",
+      "doctors": "Arstide kontroll",
+      "users": "Kasutajad",
+      "specialties": "Erialad",
+      "cities": "Linnad",
+      "reviews": "Arvustuste modereerimine",
+      "audit": "Auditilogi",
+      "security": "Turvalisus"
+    },
+    "workspace": {
+      "title": "Platvormi haldus"
+    },
+    "overview": {
+      "stats": {
+        "pendingClinics": "Kontrolli ootavad kliinikud",
+        "pendingDoctors": "Kontrolli ootavad arstid",
+        "pendingReviews": "Modereerimist ootavad arvustused",
+        "users": "Kontod",
+        "upcomingAppointments": "Tulevased vastuvõtud"
+      },
+      "shortcuts": "Mine"
+    },
+    "verification": {
+      "scopeLabel": "Kontrolli olek",
+      "scopes": {
+        "pending": "Ootab kontrolli",
+        "verified": "Kontrollitud",
+        "rejected": "Tagasi lükatud",
+        "all": "Kõik"
+      },
+      "statuses": {
+        "pending": "Ootab kontrolli",
+        "verified": "Kontrollitud",
+        "rejected": "Tagasi lükatud"
+      },
+      "status": "Olek",
+      "note": "Põhjus või märkus (tagasilükkamisel kohustuslik)",
+      "save": "Salvesta otsus",
+      "empty": "Näidata pole midagi.",
+      "demo": "Demo",
+      "clinicsTitle": "Kliinikute kinnitamine",
+      "doctorsTitle": "Arstide kontroll",
+      "legalName": "Juriidiline nimi",
+      "worksAt": "Töötab",
+      "currentNote": "Praegune märkus",
+      "rejectedHint": "Tagasi lükatud teenuseosutaja eemaldatakse otsingust, profiilidest ja broneerimisest."
+    },
+    "users": {
+      "title": "Kasutajad",
+      "searchLabel": "Otsi nime või e-posti järgi",
+      "search": "Otsi",
+      "results": "{count, plural, one {# konto} other {# kontot}}",
+      "empty": "Ühtegi sobivat kontot pole.",
+      "roles": {
+        "patient": "Patsient",
+        "doctor": "Arst",
+        "clinic_admin": "Kliiniku administraator",
+        "platform_admin": "Platvormi administraator"
+      },
+      "statuses": {
+        "active": "Aktiivne",
+        "suspended": "Peatatud"
+      },
+      "emailVerified": "E-post kinnitatud",
+      "emailUnverified": "E-post kinnitamata",
+      "twoFactor": "Kaheastmeline sisse lülitatud",
+      "suspend": "Peata konto",
+      "reactivate": "Aktiveeri konto uuesti",
+      "clinics": "Kliiniku administraator",
+      "noClinics": "Kliinikuid pole.",
+      "removeAdmin": "Eemalda",
+      "addAdmin": "Lisa kliiniku administraatoriks",
+      "clinic": "Kliinik",
+      "add": "Lisa",
+      "you": "Sina",
+      "previous": "Eelmine",
+      "next": "Järgmine",
+      "pageOf": "Lehekülg {page} / {total}",
+      "paginationLabel": "Lehekülgede vahetus"
+    },
+    "specialties": {
+      "title": "Erialad",
+      "add": "Lisa eriala",
+      "slug": "Tunnus (väiketähed, sidekriipsud)",
+      "nameEn": "Nimi (inglise keeles)",
+      "nameLv": "Nimi (läti keeles)",
+      "nameLt": "Nimi (leedu keeles)",
+      "nameEt": "Nimi (eesti keeles)",
+      "sortOrder": "Kuvamise järjekord",
+      "create": "Lisa eriala",
+      "save": "Salvesta eriala",
+      "edit": "Muuda"
+    },
+    "cities": {
+      "title": "Linnad",
+      "add": "Lisa linn",
+      "country": "Riik",
+      "slug": "Tunnus (väiketähed, sidekriipsud)",
+      "name": "Nimi",
+      "latitude": "Laiuskraad",
+      "longitude": "Pikkuskraad",
+      "create": "Lisa linn",
+      "save": "Salvesta linn",
+      "edit": "Muuda"
+    },
+    "reviews": {
+      "title": "Arvustuste modereerimine",
+      "scopeLabel": "Modereerimise olek",
+      "scopes": {
+        "pending": "Ootel",
+        "approved": "Kinnitatud",
+        "rejected": "Tagasi lükatud"
+      },
+      "empty": "Näidata pole ühtegi arvustust.",
+      "rating": "Hinnang: {rating} 5-st",
+      "doctor": "Arst",
+      "author": "Patsient",
+      "approve": "Kinnita",
+      "reject": "Lükka tagasi"
+    },
+    "audit": {
+      "title": "Auditilogi",
+      "filtersLabel": "Filtrid",
+      "action": "Tegevus",
+      "resource": "Ressurss",
+      "all": "Kõik",
+      "apply": "Rakenda",
+      "when": "Millal",
+      "who": "Kes",
+      "details": "Üksikasjad",
+      "system": "Operaatori käsk",
+      "deletedActor": "Kustutatud konto",
+      "empty": "Sobivaid kirjeid pole.",
+      "total": "{count, plural, one {# kanne} other {# kannet}}"
+    },
+    "security": {
+      "title": "Turvalisus",
+      "required": "Administraatorid peavad kasutama kaheastmelist autentimist. Seadista see, et jätkata.",
+      "enabledTitle": "Kaheastmeline autentimine on sisse lülitatud",
+      "enabledText": "Sinu konto küsib igal sisselogimisel autentimisrakenduse koodi.",
+      "startTitle": "Seadista kaheastmeline autentimine",
+      "startText": "Kinnita oma parool, et luua autentimisrakenduse salavõti.",
+      "password": "Parool",
+      "start": "Loo võti",
+      "starting": "Loomine…",
+      "secretTitle": "1. Lisa võti rakendusse",
+      "secretText": "Lisa autentimisrakenduses konto käsitsi ja sisesta see võti (ajapõhine, 6 numbrit).",
+      "secretLabel": "Salavõti",
+      "backupTitle": "2. Salvesta varukoodid",
+      "backupText": "Iga kood töötab ühe korra, kui kaotad rakendusele juurdepääsu. Neid näidatakse ainult praegu.",
+      "verifyTitle": "3. Kinnita koodiga",
+      "code": "6-kohaline kood",
+      "verify": "Lülita kaheastmeline sisse",
+      "verifying": "Kontrollimine…",
+      "disableTitle": "Lülita kaheastmeline välja",
+      "disableText": "Kaotad halduse juurdepääsu, kuni seadistad selle uuesti.",
+      "disable": "Lülita välja"
     }
   }
 }

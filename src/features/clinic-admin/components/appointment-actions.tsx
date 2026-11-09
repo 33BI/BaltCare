@@ -1,7 +1,7 @@
 "use client";
 
 import { changeAppointmentStatusAction } from "../actions";
-import { ActionForm, SubmitButton } from "./action-form";
+import { ActionForm, SubmitButton } from "@/components/forms/action-form";
 
 export type StatusAction = {
   status: "confirmed" | "cancelled" | "completed" | "no_show";
@@ -25,7 +25,7 @@ export function AppointmentActions({
         <ActionForm
           key={action.status}
           action={changeAppointmentStatusAction}
-          clinicSlug={clinicSlug}
+          hidden={{ clinicSlug }}
           className="space-y-2"
         >
           <input type="hidden" name="appointmentId" value={appointmentId} />

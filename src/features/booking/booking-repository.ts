@@ -1,5 +1,5 @@
 import { and, asc, eq, gt, inArray, lt, ne, type SQL } from "drizzle-orm";
-import { getDatabase, type Database } from "@/server/db/client";
+import { getDatabase, type Executor } from "@/server/db/client";
 import {
   appointments,
   appointmentStatusHistory,
@@ -16,8 +16,7 @@ import { minutesFromTime, type AvailabilityRuleInput, type TimeRange } from "./s
 import { activeStatuses, type AppointmentStatus } from "./status";
 import type { AppointmentView, ServiceContext } from "./types";
 
-export type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
-export type Executor = Database | Transaction;
+export type { Executor, Transaction } from "@/server/db/client";
 
 const serviceContextColumns = {
   serviceId: services.id,

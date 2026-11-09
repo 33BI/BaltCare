@@ -10,12 +10,7 @@ import {
   deleteExceptionAction,
   deleteRuleAction,
 } from "@/features/clinic-admin/actions";
-import {
-  ActionForm,
-  FormInput,
-  FormSelect,
-  SubmitButton,
-} from "@/features/clinic-admin/components/action-form";
+import { ActionForm, FormInput, FormSelect, SubmitButton } from "@/components/forms/action-form";
 import { weekdayLabel } from "@/features/clinic-admin/dates";
 import { listClinicDoctors } from "@/features/clinic-admin/doctors-repository";
 import { listDoctorSchedule } from "@/features/clinic-admin/schedule-repository";
@@ -110,7 +105,7 @@ export default async function ClinicAvailabilityPage({ params, searchParams }: A
                       <li key={rule.id}>
                         <ActionForm
                           action={deleteRuleAction}
-                          clinicSlug={slug}
+                          hidden={{ clinicSlug: slug }}
                           className="flex flex-wrap items-center gap-2 space-y-0"
                         >
                           <input type="hidden" name="id" value={rule.id} />
@@ -131,7 +126,7 @@ export default async function ClinicAvailabilityPage({ params, searchParams }: A
         </ul>
         <ActionForm
           action={addRuleAction}
-          clinicSlug={slug}
+          hidden={{ clinicSlug: slug }}
           className="space-y-3 rounded-card border border-line bg-surface p-5 shadow-card"
         >
           <input type="hidden" name="doctorId" value={doctor.id} />
@@ -170,7 +165,7 @@ export default async function ClinicAvailabilityPage({ params, searchParams }: A
               <li key={exception.id} className="p-4">
                 <ActionForm
                   action={deleteExceptionAction}
-                  clinicSlug={slug}
+                  hidden={{ clinicSlug: slug }}
                   className="flex flex-wrap items-center justify-between gap-3 space-y-0"
                 >
                   <input type="hidden" name="id" value={exception.id} />
@@ -190,7 +185,7 @@ export default async function ClinicAvailabilityPage({ params, searchParams }: A
         )}
         <ActionForm
           action={addExceptionAction}
-          clinicSlug={slug}
+          hidden={{ clinicSlug: slug }}
           className="space-y-3 rounded-card border border-line bg-surface p-5 shadow-card"
         >
           <input type="hidden" name="doctorId" value={doctor.id} />

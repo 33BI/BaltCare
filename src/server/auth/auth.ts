@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
+import { twoFactor } from "better-auth/plugins";
 import { getEnvironment } from "@/lib/env";
 import { getDatabase } from "@/server/db/client";
 import {
@@ -10,6 +11,7 @@ import {
   patientProfiles,
   rateLimit,
   session,
+  twoFactor as twoFactorTable,
   user,
   verification,
 } from "@/server/db/schema";
@@ -37,7 +39,7 @@ function createAuth() {
     secret: environment.BETTER_AUTH_SECRET,
     database: drizzleAdapter(database, {
       provider: "pg",
-      schema: { user, session, account, verification, rateLimit },
+      schema: { user, session, account, verification, rateLimit, twoFactor: twoFactorTable },
     }),
     user: {
       additionalFields: {
@@ -121,7 +123,7 @@ function createAuth() {
         },
       },
     },
-    plugins: [nextCookies()],
+    plugins: [twoFactor({ issuer: "BaltCare" }), nextCookies()],
   });
 }
 

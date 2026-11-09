@@ -63,6 +63,17 @@ Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_
 
 Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 
+## Administration
+
+`features/admin` and the `(admin)` route group, under `/[locale]/admin`.
+
+- **Access:** only `platform_admin` users; everyone else gets a 404. Administrators must have two-factor authentication enabled (Better Auth TOTP plugin): without it every page redirects to `/admin/security`, and every server action refuses (`authorizeAdmin`). Roles and the two-factor flag are read from the database on each request. `platform_admin` is only ever granted by `pnpm admin:grant`, never through the interface.
+- **Verification:** clinics and doctors have a status (pending, verified, rejected) and a note. Pending providers stay visible and are labelled "not yet verified"; rejected providers disappear from search, profiles and booking (their services cannot be booked), and approval makes the "verified" filter and badge apply. Decisions lock the row, require a reason to reject, and are audited with the previous and new status.
+- **Users and permissions:** suspension ends the user's sessions immediately and blocks new ones; administrators cannot suspend themselves or other platform administrators. Adding or removing a clinic administrator keeps `user.role` consistent with the memberships and never lowers a platform administrator.
+- **Catalog:** specialties (localized names, display order) and cities (coordinates) are editable; identifiers are immutable.
+- **Review moderation:** the `review` table and moderation queue exist; patients can submit reviews in Phase 7, so the queue is empty until then.
+- **Audit log:** `server/audit` writes an `audit_log` row inside the same transaction as each administrative change (actor, action, resource, metadata). The inspector filters by action and resource and paginates. Entries survive deletion of the actor.
+
 ## Clinic workspace
 
 `features/clinic-admin` and the `(clinic)` route group, under `/[locale]/clinic/[slug]`.

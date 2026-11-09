@@ -12,6 +12,7 @@ export type CurrentUser = {
   role: "patient" | "doctor" | "clinic_admin" | "platform_admin";
   preferredLanguage: Locale;
   country: CountryCode | null;
+  twoFactorEnabled: boolean;
 };
 
 const roles = ["patient", "doctor", "clinic_admin", "platform_admin"] as const;
@@ -37,6 +38,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     role: pick(roles, user.role) ?? "patient",
     preferredLanguage: pick(locales, user.preferredLanguage) ?? "en",
     country: pick(countries, user.country) ?? null,
+    twoFactorEnabled: user.twoFactorEnabled === true,
   };
 }
 
@@ -46,6 +48,9 @@ export function redirectToLogin(locale: Locale, nextPath?: string): never {
 }
 
 export function homePathFor(role: CurrentUser["role"]): string {
+  if (role === "platform_admin") {
+    return "/admin";
+  }
   return role === "clinic_admin" ? "/clinic" : "/account";
 }
 

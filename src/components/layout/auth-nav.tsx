@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { Link } from "@/i18n/navigation";
-import { getCurrentUser } from "@/server/auth/session";
+import { getCurrentUser, homePathFor } from "@/server/auth/session";
 
 export async function AuthNav() {
   const [user, t] = await Promise.all([getCurrentUser(), getTranslations("Navigation")]);
@@ -26,10 +26,14 @@ export async function AuthNav() {
   return (
     <div className="flex items-center gap-2">
       <Link
-        href={user.role === "clinic_admin" ? "/clinic" : "/account"}
+        href={homePathFor(user.role)}
         className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-navy hover:bg-mint"
       >
-        {user.role === "clinic_admin" ? t("workspace") : t("account")}
+        {user.role === "platform_admin"
+          ? t("admin")
+          : user.role === "clinic_admin"
+            ? t("workspace")
+            : t("account")}
       </Link>
       <SignOutButton className="min-h-11 px-4 text-sm" />
     </div>

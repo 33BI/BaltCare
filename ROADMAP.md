@@ -79,6 +79,21 @@
 - **Patient notification when a clinic cancels or blocks time**: Phase 7; the clinic sees how many existing appointments a time-off entry overlaps and must contact them.
 - **Audit log**: status history records the actor for appointment changes; a general audit log arrives with Phase 6.
 
+## Phase 6 acceptance
+
+- Platform authorization is enforced server side: verified for anonymous visitors, patients, clinic administrators and administrators without two-factor (every page and action).
+- Unapproved providers are correctly labelled or excluded: verified for pending (labelled), verified (badge and filter) and rejected (removed from search, profiles and booking).
+- Administrative actions are auditable: verified, including actor, previous and new state and filtering in the inspector.
+
+### Deferred from Phase 6
+
+- **Platform configuration beyond specialties and cities** (for example booking policy values) stays in code (`booking/policy.ts`); no settings editor.
+- **QR code for the authenticator**: the secret key is shown for manual entry to avoid a dependency; a QR image can be added later.
+- **Step-up authentication**: the administration gate checks that two-factor is enabled on the account, not that the current session passed it; a session opened before enrollment stays valid. Short administrator session lifetimes are a Phase 8 item.
+- **Clinic-facing explanation of a rejection**: the reason is stored and audited, but the clinic workspace shows only the status; notifications about decisions arrive with Phase 7.
+- **Review submission and ratings on profiles**: Phase 7.
+- **Existing appointments of a rejected provider** are left untouched; an operational process is needed.
+
 ## Notes for later phases
 
 - The reference designs include video consultations, secure messaging, test results, visit summaries with prescriptions, and stored payment cards. These exceed the approved MVP scope (no clinical data, no card data, no new health-data processing) and need a separate scope and privacy decision before being built.

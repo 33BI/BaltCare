@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 5 (Clinic management) complete.** Clinic administrators manage doctors, services and prices, working hours, time off, appointments and their clinic profile in a separate workspace, and changes affect public booking immediately. The platform administration area and clinic onboarding are not implemented yet. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 6 (Administration) complete.** Platform administrators (with mandatory two-factor authentication) approve and reject clinics and doctors, manage users and clinic administrators, specialties and cities, moderate reviews and inspect an audit log. Reviews cannot be submitted by patients yet. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -34,6 +34,14 @@ pnpm clinic:grant <email> <clinic-slug>
 ```
 
 The user then signs in as usual and lands in `/clinic`. No credentials are seeded.
+
+## Platform administrators
+
+```bash
+pnpm admin:grant <email>
+```
+
+promotes a registered, email-verified account to platform administrator (and writes an audit entry). The administrator must then open `/admin`, which redirects to `/admin/security` until two-factor authentication is enabled with an authenticator app. After that every sign in asks for a code. Clinic administrators can be added and removed in the administration area (Users) or with `pnpm clinic:grant`.
 
 ## Environment
 
