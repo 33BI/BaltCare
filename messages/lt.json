@@ -21,7 +21,8 @@
     "signIn": "Prisijungti",
     "register": "Sukurti paskyrą",
     "account": "Mano paskyra",
-    "signOut": "Atsijungti"
+    "signOut": "Atsijungti",
+    "workspace": "Klinikos darbo erdvė"
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -164,9 +165,9 @@
     "email": "El. paštas",
     "location": "Vieta",
     "openMap": "Atidaryti „OpenStreetMap“",
-    "doctors": "Gydytojai ir konsultacijų kainos",
     "noDoctors": "Šiai klinikai dar nėra priskirtų gydytojų.",
-    "bookingHint": "Atidarykite gydytojo profilį, kad pamatytumėte laisvus laikus ir užsiregistruotumėte."
+    "bookingHint": "Atidarykite gydytojo profilį, kad pamatytumėte laisvus laikus ir užsiregistruotumėte.",
+    "doctors": "Gydytojai ir konsultacijų kainos"
   },
   "Specialties": {
     "title": "Medicinos specialybės",
@@ -422,6 +423,186 @@
       "noTimes": "Šiuo metu kitų laisvų laikų nėra.",
       "confirmTitle": "Perkelti į šį laiką?",
       "confirm": "Patvirtinti naują laiką"
+    }
+  },
+  "ClinicAdmin": {
+    "nav": {
+      "label": "Klinikos navigacija",
+      "overview": "Apžvalga",
+      "appointments": "Vizitai",
+      "calendar": "Kalendorius",
+      "doctors": "Gydytojai",
+      "services": "Paslaugos",
+      "availability": "Prieinamumas",
+      "profile": "Klinikos profilis",
+      "settings": "Nustatymai"
+    },
+    "workspace": {
+      "title": "Klinikos darbo erdvė",
+      "pickTitle": "Pasirinkite kliniką",
+      "status": {
+        "pending": "Laukiama patikrinimo",
+        "verified": "Patikrinta",
+        "rejected": "Atmesta"
+      }
+    },
+    "overview": {
+      "pendingNotice": "BaltCare dar nepatikrino šios klinikos. Viešai ji rodoma kaip dar nepatikrinta.",
+      "stats": {
+        "today": "Šiandienos vizitai",
+        "week": "Kitos 7 dienos",
+        "doctors": "Gydytojai",
+        "services": "Aktyvios paslaugos"
+      },
+      "todayHeading": "Šiandienos tvarkaraštis",
+      "noToday": "Šiandien vizitų nėra."
+    },
+    "appointments": {
+      "title": "Vizitai",
+      "scopeLabel": "Vizitų laikotarpis",
+      "upcoming": "Artimiausi",
+      "past": "Praėję",
+      "empty": "Nėra vizitų, kuriuos būtų galima rodyti.",
+      "patient": "Pacientas",
+      "doctor": "Gydytojas",
+      "service": "Paslauga",
+      "actions": {
+        "confirm": "Patvirtinti",
+        "complete": "Pažymėti kaip įvykusį",
+        "noShow": "Pažymėti kaip neatvykusį",
+        "cancel": "Atšaukti vizitą"
+      }
+    },
+    "calendar": {
+      "title": "Kalendorius",
+      "viewLabel": "Kalendoriaus rodinys",
+      "rangeLabel": "Keisti datų intervalą",
+      "day": "Diena",
+      "week": "Savaitė",
+      "today": "Šiandien",
+      "previous": "Ankstesnis",
+      "next": "Kitas",
+      "empty": "Vizitų nėra."
+    },
+    "doctors": {
+      "title": "Gydytojai",
+      "add": "Pridėti gydytoją",
+      "create": "Pridėti gydytoją",
+      "save": "Išsaugoti gydytoją",
+      "edit": "Redaguoti gydytoją",
+      "empty": "Gydytojų dar nėra.",
+      "unverified": "Dar nepatikrintas",
+      "sharedNote": "Šis gydytojas dirba ir kitoje klinikoje, todėl profilio čia redaguoti negalima.",
+      "displayName": "Vardas",
+      "professionalTitle": "Profesinis titulas",
+      "years": "Patirtis (metai)",
+      "biography": "Biografija",
+      "specialties": "Specialybės",
+      "languages": "Kalbos"
+    },
+    "services": {
+      "title": "Paslaugos ir kainos",
+      "add": "Pridėti paslaugą",
+      "needsDoctor": "Prieš pridėdami paslaugas pridėkite gydytoją.",
+      "doctorSpecialty": "Gydytojas ir specialybė",
+      "type": "Konsultacijos tipas",
+      "name": "Paslaugos pavadinimas",
+      "duration": "Trukmė (minutės)",
+      "price": "Kaina (€)",
+      "create": "Pridėti paslaugą",
+      "save": "Išsaugoti paslaugą",
+      "edit": "Redaguoti paslaugą",
+      "empty": "Paslaugų dar nėra.",
+      "inactive": "Paslėpta nuo registracijos",
+      "active": "Prieinama registracijai"
+    },
+    "availability": {
+      "title": "Prieinamumas",
+      "noDoctors": "Pridėkite gydytoją, kad galėtumėte tvarkyti darbo laiką.",
+      "doctorLabel": "Pasirinkite gydytoją",
+      "timeZone": "Visi laikai nurodyti klinikos laiku ({zone}, {name}).",
+      "hours": "Savaitės darbo laikas",
+      "closed": "Nedirba",
+      "remove": "Pašalinti",
+      "addHours": "Pridėti darbo laiką",
+      "weekday": "Savaitės diena",
+      "from": "Nuo",
+      "to": "Iki",
+      "addHoursSubmit": "Pridėti laiką",
+      "exceptions": "Atostogos ir uždarymai",
+      "noExceptions": "Artimų atostogų nėra.",
+      "kinds": {
+        "time_off": "Laisvas laikas",
+        "holiday": "Šventė",
+        "blocked": "Užblokuota"
+      },
+      "addException": "Pridėti laisvą laiką",
+      "kind": "Tipas",
+      "start": "Prasideda",
+      "end": "Baigiasi",
+      "addExceptionSubmit": "Pridėti laisvą laiką"
+    },
+    "profile": {
+      "title": "Klinikos profilis",
+      "legalName": "Juridinis pavadinimas",
+      "city": "Miestas",
+      "readOnlyNote": "Juridinį pavadinimą, miestą ir patikrinimą tvarko BaltCare.",
+      "displayName": "Rodomas pavadinimas",
+      "address": "Adresas",
+      "phone": "Telefonas (nebūtina)",
+      "email": "Kontaktinis el. paštas (nebūtina)",
+      "save": "Išsaugoti profilį"
+    },
+    "settings": {
+      "title": "Nustatymai",
+      "timeZone": "Laiko juosta",
+      "verification": "Patikrinimo būsena",
+      "members": "Klinikos administratoriai",
+      "membersNote": "Susisiekite su BaltCare, kad pridėtumėte ar pašalintumėte administratorius."
+    },
+    "codes": {
+      "required": "Šis laukas privalomas.",
+      "nameLength": "Įveskite nuo 2 iki 100 simbolių vardą.",
+      "titleLength": "Įveskite nuo 2 iki 100 simbolių titulą.",
+      "yearsInvalid": "Įveskite sveikąjį skaičių nuo 0 iki 70.",
+      "biographyLong": "Naudokite ne daugiau kaip 2000 simbolių.",
+      "specialtyRequired": "Pasirinkite bent vieną specialybę.",
+      "languageRequired": "Pasirinkite bent vieną kalbą.",
+      "serviceNameLength": "Įveskite nuo 2 iki 100 simbolių paslaugos pavadinimą.",
+      "durationInvalid": "Įveskite trukmę nuo 5 iki 240 minučių.",
+      "priceInvalid": "Įveskite kainą eurais, pavyzdžiui, 45 arba 45,50.",
+      "selectionInvalid": "Pasirinkite tinkamą reikšmę.",
+      "timeInvalid": "Įveskite tinkamą laiką.",
+      "timeOrder": "Pabaigos laikas turi būti vėlesnis nei pradžios.",
+      "dateTimeInvalid": "Įveskite tinkamą datą ir laiką, egzistuojantį klinikos laiku.",
+      "rangeOrder": "Pabaiga turi būti vėlesnė nei pradžia.",
+      "addressLength": "Įveskite nuo 3 iki 200 simbolių adresą.",
+      "phoneInvalid": "Įveskite tinkamą telefono numerį.",
+      "emailInvalid": "Įveskite tinkamą el. pašto adresą.",
+      "invalid": "Užklausa buvo netinkama.",
+      "validationFailed": "Ištaisykite pažymėtus laukus.",
+      "forbidden": "Neturite prieigos prie šios klinikos.",
+      "generic": "Įvyko klaida. Bandykite dar kartą.",
+      "notFound": "Šio įrašo nepavyko rasti.",
+      "shared": "Šis gydytojas dirba ir kitoje klinikoje, todėl profilio čia redaguoti negalima.",
+      "duplicate": "Paslauga su šiuo gydytoju, specialybe ir konsultacijos tipu jau yra.",
+      "overlap": "Šis laikas persidengia su esamu darbo laiku tą dieną.",
+      "specialtyMismatch": "Gydytojas neturi šios specialybės.",
+      "invalidSpecialty": "Viena iš pasirinktų specialybių netinkama.",
+      "doctorNotFound": "Šis gydytojas nedirba jūsų klinikoje.",
+      "tooEarly": "Rezultatą galima pažymėti tik prasidėjus vizitui.",
+      "invalidTransition": "Šio būsenos keitimo daryti negalima.",
+      "profileSaved": "Klinikos profilis išsaugotas.",
+      "doctorCreated": "Gydytojas pridėtas. Profilis viešai rodomas kaip dar nepatikrintas.",
+      "doctorSaved": "Gydytojas išsaugotas.",
+      "serviceCreated": "Paslauga pridėta.",
+      "serviceSaved": "Paslauga išsaugota.",
+      "ruleAdded": "Darbo laikas pridėtas. Viešoji registracija atnaujinta.",
+      "ruleRemoved": "Darbo laikas pašalintas. Viešoji registracija atnaujinta.",
+      "exceptionAdded": "Laisvas laikas pridėtas. Viešoji registracija atnaujinta.",
+      "exceptionAddedAffected": "Laisvas laikas pridėtas. {count, plural, one {Persidengia # esamas vizitas} few {Persidengia # esami vizitai} other {Persidengia # esamų vizitų}}; susisiekite su pacientais arba atšaukite juos.",
+      "exceptionRemoved": "Laisvas laikas pašalintas. Viešoji registracija atnaujinta.",
+      "statusChanged": "Vizitas atnaujintas."
     }
   }
 }

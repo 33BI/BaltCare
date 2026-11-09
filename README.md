@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 4 (Booking) complete.** Patients can search, see real availability, book, reschedule and cancel appointments. Clinic and administrator workspaces are not implemented yet, so schedules are currently managed through the seed. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 5 (Clinic management) complete.** Clinic administrators manage doctors, services and prices, working hours, time off, appointments and their clinic profile in a separate workspace, and changes affect public booking immediately. The platform administration area and clinic onboarding are not implemented yet. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -24,6 +24,16 @@ pnpm dev
 The app is served at `http://localhost:3000` and redirects to `/en`. Locales: `en`, `lv`, `lt`, `et`.
 
 `pnpm db:up` starts PostgreSQL and Mailpit. PostgreSQL is published on host port **5433** to avoid clashing with a native PostgreSQL on 5432. Mailpit catches all outgoing email: SMTP on 1025, inbox at http://localhost:8025 (verification and password reset links appear there).
+
+## Clinic administrators
+
+There is no clinic sign-up yet (Phase 6). To give a registered, email-verified user access to a clinic:
+
+```bash
+pnpm clinic:grant <email> <clinic-slug>
+```
+
+The user then signs in as usual and lands in `/clinic`. No credentials are seeded.
 
 ## Environment
 

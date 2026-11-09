@@ -45,10 +45,17 @@ export function redirectToLogin(locale: Locale, nextPath?: string): never {
   redirect(`/${locale}/login${query}`);
 }
 
+export function homePathFor(role: CurrentUser["role"]): string {
+  return role === "clinic_admin" ? "/clinic" : "/account";
+}
+
 export async function requirePatient(locale: Locale, nextPath?: string): Promise<CurrentUser> {
   const user = await getCurrentUser();
-  if (!user || user.role !== "patient") {
+  if (!user) {
     return redirectToLogin(locale, nextPath);
+  }
+  if (user.role !== "patient") {
+    return redirect(`/${locale}${homePathFor(user.role)}`);
   }
   return user;
 }

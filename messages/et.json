@@ -21,7 +21,8 @@
     "signIn": "Logi sisse",
     "register": "Loo konto",
     "account": "Minu konto",
-    "signOut": "Logi välja"
+    "signOut": "Logi välja",
+    "workspace": "Kliiniku töökeskkond"
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -164,9 +165,9 @@
     "email": "E-post",
     "location": "Asukoht",
     "openMap": "Ava OpenStreetMapis",
-    "doctors": "Arstid ja vastuvõtu hinnad",
     "noDoctors": "Sellele kliinikule pole veel arste lisatud.",
-    "bookingHint": "Ava arsti profiil, et näha vabu aegu ja aega broneerida."
+    "bookingHint": "Ava arsti profiil, et näha vabu aegu ja aega broneerida.",
+    "doctors": "Arstid ja vastuvõtu hinnad"
   },
   "Specialties": {
     "title": "Meditsiinierialad",
@@ -422,6 +423,186 @@
       "noTimes": "Praegu pole teisi vabu aegu.",
       "confirmTitle": "Tõsta sellele ajale?",
       "confirm": "Kinnita uus aeg"
+    }
+  },
+  "ClinicAdmin": {
+    "nav": {
+      "label": "Kliiniku navigatsioon",
+      "overview": "Ülevaade",
+      "appointments": "Vastuvõtud",
+      "calendar": "Kalender",
+      "doctors": "Arstid",
+      "services": "Teenused",
+      "availability": "Saadavus",
+      "profile": "Kliiniku profiil",
+      "settings": "Seaded"
+    },
+    "workspace": {
+      "title": "Kliiniku töökeskkond",
+      "pickTitle": "Vali kliinik",
+      "status": {
+        "pending": "Ootab kontrolli",
+        "verified": "Kontrollitud",
+        "rejected": "Tagasi lükatud"
+      }
+    },
+    "overview": {
+      "pendingNotice": "BaltCare pole seda kliinikut veel kontrollinud. Avalikult kuvatakse seda kontrollimata kliinikuna.",
+      "stats": {
+        "today": "Tänased vastuvõtud",
+        "week": "Järgmised 7 päeva",
+        "doctors": "Arstid",
+        "services": "Aktiivsed teenused"
+      },
+      "todayHeading": "Tänane ajakava",
+      "noToday": "Täna vastuvõtte pole."
+    },
+    "appointments": {
+      "title": "Vastuvõtud",
+      "scopeLabel": "Vastuvõttude periood",
+      "upcoming": "Tulevased",
+      "past": "Varasemad",
+      "empty": "Näidata pole ühtegi vastuvõttu.",
+      "patient": "Patsient",
+      "doctor": "Arst",
+      "service": "Teenus",
+      "actions": {
+        "confirm": "Kinnita",
+        "complete": "Märgi toimunuks",
+        "noShow": "Märgi mitteilmunuks",
+        "cancel": "Tühista vastuvõtt"
+      }
+    },
+    "calendar": {
+      "title": "Kalender",
+      "viewLabel": "Kalendri vaade",
+      "rangeLabel": "Muuda kuupäevavahemikku",
+      "day": "Päev",
+      "week": "Nädal",
+      "today": "Täna",
+      "previous": "Eelmine",
+      "next": "Järgmine",
+      "empty": "Vastuvõtte pole."
+    },
+    "doctors": {
+      "title": "Arstid",
+      "add": "Lisa arst",
+      "create": "Lisa arst",
+      "save": "Salvesta arst",
+      "edit": "Muuda arsti",
+      "empty": "Arste veel pole.",
+      "unverified": "Veel kontrollimata",
+      "sharedNote": "See arst töötab ka teises kliinikus, seega profiili siin muuta ei saa.",
+      "displayName": "Nimi",
+      "professionalTitle": "Ametinimetus",
+      "years": "Töökogemus (aastad)",
+      "biography": "Elulugu",
+      "specialties": "Erialad",
+      "languages": "Kõneldavad keeled"
+    },
+    "services": {
+      "title": "Teenused ja hinnad",
+      "add": "Lisa teenus",
+      "needsDoctor": "Enne teenuste lisamist lisa arst.",
+      "doctorSpecialty": "Arst ja eriala",
+      "type": "Vastuvõtu tüüp",
+      "name": "Teenuse nimi",
+      "duration": "Kestus (minutid)",
+      "price": "Hind (€)",
+      "create": "Lisa teenus",
+      "save": "Salvesta teenus",
+      "edit": "Muuda teenust",
+      "empty": "Teenuseid veel pole.",
+      "inactive": "Broneerimisest peidetud",
+      "active": "Broneerimiseks saadaval"
+    },
+    "availability": {
+      "title": "Saadavus",
+      "noDoctors": "Tööaegade haldamiseks lisa arst.",
+      "doctorLabel": "Vali arst",
+      "timeZone": "Kõik ajad on kliiniku ajas ({zone}, {name}).",
+      "hours": "Nädala tööajad",
+      "closed": "Ei tööta",
+      "remove": "Eemalda",
+      "addHours": "Lisa tööaeg",
+      "weekday": "Nädalapäev",
+      "from": "Alates",
+      "to": "Kuni",
+      "addHoursSubmit": "Lisa aeg",
+      "exceptions": "Puhkus ja sulgemised",
+      "noExceptions": "Tulevast puhkust pole.",
+      "kinds": {
+        "time_off": "Vaba aeg",
+        "holiday": "Püha",
+        "blocked": "Blokeeritud"
+      },
+      "addException": "Lisa vaba aeg",
+      "kind": "Tüüp",
+      "start": "Algab",
+      "end": "Lõpeb",
+      "addExceptionSubmit": "Lisa vaba aeg"
+    },
+    "profile": {
+      "title": "Kliiniku profiil",
+      "legalName": "Juriidiline nimi",
+      "city": "Linn",
+      "readOnlyNote": "Juriidilist nime, linna ja kontrolli haldab BaltCare.",
+      "displayName": "Kuvatav nimi",
+      "address": "Aadress",
+      "phone": "Telefon (valikuline)",
+      "email": "Kontakt-e-post (valikuline)",
+      "save": "Salvesta profiil"
+    },
+    "settings": {
+      "title": "Seaded",
+      "timeZone": "Ajavöönd",
+      "verification": "Kontrolli olek",
+      "members": "Kliiniku administraatorid",
+      "membersNote": "Administraatorite lisamiseks või eemaldamiseks võta ühendust BaltCare'iga."
+    },
+    "codes": {
+      "required": "See väli on kohustuslik.",
+      "nameLength": "Sisesta 2 kuni 100 märgi pikkune nimi.",
+      "titleLength": "Sisesta 2 kuni 100 märgi pikkune ametinimetus.",
+      "yearsInvalid": "Sisesta täisarv vahemikus 0 kuni 70.",
+      "biographyLong": "Kasuta kuni 2000 märki.",
+      "specialtyRequired": "Vali vähemalt üks eriala.",
+      "languageRequired": "Vali vähemalt üks keel.",
+      "serviceNameLength": "Sisesta 2 kuni 100 märgi pikkune teenuse nimi.",
+      "durationInvalid": "Sisesta kestus vahemikus 5 kuni 240 minutit.",
+      "priceInvalid": "Sisesta hind eurodes, näiteks 45 või 45,50.",
+      "selectionInvalid": "Tee kehtiv valik.",
+      "timeInvalid": "Sisesta kehtiv kellaaeg.",
+      "timeOrder": "Lõppaeg peab olema pärast algusaega.",
+      "dateTimeInvalid": "Sisesta kehtiv kuupäev ja kellaaeg, mis kliiniku ajas eksisteerib.",
+      "rangeOrder": "Lõpp peab olema pärast algust.",
+      "addressLength": "Sisesta 3 kuni 200 märgi pikkune aadress.",
+      "phoneInvalid": "Sisesta kehtiv telefoninumber.",
+      "emailInvalid": "Sisesta kehtiv e-posti aadress.",
+      "invalid": "Taotlus ei olnud kehtiv.",
+      "validationFailed": "Palun paranda esiletõstetud väljad.",
+      "forbidden": "Sul pole sellele kliinikule juurdepääsu.",
+      "generic": "Midagi läks valesti. Palun proovi uuesti.",
+      "notFound": "Seda kirjet ei leitud.",
+      "shared": "See arst töötab ka teises kliinikus, seega profiili siin muuta ei saa.",
+      "duplicate": "Selle arsti, eriala ja vastuvõtu tüübiga teenus on juba olemas.",
+      "overlap": "Need ajad kattuvad selle päeva olemasolevate tööaegadega.",
+      "specialtyMismatch": "Arstil pole seda eriala.",
+      "invalidSpecialty": "Üks valitud erialadest ei ole kehtiv.",
+      "doctorNotFound": "See arst ei tööta teie kliinikus.",
+      "tooEarly": "Tulemuse saab märkida alles pärast vastuvõtu algust.",
+      "invalidTransition": "Seda oleku muutust ei saa teha.",
+      "profileSaved": "Kliiniku profiil salvestatud.",
+      "doctorCreated": "Arst lisatud. Profiili kuvatakse avalikult kontrollimata arstina.",
+      "doctorSaved": "Arst salvestatud.",
+      "serviceCreated": "Teenus lisatud.",
+      "serviceSaved": "Teenus salvestatud.",
+      "ruleAdded": "Tööaeg lisatud. Avalik broneerimine on uuendatud.",
+      "ruleRemoved": "Tööaeg eemaldatud. Avalik broneerimine on uuendatud.",
+      "exceptionAdded": "Vaba aeg lisatud. Avalik broneerimine on uuendatud.",
+      "exceptionAddedAffected": "Vaba aeg lisatud. {count, plural, one {Kattub # olemasolev vastuvõtt} other {Kattub # olemasolevat vastuvõttu}}; võta patsientidega ühendust või tühista need.",
+      "exceptionRemoved": "Vaba aeg eemaldatud. Avalik broneerimine on uuendatud.",
+      "statusChanged": "Vastuvõtt uuendatud."
     }
   }
 }

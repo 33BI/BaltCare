@@ -10,10 +10,23 @@ export default defineConfig({
   retries: process.env["CI"] ? 2 : 0,
   reporter: process.env["CI"] ? "github" : "list",
   globalTeardown: "./tests/e2e/global-teardown.ts",
+  expect: { timeout: 10_000 },
   use: { baseURL, trace: "on-first-retry" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "desktop", testIgnore: /clinic.spec.ts/, use: { ...devices["Desktop Chrome"] } },
+    { name: "mobile", testIgnore: /clinic.spec.ts/, use: { ...devices["Pixel 7"] } },
+    {
+      name: "clinic-desktop",
+      testMatch: /clinic.spec.ts/,
+      dependencies: ["desktop", "mobile"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "clinic-mobile",
+      testMatch: /clinic.spec.ts/,
+      dependencies: ["desktop", "mobile"],
+      use: { ...devices["Pixel 7"] },
+    },
   ],
   webServer: {
     command: `pnpm exec next start --port ${port}`,

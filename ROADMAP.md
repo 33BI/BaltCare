@@ -64,6 +64,21 @@
 - **Confirmation and reminder emails**: Phase 7 (notification module). The confirmation is shown on screen after the server commits the booking.
 - **Payments**: not part of the booking MVP.
 
+## Phase 5 acceptance
+
+- Clinic users manage permitted resources (doctors, services and prices, hours, time off, appointments, profile): verified in integration and Playwright tests.
+- Tenant isolation is tested: a second clinic gets not found or a refusal for every read and write by identifier, and the workspace is a 404 for patients and other clinics' administrators.
+- Availability changes affect public booking results: verified for working hours, time off, price, duration and deactivating a service.
+
+### Deferred from Phase 5
+
+- **Clinic onboarding and verification** (Phase 6): administrators are granted by command (`pnpm clinic:grant`); new doctors and clinics show publicly as not yet verified.
+- **Inviting more clinic administrators and a doctor role**: the `doctor` role (own schedule only) and member management are not built; the membership table is ready for them.
+- **Removing a doctor from a clinic**: doctors can be edited and their services hidden, but not unlinked.
+- **Rescheduling an appointment on the patient's behalf**: clinics can confirm, cancel and record outcomes; moving an appointment is still done by the patient.
+- **Patient notification when a clinic cancels or blocks time**: Phase 7; the clinic sees how many existing appointments a time-off entry overlaps and must contact them.
+- **Audit log**: status history records the actor for appointment changes; a general audit log arrives with Phase 6.
+
 ## Notes for later phases
 
 - The reference designs include video consultations, secure messaging, test results, visit summaries with prescriptions, and stored payment cards. These exceed the approved MVP scope (no clinical data, no card data, no new health-data processing) and need a separate scope and privacy decision before being built.

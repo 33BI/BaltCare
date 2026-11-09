@@ -21,7 +21,8 @@
     "signIn": "Sign in",
     "register": "Create account",
     "account": "My account",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "workspace": "Clinic workspace"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -164,9 +165,9 @@
     "email": "Email",
     "location": "Location",
     "openMap": "Open in OpenStreetMap",
-    "doctors": "Doctors and consultation prices",
     "noDoctors": "No doctors are listed for this clinic yet.",
-    "bookingHint": "Open a doctor's profile to see available times and book."
+    "bookingHint": "Open a doctor's profile to see available times and book.",
+    "doctors": "Doctors and consultation prices"
   },
   "Specialties": {
     "title": "Medical specialties",
@@ -422,6 +423,186 @@
       "noTimes": "No other times are available right now.",
       "confirmTitle": "Move to this time?",
       "confirm": "Confirm new time"
+    }
+  },
+  "ClinicAdmin": {
+    "nav": {
+      "label": "Clinic navigation",
+      "overview": "Overview",
+      "appointments": "Appointments",
+      "calendar": "Calendar",
+      "doctors": "Doctors",
+      "services": "Services",
+      "availability": "Availability",
+      "profile": "Clinic profile",
+      "settings": "Settings"
+    },
+    "workspace": {
+      "title": "Clinic workspace",
+      "pickTitle": "Choose a clinic",
+      "status": {
+        "pending": "Awaiting verification",
+        "verified": "Verified",
+        "rejected": "Rejected"
+      }
+    },
+    "overview": {
+      "pendingNotice": "BaltCare has not verified this clinic yet. It is shown publicly as not yet verified.",
+      "stats": {
+        "today": "Appointments today",
+        "week": "Next 7 days",
+        "doctors": "Doctors",
+        "services": "Active services"
+      },
+      "todayHeading": "Today's schedule",
+      "noToday": "No appointments today."
+    },
+    "appointments": {
+      "title": "Appointments",
+      "scopeLabel": "Appointment period",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "empty": "No appointments to show.",
+      "patient": "Patient",
+      "doctor": "Doctor",
+      "service": "Service",
+      "actions": {
+        "confirm": "Confirm",
+        "complete": "Mark completed",
+        "noShow": "Mark as no-show",
+        "cancel": "Cancel appointment"
+      }
+    },
+    "calendar": {
+      "title": "Calendar",
+      "viewLabel": "Calendar view",
+      "rangeLabel": "Change date range",
+      "day": "Day",
+      "week": "Week",
+      "today": "Today",
+      "previous": "Previous",
+      "next": "Next",
+      "empty": "No appointments."
+    },
+    "doctors": {
+      "title": "Doctors",
+      "add": "Add a doctor",
+      "create": "Add doctor",
+      "save": "Save doctor",
+      "edit": "Edit doctor",
+      "empty": "No doctors yet.",
+      "unverified": "Not yet verified",
+      "sharedNote": "This doctor also works at another clinic, so the profile cannot be edited here.",
+      "displayName": "Name",
+      "professionalTitle": "Professional title",
+      "years": "Years of experience",
+      "biography": "Biography",
+      "specialties": "Specialties",
+      "languages": "Spoken languages"
+    },
+    "services": {
+      "title": "Services and prices",
+      "add": "Add a service",
+      "needsDoctor": "Add a doctor before adding services.",
+      "doctorSpecialty": "Doctor and specialty",
+      "type": "Consultation type",
+      "name": "Service name",
+      "duration": "Duration (minutes)",
+      "price": "Price (€)",
+      "create": "Add service",
+      "save": "Save service",
+      "edit": "Edit service",
+      "empty": "No services yet.",
+      "inactive": "Hidden from booking",
+      "active": "Available for booking"
+    },
+    "availability": {
+      "title": "Availability",
+      "noDoctors": "Add a doctor to manage working hours.",
+      "doctorLabel": "Choose a doctor",
+      "timeZone": "All times are clinic time ({zone}, {name}).",
+      "hours": "Weekly working hours",
+      "closed": "Not working",
+      "remove": "Remove",
+      "addHours": "Add working hours",
+      "weekday": "Weekday",
+      "from": "From",
+      "to": "To",
+      "addHoursSubmit": "Add hours",
+      "exceptions": "Time off and closures",
+      "noExceptions": "No upcoming time off.",
+      "kinds": {
+        "time_off": "Time off",
+        "holiday": "Holiday",
+        "blocked": "Blocked"
+      },
+      "addException": "Add time off",
+      "kind": "Type",
+      "start": "Starts",
+      "end": "Ends",
+      "addExceptionSubmit": "Add time off"
+    },
+    "profile": {
+      "title": "Clinic profile",
+      "legalName": "Legal name",
+      "city": "City",
+      "readOnlyNote": "The legal name, city and verification are managed by BaltCare.",
+      "displayName": "Display name",
+      "address": "Address",
+      "phone": "Phone (optional)",
+      "email": "Contact email (optional)",
+      "save": "Save profile"
+    },
+    "settings": {
+      "title": "Settings",
+      "timeZone": "Time zone",
+      "verification": "Verification status",
+      "members": "Clinic administrators",
+      "membersNote": "Contact BaltCare to add or remove administrators."
+    },
+    "codes": {
+      "required": "This field is required.",
+      "nameLength": "Enter a name of 2 to 100 characters.",
+      "titleLength": "Enter a title of 2 to 100 characters.",
+      "yearsInvalid": "Enter a whole number from 0 to 70.",
+      "biographyLong": "Use at most 2000 characters.",
+      "specialtyRequired": "Select at least one specialty.",
+      "languageRequired": "Select at least one language.",
+      "serviceNameLength": "Enter a service name of 2 to 100 characters.",
+      "durationInvalid": "Enter a duration from 5 to 240 minutes.",
+      "priceInvalid": "Enter a price in euros, for example 45 or 45.50.",
+      "selectionInvalid": "Make a valid selection.",
+      "timeInvalid": "Enter a valid time.",
+      "timeOrder": "The end time must be after the start time.",
+      "dateTimeInvalid": "Enter a valid date and time that exists in clinic time.",
+      "rangeOrder": "The end must be after the start.",
+      "addressLength": "Enter an address of 3 to 200 characters.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "emailInvalid": "Enter a valid email address.",
+      "invalid": "The request was not valid.",
+      "validationFailed": "Please correct the highlighted fields.",
+      "forbidden": "You do not have access to this clinic.",
+      "generic": "Something went wrong. Please try again.",
+      "notFound": "This item could not be found.",
+      "shared": "This doctor also works at another clinic, so the profile cannot be edited here.",
+      "duplicate": "A service with this doctor, specialty and consultation type already exists.",
+      "overlap": "These hours overlap existing working hours on that day.",
+      "specialtyMismatch": "The doctor does not have that specialty.",
+      "invalidSpecialty": "One of the selected specialties is not valid.",
+      "doctorNotFound": "This doctor does not work at your clinic.",
+      "tooEarly": "An outcome can only be recorded after the appointment has started.",
+      "invalidTransition": "This status change is not allowed.",
+      "profileSaved": "Clinic profile saved.",
+      "doctorCreated": "Doctor added. The profile is shown publicly as not yet verified.",
+      "doctorSaved": "Doctor saved.",
+      "serviceCreated": "Service added.",
+      "serviceSaved": "Service saved.",
+      "ruleAdded": "Working hours added. Public booking is updated.",
+      "ruleRemoved": "Working hours removed. Public booking is updated.",
+      "exceptionAdded": "Time off added. Public booking is updated.",
+      "exceptionAddedAffected": "Time off added. {count, plural, one {# existing appointment overlaps it} other {# existing appointments overlap it}}; contact the patients or cancel them.",
+      "exceptionRemoved": "Time off removed. Public booking is updated.",
+      "statusChanged": "Appointment updated."
     }
   }
 }

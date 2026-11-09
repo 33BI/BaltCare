@@ -63,6 +63,17 @@ Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_
 
 Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 
+## Clinic workspace
+
+`features/clinic-admin` and the `(clinic)` route group, under `/[locale]/clinic/[slug]`.
+
+- **Tenancy:** `clinic_member` links users to clinics. `requireClinicAccess` resolves the clinic from the URL slug only through the signed-in user's membership; anything else is a 404 (not a 403, so existence is not revealed). The workspace layout checks access, and every server action checks it again from a hidden slug field, so a forged form post cannot reach another clinic.
+- **Scoping by construction:** every repository function takes the `clinicId` obtained from that check, and writes constrain by it in SQL (`WHERE id = ? AND clinic_id = ?`, or a join through `doctor_clinic`). Doctor, service, rule, exception and appointment identifiers from the browser are never trusted on their own.
+- **Shared doctors:** a doctor linked to more than one clinic is read-only for every clinic; clinics edit only doctors that belong to them alone.
+- **Forms:** Zod schemas return message codes; the client translates them. `ActionForm` submits through a transition (so React does not wipe the user's input after a failed validation) and resets only on success.
+- **Status changes:** the clinic uses the same state machine as patients (`booking/status.ts`) inside a row-locked transaction. Outcomes (completed, no show) are only accepted after the start time; clinics may cancel at any time. Every change is written to the status history with the acting user.
+- **Public effect:** schedules, services and prices are read live by the booking engine, so a change in the workspace is visible on the doctor page immediately; tests prove this for hours, time off, price, duration and deactivation.
+
 ## Booking
 
 `features/booking` is split into pure logic and persistence.

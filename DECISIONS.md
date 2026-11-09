@@ -111,3 +111,31 @@ Cancelling and rescheduling are free up to 24 hours before the start. Inside the
 ## Contrast fix
 
 The success color was darkened from #168568 to #0e6a50 because automated accessibility checks measured 4.0:1 on the mint background; the new value passes AA.
+
+## Clinic administrators are granted by command
+
+Until Phase 6 adds onboarding, `pnpm clinic:grant <email> <clinic-slug>` promotes an existing verified account. This avoids seeded credentials and gives operators a deliberate step.
+
+## 404 instead of 403 for other tenants
+
+A clinic URL the user has no membership for, and the workspace for patients, return not found so clinic existence is not disclosed.
+
+## Clinics edit only doctors they alone own
+
+Doctors are global records and may work at several clinics. Letting one clinic edit a shared profile would affect another tenant, so editing is allowed only when the doctor is linked to a single clinic. Resolving shared profiles needs an owner model, which belongs with provider verification in Phase 6.
+
+## Time off is clinic specific; booking conflicts are doctor wide
+
+An exception blocks slots at one clinic. A doctor still cannot be booked twice at the same time anywhere, because the overlap constraint is per doctor.
+
+## Clinic cancellation has no notice window
+
+Clinics can cancel an active appointment at any time; the patient sees it as cancelled. The notice window protects patients from late changes, not clinics.
+
+## Server-validated forms with codes
+
+Clinic forms are validated only on the server (Zod) and return codes the client translates. This keeps one source of truth for rules like price format and avoids duplicating schemas for a rarely used workspace. The patient-facing forms keep React Hook Form.
+
+## A separate E2E phase for fixture data
+
+Clinic tests create fixture clinics and doctors, which would change the exact counts that discovery tests assert. The clinic projects therefore declare the other projects as dependencies and run afterwards.

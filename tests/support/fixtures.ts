@@ -1,9 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { eq, like } from "drizzle-orm";
+import { getServiceAvailability } from "@/features/booking/availability-service";
+import { bookAppointment } from "@/features/booking/booking-service";
 import { getDatabase } from "@/server/db/client";
 import {
+  appointments,
   availabilityRules,
   cities,
+  clinicMembers,
   clinics,
   doctorClinics,
   doctorLanguages,
@@ -18,6 +22,7 @@ import {
 export type BookableDoctor = {
   doctorId: string;
   clinicId: string;
+  clinicSlug: string;
   serviceId: string;
   slug: string;
 };
@@ -107,7 +112,13 @@ export async function createBookableDoctor(options: DoctorOptions = {}): Promise
     })),
   );
 
-  return { doctorId: doctor.id, clinicId: clinic.id, serviceId: service.id, slug: doctor.slug };
+  return {
+    doctorId: doctor.id,
+    clinicId: clinic.id,
+    clinicSlug: clinic.slug,
+    serviceId: service.id,
+    slug: doctor.slug,
+  };
 }
 
 export async function createPatient(): Promise<{ userId: string; patientId: string }> {
@@ -126,9 +137,77 @@ export async function createPatient(): Promise<{ userId: string; patientId: stri
   return { userId, patientId: profile.id };
 }
 
+export async function createClinicAdmin(clinicId: string): Promise<{ userId: string }> {
+  const database = getDatabase();
+  const userId = `${fixtureUserPrefix}${randomUUID()}`;
+  await database.insert(user).values({
+    id: userId,
+    name: "Integration Clinic Admin",
+    email: `${userId}@example.com`,
+    emailVerified: true,
+    role: "clinic_admin",
+  });
+  await database.insert(clinicMembers).values({ clinicId, userId, role: "admin" });
+  return { userId };
+}
+
 export async function removeFixtures(): Promise<void> {
   const database = getDatabase();
   await database.delete(user).where(like(user.id, `${fixtureUserPrefix}%`));
   await database.delete(doctors).where(like(doctors.slug, `${fixtureDoctorPrefix}%`));
   await database.delete(clinics).where(like(clinics.slug, `${fixtureClinicPrefix}%`));
+}
+
+export async function grantClinicAdminByEmail(email: string, clinicId: string): Promise<void> {
+  const database = getDatabase();
+  const [account] = await database.select().from(user).where(eq(user.email, email));
+  if (!account) {
+    throw new Error("Account not found");
+  }
+  await database.update(user).set({ role: "clinic_admin" }).where(eq(user.id, account.id));
+  await database.insert(clinicMembers).values({ clinicId, userId: account.id, role: "admin" });
+}
+
+export async function bookFarSlot(
+  doctor: BookableDoctor,
+): Promise<{ appointmentId: string; startsAt: Date }> {
+  const patient = await createPatient();
+  const availability = await getServiceAvailability(doctor.serviceId);
+  const threshold = Date.now() + 30 * 3_600_000;
+  const slot = availability?.days
+    .flatMap((day) => day.slots)
+    .find((candidate) => candidate.startsAt.getTime() >= threshold);
+  if (!slot) {
+    throw new Error("No slot available");
+  }
+  const result = await bookAppointment({
+    userId: patient.userId,
+    serviceId: doctor.serviceId,
+    startsAt: slot.startsAt,
+    idempotencyKey: randomUUID(),
+  });
+  if (!result.ok) {
+    throw new Error("Booking failed");
+  }
+  return { appointmentId: result.value.appointmentId, startsAt: slot.startsAt };
+}
+
+export async function insertPastAppointment(doctor: BookableDoctor): Promise<string> {
+  const patient = await createPatient();
+  const startsAt = new Date(Date.now() - 3 * 3_600_000);
+  const [row] = await getDatabase()
+    .insert(appointments)
+    .values({
+      patientId: patient.patientId,
+      doctorId: doctor.doctorId,
+      clinicId: doctor.clinicId,
+      serviceId: doctor.serviceId,
+      startsAt,
+      endsAt: new Date(startsAt.getTime() + 30 * 60_000),
+      consultationType: "in_person",
+      priceCents: 4000,
+      idempotencyKey: randomUUID(),
+    })
+    .returning();
+  return row?.id ?? "";
 }

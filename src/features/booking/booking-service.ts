@@ -1,4 +1,5 @@
 import { getDatabase } from "@/server/db/client";
+import { readDatabaseError, type DatabaseErrorDetails } from "@/server/db/errors";
 import { ensurePatientProfileId } from "@/features/patients/patient-repository";
 import { isSlotBookable } from "./availability-service";
 import {
@@ -43,24 +44,6 @@ function succeed<Value>(value: Value): BookingResult<Value> {
 
 function fail(reason: BookingFailure): { ok: false; reason: BookingFailure } {
   return { ok: false, reason };
-}
-
-type DatabaseErrorDetails = { code?: string; constraint?: string };
-
-function readDatabaseError(error: unknown): DatabaseErrorDetails {
-  let current: unknown = error;
-  for (let depth = 0; depth < 5 && typeof current === "object" && current !== null; depth += 1) {
-    if ("code" in current && typeof current.code === "string") {
-      return {
-        code: current.code,
-        ...("constraint" in current && typeof current.constraint === "string"
-          ? { constraint: current.constraint }
-          : {}),
-      };
-    }
-    current = "cause" in current ? current.cause : undefined;
-  }
-  return {};
 }
 
 function isConstraintViolation(details: DatabaseErrorDetails): boolean {

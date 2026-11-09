@@ -71,6 +71,7 @@ export type ClinicProfile = ClinicReference & {
 };
 
 export type SpecialtySummary = {
+  id: string;
   slug: string;
   name: string;
 };

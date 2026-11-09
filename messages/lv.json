@@ -21,7 +21,8 @@
     "signIn": "Pieslēgties",
     "register": "Izveidot kontu",
     "account": "Mans konts",
-    "signOut": "Iziet"
+    "signOut": "Iziet",
+    "workspace": "Klīnikas darba vide"
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -164,9 +165,9 @@
     "email": "E-pasts",
     "location": "Atrašanās vieta",
     "openMap": "Atvērt OpenStreetMap",
-    "doctors": "Ārsti un konsultāciju cenas",
     "noDoctors": "Šai klīnikai vēl nav pievienotu ārstu.",
-    "bookingHint": "Atveriet ārsta profilu, lai redzētu pieejamos laikus un pierakstītos."
+    "bookingHint": "Atveriet ārsta profilu, lai redzētu pieejamos laikus un pierakstītos.",
+    "doctors": "Ārsti un konsultāciju cenas"
   },
   "Specialties": {
     "title": "Medicīnas specialitātes",
@@ -422,6 +423,186 @@
       "noTimes": "Pašlaik nav citu pieejamu laiku.",
       "confirmTitle": "Pārcelt uz šo laiku?",
       "confirm": "Apstiprināt jauno laiku"
+    }
+  },
+  "ClinicAdmin": {
+    "nav": {
+      "label": "Klīnikas navigācija",
+      "overview": "Pārskats",
+      "appointments": "Vizītes",
+      "calendar": "Kalendārs",
+      "doctors": "Ārsti",
+      "services": "Pakalpojumi",
+      "availability": "Pieejamība",
+      "profile": "Klīnikas profils",
+      "settings": "Iestatījumi"
+    },
+    "workspace": {
+      "title": "Klīnikas darba vide",
+      "pickTitle": "Izvēlieties klīniku",
+      "status": {
+        "pending": "Gaida pārbaudi",
+        "verified": "Pārbaudīta",
+        "rejected": "Noraidīta"
+      }
+    },
+    "overview": {
+      "pendingNotice": "BaltCare vēl nav pārbaudījis šo klīniku. Publiski tā tiek rādīta kā vēl nepārbaudīta.",
+      "stats": {
+        "today": "Vizītes šodien",
+        "week": "Nākamās 7 dienas",
+        "doctors": "Ārsti",
+        "services": "Aktīvie pakalpojumi"
+      },
+      "todayHeading": "Šodienas grafiks",
+      "noToday": "Šodien vizīšu nav."
+    },
+    "appointments": {
+      "title": "Vizītes",
+      "scopeLabel": "Vizīšu periods",
+      "upcoming": "Gaidāmās",
+      "past": "Iepriekšējās",
+      "empty": "Nav vizīšu, ko rādīt.",
+      "patient": "Pacients",
+      "doctor": "Ārsts",
+      "service": "Pakalpojums",
+      "actions": {
+        "confirm": "Apstiprināt",
+        "complete": "Atzīmēt kā notikušu",
+        "noShow": "Atzīmēt kā neapmeklētu",
+        "cancel": "Atcelt vizīti"
+      }
+    },
+    "calendar": {
+      "title": "Kalendārs",
+      "viewLabel": "Kalendāra skats",
+      "rangeLabel": "Mainīt datumu periodu",
+      "day": "Diena",
+      "week": "Nedēļa",
+      "today": "Šodien",
+      "previous": "Iepriekšējā",
+      "next": "Nākamā",
+      "empty": "Nav vizīšu."
+    },
+    "doctors": {
+      "title": "Ārsti",
+      "add": "Pievienot ārstu",
+      "create": "Pievienot ārstu",
+      "save": "Saglabāt ārstu",
+      "edit": "Rediģēt ārstu",
+      "empty": "Ārstu vēl nav.",
+      "unverified": "Vēl nepārbaudīts",
+      "sharedNote": "Šis ārsts strādā arī citā klīnikā, tāpēc profilu šeit nevar rediģēt.",
+      "displayName": "Vārds",
+      "professionalTitle": "Profesionālais nosaukums",
+      "years": "Pieredze (gadi)",
+      "biography": "Biogrāfija",
+      "specialties": "Specialitātes",
+      "languages": "Runātās valodas"
+    },
+    "services": {
+      "title": "Pakalpojumi un cenas",
+      "add": "Pievienot pakalpojumu",
+      "needsDoctor": "Pirms pakalpojumu pievienošanas pievienojiet ārstu.",
+      "doctorSpecialty": "Ārsts un specialitāte",
+      "type": "Konsultācijas veids",
+      "name": "Pakalpojuma nosaukums",
+      "duration": "Ilgums (minūtes)",
+      "price": "Cena (€)",
+      "create": "Pievienot pakalpojumu",
+      "save": "Saglabāt pakalpojumu",
+      "edit": "Rediģēt pakalpojumu",
+      "empty": "Pakalpojumu vēl nav.",
+      "inactive": "Paslēpts no pieraksta",
+      "active": "Pieejams pierakstam"
+    },
+    "availability": {
+      "title": "Pieejamība",
+      "noDoctors": "Pievienojiet ārstu, lai pārvaldītu darba laiku.",
+      "doctorLabel": "Izvēlieties ārstu",
+      "timeZone": "Visi laiki ir klīnikas laikā ({zone}, {name}).",
+      "hours": "Nedēļas darba laiks",
+      "closed": "Nestrādā",
+      "remove": "Noņemt",
+      "addHours": "Pievienot darba laiku",
+      "weekday": "Nedēļas diena",
+      "from": "No",
+      "to": "Līdz",
+      "addHoursSubmit": "Pievienot laiku",
+      "exceptions": "Brīvdienas un slēgšanas laiki",
+      "noExceptions": "Gaidāmo brīvdienu nav.",
+      "kinds": {
+        "time_off": "Brīvs laiks",
+        "holiday": "Svētku diena",
+        "blocked": "Bloķēts"
+      },
+      "addException": "Pievienot brīvu laiku",
+      "kind": "Veids",
+      "start": "Sākas",
+      "end": "Beidzas",
+      "addExceptionSubmit": "Pievienot brīvu laiku"
+    },
+    "profile": {
+      "title": "Klīnikas profils",
+      "legalName": "Juridiskais nosaukums",
+      "city": "Pilsēta",
+      "readOnlyNote": "Juridisko nosaukumu, pilsētu un pārbaudi pārvalda BaltCare.",
+      "displayName": "Attēlojamais nosaukums",
+      "address": "Adrese",
+      "phone": "Tālrunis (neobligāts)",
+      "email": "Kontaktu e-pasts (neobligāts)",
+      "save": "Saglabāt profilu"
+    },
+    "settings": {
+      "title": "Iestatījumi",
+      "timeZone": "Laika josla",
+      "verification": "Pārbaudes statuss",
+      "members": "Klīnikas administratori",
+      "membersNote": "Sazinieties ar BaltCare, lai pievienotu vai noņemtu administratorus."
+    },
+    "codes": {
+      "required": "Šis lauks ir obligāts.",
+      "nameLength": "Ievadiet vārdu no 2 līdz 100 rakstzīmēm.",
+      "titleLength": "Ievadiet nosaukumu no 2 līdz 100 rakstzīmēm.",
+      "yearsInvalid": "Ievadiet veselu skaitli no 0 līdz 70.",
+      "biographyLong": "Izmantojiet ne vairāk kā 2000 rakstzīmes.",
+      "specialtyRequired": "Izvēlieties vismaz vienu specialitāti.",
+      "languageRequired": "Izvēlieties vismaz vienu valodu.",
+      "serviceNameLength": "Ievadiet pakalpojuma nosaukumu no 2 līdz 100 rakstzīmēm.",
+      "durationInvalid": "Ievadiet ilgumu no 5 līdz 240 minūtēm.",
+      "priceInvalid": "Ievadiet cenu eiro, piemēram, 45 vai 45,50.",
+      "selectionInvalid": "Izdariet derīgu izvēli.",
+      "timeInvalid": "Ievadiet derīgu laiku.",
+      "timeOrder": "Beigu laikam jābūt pēc sākuma laika.",
+      "dateTimeInvalid": "Ievadiet derīgu datumu un laiku, kas pastāv klīnikas laikā.",
+      "rangeOrder": "Beigām jābūt pēc sākuma.",
+      "addressLength": "Ievadiet adresi no 3 līdz 200 rakstzīmēm.",
+      "phoneInvalid": "Ievadiet derīgu tālruņa numuru.",
+      "emailInvalid": "Ievadiet derīgu e-pasta adresi.",
+      "invalid": "Pieprasījums nebija derīgs.",
+      "validationFailed": "Lūdzu, izlabojiet iezīmētos laukus.",
+      "forbidden": "Jums nav piekļuves šai klīnikai.",
+      "generic": "Radās kļūda. Lūdzu, mēģiniet vēlreiz.",
+      "notFound": "Šo vienumu neizdevās atrast.",
+      "shared": "Šis ārsts strādā arī citā klīnikā, tāpēc profilu šeit nevar rediģēt.",
+      "duplicate": "Pakalpojums ar šo ārstu, specialitāti un konsultācijas veidu jau pastāv.",
+      "overlap": "Šis laiks pārklājas ar esošo darba laiku tajā dienā.",
+      "specialtyMismatch": "Ārstam nav šīs specialitātes.",
+      "invalidSpecialty": "Kāda no izvēlētajām specialitātēm nav derīga.",
+      "doctorNotFound": "Šis ārsts nestrādā jūsu klīnikā.",
+      "tooEarly": "Rezultātu var atzīmēt tikai pēc vizītes sākuma.",
+      "invalidTransition": "Šī statusa maiņa nav atļauta.",
+      "profileSaved": "Klīnikas profils saglabāts.",
+      "doctorCreated": "Ārsts pievienots. Profils publiski tiek rādīts kā vēl nepārbaudīts.",
+      "doctorSaved": "Ārsts saglabāts.",
+      "serviceCreated": "Pakalpojums pievienots.",
+      "serviceSaved": "Pakalpojums saglabāts.",
+      "ruleAdded": "Darba laiks pievienots. Publiskais pieraksts atjaunināts.",
+      "ruleRemoved": "Darba laiks noņemts. Publiskais pieraksts atjaunināts.",
+      "exceptionAdded": "Brīvs laiks pievienots. Publiskais pieraksts atjaunināts.",
+      "exceptionAddedAffected": "Brīvs laiks pievienots. {count, plural, zero {Pārklājas # esošu vizīšu} one {Pārklājas # esoša vizīte} other {Pārklājas # esošu vizīšu}}; sazinieties ar pacientiem vai atceliet tās.",
+      "exceptionRemoved": "Brīvs laiks noņemts. Publiskais pieraksts atjaunināts.",
+      "statusChanged": "Vizīte atjaunināta."
     }
   }
 }

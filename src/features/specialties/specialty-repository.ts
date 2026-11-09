@@ -6,11 +6,11 @@ import { cities, specialties } from "@/server/db/schema";
 
 export async function listSpecialties(locale: Locale): Promise<SpecialtySummary[]> {
   const rows = await getDatabase()
-    .select({ slug: specialties.slug, name: specialties.localizedName })
+    .select({ id: specialties.id, slug: specialties.slug, name: specialties.localizedName })
     .from(specialties)
     .orderBy(asc(specialties.sortOrder));
 
-  return rows.map((row) => ({ slug: row.slug, name: row.name[locale] }));
+  return rows.map((row) => ({ id: row.id, slug: row.slug, name: row.name[locale] }));
 }
 
 export async function listCities(): Promise<{ slug: string; name: string; countryCode: string }[]> {

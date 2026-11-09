@@ -25,3 +25,7 @@ export function canTransition(from: AppointmentStatus, to: AppointmentStatus): b
 export function isActiveStatus(status: AppointmentStatus): boolean {
   return activeStatuses.includes(status);
 }
+
+export function canRecordOutcome(startsAt: Date, now: Date): boolean {
+  return startsAt.getTime() <= now.getTime();
+}

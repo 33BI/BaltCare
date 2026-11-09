@@ -26,10 +26,10 @@ export async function AuthNav() {
   return (
     <div className="flex items-center gap-2">
       <Link
-        href="/account"
+        href={user.role === "clinic_admin" ? "/clinic" : "/account"}
         className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-navy hover:bg-mint"
       >
-        {t("account")}
+        {user.role === "clinic_admin" ? t("workspace") : t("account")}
       </Link>
       <SignOutButton className="min-h-11 px-4 text-sm" />
     </div>

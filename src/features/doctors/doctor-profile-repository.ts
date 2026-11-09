@@ -79,7 +79,8 @@ export async function getDoctorProfile(
     slug: doctor.slug,
     displayName: doctor.displayName,
     professionalTitle: doctor.professionalTitle,
-    biography: doctor.biography[locale] ?? doctor.biography.en ?? "",
+    biography:
+      doctor.biography[locale] ?? doctor.biography.en ?? Object.values(doctor.biography)[0] ?? "",
     yearsOfExperience: doctor.yearsOfExperience,
     specialties: specialtyRows.map((row) => ({ slug: row.slug, name: row.name[locale] })),
     languages: languageRows.map((row) => row.languageCode).filter(isDoctorLanguage),

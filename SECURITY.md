@@ -34,6 +34,15 @@ Reference: OWASP ASVS 5. Nothing here is a claim of legal or GDPR compliance; se
 - Idempotency keys make double submits safe; overlap constraints make races safe.
 - Appointment pages are `noindex`, and URLs contain only opaque identifiers.
 
+## Clinic workspace security (Phase 5)
+
+- Membership is checked on every page render and every server action; roles are read from the database, never from the browser.
+- All reads and writes are scoped by the clinic resolved from the session; identifiers in forms are verified in SQL against that clinic. Isolation is covered by integration and end to end tests.
+- Patients' data visible to a clinic is limited to name and phone for its own appointments.
+- Inputs are validated with Zod on the server (price strings are parsed without floating point, times are converted using the clinic time zone).
+- Appointment status changes are transactional, follow the state machine and record the acting user.
+- Granting clinic access is an operator command, not an endpoint.
+
 ## Data handling
 
 The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appointment context can still reveal health information, so notification subjects and logs must not contain it. Development uses fictional data only.
@@ -48,7 +57,8 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 
 ## Unresolved risks
 
-- No second factor yet; required for administrators before Phase 6.
+- No second factor yet; required for clinic and platform administrators (clinic administrators currently use email and password only).
+- Clinic administrators can see patient names and phone numbers for their appointments; the legal basis and retention for this need privacy review.
 - Email failures are not recorded or retried (see DECISIONS.md).
 - Consent, terms and privacy notice pages do not exist; they need legal review.
 - The session cookie is only Secure when the configured base URL is https; production must use https.

@@ -109,3 +109,29 @@ export function parseDateKey(value: string): LocalDate | null {
 export function compareDates(first: LocalDate, second: LocalDate): number {
   return formatDateKey(first).localeCompare(formatDateKey(second));
 }
+
+const dateTimePattern = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/;
+const timeOfDayPattern = /^(\d{2}):(\d{2})$/;
+
+export function parseTimeOfDay(value: string): number | null {
+  const match = timeOfDayPattern.exec(value);
+  if (!match) {
+    return null;
+  }
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  return hours < 24 && minutes < 60 ? hours * 60 + minutes : null;
+}
+
+export function parseLocalDateTime(value: string): { date: LocalDate; minuteOfDay: number } | null {
+  const match = dateTimePattern.exec(value);
+  const date = match?.[1] ? parseDateKey(match[1]) : null;
+  const minuteOfDay = match ? parseTimeOfDay(`${match[2]}:${match[3]}`) : null;
+  return date && minuteOfDay !== null ? { date, minuteOfDay } : null;
+}
+
+export function formatMinutes(minuteOfDay: number): string {
+  const hours = String(Math.floor(minuteOfDay / 60)).padStart(2, "0");
+  const minutes = String(minuteOfDay % 60).padStart(2, "0");
+  return `${hours}:${minutes}`;
+}
