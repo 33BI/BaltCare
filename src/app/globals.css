@@ -2,23 +2,48 @@
 
 :root {
   --color-navy: #073b56;
-  --color-teal: #008f86;
+  --color-brand: #073b56;
+  --color-brand-hover: #0a4b6b;
+  --color-accent: #007a72;
+  --color-teal: #0a9d90;
   --color-teal-strong: #007a72;
   --color-mint: #ddf5ee;
-  --color-sky: #f2f8fb;
+  --color-sky: #f5f8fa;
   --color-surface: #ffffff;
   --color-ink: #102d3d;
   --color-ink-muted: #526273;
   --color-line: #e2e8f0;
   --color-success: #0e6a50;
   --color-danger: #dc3545;
+  --color-danger-text: #b42318;
+  --color-danger-bg: #fef3f2;
+  --color-danger-solid: #b42318;
+  --color-danger-solid-hover: #912018;
+  --color-warn-bg: #fffbeb;
+  --color-warn-text: #78350f;
   --color-warning: #d99a28;
+  --color-on-dark: #ddf5ee;
+  --glass: rgb(255 255 255 / 0.84);
   --radius-card: 1rem;
   --radius-control: 0.75rem;
-  --shadow-card: 0 1px 2px rgb(16 45 61 / 0.05), 0 4px 14px rgb(16 45 61 / 0.05);
+  --shadow-card: 0 1px 2px rgb(16 45 61 / 0.05), 0 8px 22px rgb(16 45 61 / 0.07);
+  --shadow-pop: 0 2px 4px rgb(16 45 61 / 0.06), 0 16px 36px rgb(7 59 86 / 0.14);
+  --shadow-brand: 0 8px 20px rgb(7 59 86 / 0.3);
 }
 
 @theme inline {
+  --color-on-dark: var(--color-on-dark);
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-accent: var(--color-accent);
+  --color-danger-text: var(--color-danger-text);
+  --color-danger-bg: var(--color-danger-bg);
+  --color-danger-solid: var(--color-danger-solid);
+  --color-danger-solid-hover: var(--color-danger-solid-hover);
+  --color-warn-bg: var(--color-warn-bg);
+  --color-warn-text: var(--color-warn-text);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-brand: var(--shadow-brand);
   --color-navy: var(--color-navy);
   --color-teal: var(--color-teal);
   --color-teal-strong: var(--color-teal-strong);
@@ -79,13 +104,13 @@ body {
 }
 
 .surface-glass {
-  background: rgb(255 255 255 / 0.82);
+  background: var(--glass);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 
 .gradient-brand {
-  background-image: linear-gradient(135deg, #073b56 0%, #0a4b6b 100%);
+  background-image: linear-gradient(135deg, #073b56 0%, #0a5565 100%);
 }
 
 .gradient-text {
@@ -104,9 +129,7 @@ body {
 
 .hover-lift:hover {
   border-color: rgb(7 59 86 / 0.25);
-  box-shadow:
-    0 1px 2px rgb(16 45 61 / 0.06),
-    0 10px 24px rgb(7 59 86 / 0.1);
+  box-shadow: var(--shadow-pop);
 }
 
 .press {
@@ -237,13 +260,21 @@ body {
     text-wrap: balance;
   }
 
+  h1 {
+    font-weight: 650;
+  }
+
+  h2 {
+    font-weight: 620;
+  }
+
   p,
   li,
   dd {
     text-wrap: pretty;
   }
 
-  p {
+  p:not([class*="bg-"]) {
     max-width: 72ch;
   }
 
@@ -252,14 +283,6 @@ body {
   main button p,
   main label p {
     max-width: none;
-  }
-
-  h1 {
-    font-weight: 650;
-  }
-
-  h2 {
-    font-weight: 620;
   }
 
   a {
@@ -273,4 +296,95 @@ body {
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast-in {
+    animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes menu-pop {
+  from {
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-pop {
+    animation: menu-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: var(--radix-popper-transform-origin);
+  }
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.9;
+}
+
+.aurora-a {
+  top: -14rem;
+  left: -10rem;
+  width: 52rem;
+  height: 52rem;
+  background: radial-gradient(circle, rgb(0 143 134 / 0.1), transparent 66%);
+}
+
+.aurora-b {
+  top: 10%;
+  right: -14rem;
+  width: 58rem;
+  height: 58rem;
+  background: radial-gradient(circle, rgb(7 59 86 / 0.07), transparent 66%);
+}
+
+.aurora-c {
+  bottom: -18rem;
+  left: 22%;
+  width: 56rem;
+  height: 56rem;
+  background: radial-gradient(circle, rgb(120 200 190 / 0.12), transparent 66%);
+}
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6rem, 3rem, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-3rem, 6rem, 0) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora {
+    animation: aurora-drift 48s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .aurora-b {
+    animation-duration: 62s;
+    animation-delay: -18s;
+  }
+
+  .aurora-c {
+    animation-duration: 74s;
+    animation-delay: -36s;
+  }
 }

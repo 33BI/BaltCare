@@ -33,7 +33,7 @@ export function ClinicNav({ slug }: { slug: string }) {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "inline-flex min-h-11 w-full items-center rounded-control px-4 text-sm font-semibold whitespace-nowrap transition-colors",
-                  isActive ? "bg-navy text-white" : "text-navy hover:bg-mint",
+                  isActive ? "bg-brand text-white" : "text-navy hover:bg-mint",
                 )}
               >
                 {t(item.key)}

@@ -1,24 +1,52 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { NavMenu } from "@/components/ui/nav-menu";
 import { LanguageSwitcher } from "@/features/localization/components/language-switcher";
 import { Link } from "@/i18n/navigation";
 import { AuthNav } from "./auth-nav";
 import { Logo } from "./logo";
 import { PageContainer } from "../shared/page-container";
 
-const links = [
-  { href: "/doctors", key: "doctors", from: "" },
-  { href: "/specialties", key: "specialties", from: "" },
-  { href: "/#how-heading", key: "howItWorks", from: "xl:inline-flex" },
-  { href: "/#why-heading", key: "why", from: "xl:inline-flex" },
-  { href: "/#clinics", key: "clinics", from: "" },
-] as const;
-
 export async function SiteHeader() {
-  const [navigation, accessibility] = await Promise.all([
+  const [navigation, accessibility, countries, footer, help] = await Promise.all([
     getTranslations("Navigation"),
     getTranslations("Accessibility"),
+    getTranslations("Countries"),
+    getTranslations("Footer"),
+    getTranslations("Help"),
   ]);
+
+  const doctorsMenu = [
+    { href: "/doctors", label: navigation("menu.allDoctors") },
+    { href: "/specialties", label: navigation("specialties") },
+    { href: "/near-you", label: navigation("nearYou") },
+    { href: "/doctors?sort=availability", label: navigation("menu.soonest") },
+  ];
+  const clinicsMenu = [
+    { href: "/clinics", label: footer("clinicDirectory") },
+    { href: "/clinics?country=LV", label: countries("LV") },
+    { href: "/clinics?country=LT", label: countries("LT") },
+    { href: "/clinics?country=EE", label: countries("EE") },
+  ];
+  const professionalsMenu = [
+    {
+      href: "/for-professionals",
+      label: navigation("menu.join"),
+      description: navigation("menu.joinText"),
+    },
+    {
+      href: "/clinics",
+      label: navigation("menu.directory"),
+      description: navigation("menu.directoryText"),
+    },
+    { href: "/login", label: navigation("menu.login"), description: navigation("menu.loginText") },
+  ];
+  const helpMenu = [
+    { href: "/faq", label: navigation("menu.help"), description: navigation("menu.helpText") },
+    { href: "/#how-heading", label: navigation("howItWorks") },
+    { href: "/#why-heading", label: navigation("why") },
+    { href: "/contact", label: navigation("contact"), description: help("allHelp") },
+  ];
 
   return (
     <header className="surface-glass z-40 border-b border-line shadow-[0_1px_0_rgb(16_45_61/0.04)] lg:sticky lg:top-0">
@@ -33,25 +61,32 @@ export async function SiteHeader() {
         </div>
         <nav
           aria-label={accessibility("mainNavigation")}
-          className="no-scrollbar -mx-1 min-w-0 overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] px-1 lg:order-2 lg:mx-0 lg:overflow-visible lg:[mask-image:none] lg:px-0"
+          className="no-scrollbar -mx-1 min-w-0 overflow-x-auto [mask-image:linear-gradient(to_right,black_82%,transparent)] px-1 lg:order-2 lg:mx-0 lg:overflow-x-auto lg:[mask-image:none] lg:px-0 lg:pr-8"
         >
-          <ul className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap text-navy lg:justify-center">
-            {links.map((link) => (
-              <li
-                key={link.key}
-                className={link.from === "" ? "shrink-0" : "shrink-0 lg:hidden xl:block"}
+          <ul className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap text-navy lg:justify-start">
+            <li className="shrink-0">
+              <NavMenu label={navigation("menu.doctors")} items={doctorsMenu} />
+            </li>
+            <li className="shrink-0 lg:hidden xl:block">
+              <NavMenu label={navigation("clinics")} items={clinicsMenu} />
+            </li>
+            <li className="shrink-0 lg:hidden xl:block">
+              <NavMenu label={navigation("menu.professionals")} items={professionalsMenu} />
+            </li>
+            <li className="shrink-0 lg:hidden xl:block">
+              <NavMenu label={help("button")} items={helpMenu} />
+            </li>
+            <li className="shrink-0">
+              <Link
+                href="/contact"
+                className="press inline-flex min-h-11 items-center rounded-control px-3 transition-colors hover:bg-mint"
               >
-                <Link
-                  href={link.href}
-                  className="press inline-flex min-h-11 items-center rounded-control px-3 transition-colors hover:bg-mint"
-                >
-                  {navigation(link.key)}
-                </Link>
-              </li>
-            ))}
+                {navigation("contact")}
+              </Link>
+            </li>
           </ul>
         </nav>
-        <div className="flex justify-end lg:order-4">
+        <div className="flex items-center justify-end gap-2 lg:order-4">
           <Suspense fallback={null}>
             <LanguageSwitcher />
           </Suspense>

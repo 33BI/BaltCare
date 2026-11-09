@@ -46,7 +46,7 @@ export async function BookingPanel({ doctorSlug, clinics, serviceId, date }: Boo
                     className={cn(
                       "block rounded-control border p-3 text-sm transition-colors",
                       isActive
-                        ? "border-navy bg-navy text-white"
+                        ? "border-navy bg-brand text-white"
                         : "border-line bg-surface text-ink hover:bg-mint",
                     )}
                   >

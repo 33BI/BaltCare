@@ -31,7 +31,7 @@ export function DoctorAvatar({ name, className }: { name: string; className?: st
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br text-lg font-semibold text-white shadow-card ring-2 ring-white",
+        "inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br text-lg font-semibold text-white shadow-card ring-2 ring-surface",
         paletteOf(name),
         className,
       )}

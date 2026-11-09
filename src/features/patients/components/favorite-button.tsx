@@ -45,7 +45,7 @@ export async function FavoriteButton({
         aria-label={
           isFavorite ? t("remove", { name: doctorName }) : t("save", { name: doctorName })
         }
-        className={cn(controlClassName, isFavorite && "text-red-600")}
+        className={cn(controlClassName, isFavorite && "text-danger-text")}
       >
         <Heart aria-hidden="true" className={cn("size-5", isFavorite && "fill-current")} />
       </button>

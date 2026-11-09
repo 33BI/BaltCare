@@ -31,7 +31,24 @@
     "tabHome": "Avaleht",
     "tabSearch": "Otsi",
     "tabBookings": "Broneeringud",
-    "tabProfile": "Profiil"
+    "tabProfile": "Profiil",
+    "nearYou": "Lähedal",
+    "bell": "Teavitused",
+    "contact": "Kontakt",
+    "menu": {
+      "professionals": "Spetsialistidele",
+      "join": "Liitu kliinikuna",
+      "joinText": "Eelised ja liitumise kord",
+      "directory": "Kliinikute kataloog",
+      "directoryText": "Kliinikud riikide kaupa",
+      "help": "Abi ja KKK",
+      "helpText": "Vastused broneerimise ja andmete kohta",
+      "login": "Kliiniku sisselogimine",
+      "loginText": "Logige oma kliiniku tööruumi",
+      "allDoctors": "Kõik arstid",
+      "soonest": "Varaseim vaba aeg",
+      "doctors": "Arstid"
+    }
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -207,7 +224,14 @@
     "clinicLogin": "Kliiniku sisselogimine",
     "languages": "Keeled",
     "backToTop": "Tagasi üles",
-    "madeIn": "Loodud Balti regioonile"
+    "madeIn": "Loodud Balti regioonile",
+    "nearYou": "Kliinikud lähedal",
+    "ctaTitle": "Valmis visiiti broneerima?",
+    "ctaText": "Võrrelge hindu ja broneerige aeg internetis mõne minutiga.",
+    "ctaAction": "Sirvi teenusepakkujaid",
+    "contactLink": "Võtke ühendust",
+    "clinicDirectory": "Kliinikute kataloog",
+    "help": "Abi ja KKK"
   },
   "NotFound": {
     "title": "Lehte ei leitud",
@@ -315,7 +339,8 @@
       "profile": "Isiklik profiil",
       "settings": "Seaded",
       "notifications": "Teavitused",
-      "unread": "Lugemata"
+      "unread": "Lugemata",
+      "calendar": "Kalender"
     },
     "overview": {
       "welcome": "Tere, {name}",
@@ -510,6 +535,14 @@
       "noTimes": "Praegu pole teisi vabu aegu.",
       "confirmTitle": "Tõsta sellele ajale?",
       "confirm": "Kinnita uus aeg"
+    },
+    "calendar": {
+      "heading": "Lisa kalendrisse",
+      "note": "Kalendrikirje sisaldab arsti, kliinikut, aadressi ja aega. See ei sisalda kunagi visiidi põhjust.",
+      "google": "Google Calendar",
+      "download": "Laadi alla .ics fail",
+      "directions": "Juhised Google Mapsis",
+      "eventTitle": "Visiit arsti {doctor} juurde"
     }
   },
   "ClinicAdmin": {
@@ -966,5 +999,220 @@
     "hide": "Peida kaart",
     "label": "Kliinikute asukohtade kaart",
     "unavailable": "Kaarti ei õnnestunud laadida. Kasutage kliiniku lehte või OpenStreetMapi linki."
+  },
+  "NearYou": {
+    "title": "Arstid lähedal",
+    "text": "Vaata kliinikuid kaardil koos hindadega ja ava profiil broneerimiseks.",
+    "locationHeading": "Teie asukoht",
+    "useLocation": "Kasuta minu asukohta",
+    "locating": "Asukohta otsitakse…",
+    "denied": "Asukohale juurdepääsu ei lubatud. Valige linn.",
+    "unsupported": "Teie brauser ei saa asukohta jagada. Valige linn.",
+    "locatedDevice": "Kaugused on näidatud teie asukohast.",
+    "locatedCity": "Kaugused on näidatud: {city}.",
+    "orChoose": "Või valige linn",
+    "privacy": "Teie asukoht jääb brauserisse. BaltCare ei salvesta ega saada seda.",
+    "mapLabel": "Kliinikute kaart koos hindadega",
+    "schematic": "Skemaatiline kaart orienteerumiseks, mitte navigeerimiseks.",
+    "selectHint": "Valige hinnamarker, et näha arste.",
+    "nearest": "Lähimad kliinikud",
+    "allClinics": "Kõik kliinikud",
+    "away": "{km} km kaugusel",
+    "doctorsCount": "{count, plural, one {# arst} other {# arsti}}",
+    "moreDoctors": "Veel {count} arsti selles kliinikus",
+    "close": "Sulge",
+    "howTitle": "Kuidas see töötab",
+    "steps": {
+      "one": {
+        "title": "Jagage või valige asukoht",
+        "text": "Lubage brauseril teid leida või valige lihtsalt linn. Midagi ei salvestata."
+      },
+      "two": {
+        "title": "Võrrelge lähimaid kliinikuid",
+        "text": "Hinnamarkerid näitavad iga kliiniku madalaimat konsultatsiooni hinda. Lähim on esile tõstetud."
+      },
+      "three": {
+        "title": "Avage profiil ja broneerige",
+        "text": "Puudutage markerit, valige arst ja vaba aeg."
+      }
+    },
+    "directions": "Juhised Google Mapsis",
+    "googleFailed": "Google Mapsi ei õnnestunud laadida. Näidatakse skemaatilist kaarti.",
+    "googleNote": "Kaardi pakub Google. Selle laadimine jagab teie IP-aadressi Google'iga."
+  },
+  "Toast": {
+    "dismiss": "Sulge teavitus"
+  },
+  "Contact": {
+    "title": "Võtke ühendust",
+    "text": "Küsimusi broneerimise, konto või kliinikuna liitumise kohta? Kirjutage meile või külastage kontorit.",
+    "visit": "Külastage meid",
+    "hours": "Lahtiolekuajad",
+    "hoursValue": "Esmaspäevast reedeni, {hours}",
+    "email": "E-post",
+    "phone": "Telefon",
+    "directions": "Juhised Google Mapsis",
+    "openMap": "Ava Google Maps",
+    "demoNote": "Need on väljamõeldud testkontorid, kuni BaltCare'i arendatakse. Neil aadressidel pole kedagi.",
+    "emergency": "Kiireloomulise meditsiinilise abi vajadusel helistage 112. BaltCare ei saa vastata kiireloomulistele meditsiinilistele küsimustele.",
+    "mapLabel": "Kontori asukoht Riia kesklinnas",
+    "officeIn": "{city} kontor",
+    "homeHeading": "Meie kontorid",
+    "homeText": "Igas riigis on meil kontor kesklinnas. Helistage, kirjutage või külastage.",
+    "allContacts": "Kõik kontaktid"
+  },
+  "Calendar": {
+    "title": "Minu kalender",
+    "text": "Kõik teie visiidid kuuvaates. Ajad on näidatud kliiniku aja järgi.",
+    "previous": "Eelmine kuu",
+    "next": "Järgmine kuu",
+    "thisMonth": "See kuu",
+    "monthNavigation": "Vali kuu",
+    "empty": "Sel kuul pole teil visiite."
+  },
+  "Clinics": {
+    "title": "Kliinikud",
+    "text": "Sirvige kliinikuid Lätis, Leedus ja Eestis ning vaadake arstide arvu ja hindu.",
+    "filterLabel": "Filtreeri kliinikuid riigi järgi",
+    "all": "Kõik riigid",
+    "count": "{count, plural, one {Leiti # kliinik} other {Leiti # kliinikut}}",
+    "empty": "Sellele filtrile ei vasta veel ühtegi kliinikut.",
+    "doctors": "{count, plural, one {# arst} other {# arsti}}"
+  },
+  "Professionals": {
+    "title": "Kliinikutele ja tervishoiutöötajatele",
+    "text": "Jõudke patsientideni üle Baltikumi tööruumiga graafikute, broneeringute ja läbipaistvate hindade jaoks.",
+    "status": "Kliinikute liitumine pole veel avatud. Võtke meiega ühendust, et olla esimeste partnerite seas.",
+    "cta": "Võtke ühendust",
+    "benefitsHeading": "Mida te saate",
+    "joinHeading": "Kuidas liitumine käib",
+    "benefits": {
+      "schedule": {
+        "title": "Graafikud ja kalender",
+        "text": "Määrake tööaeg ja vabad päevad. Patsiendid näevad ainult tõesti vabu aegu ning topeltbroneeringud blokeerib andmebaas."
+      },
+      "verified": {
+        "title": "Kinnitatud profiil",
+        "text": "Pärast kontrolli saavad kliinik ja arstid kinnitatud märgi ning ilmuvad kinnitatute filtrisse."
+      },
+      "notifications": {
+        "title": "Broneeringute teavitused",
+        "text": "Saage e-kiri uute, ümber tõstetud ja tühistatud visiitide kohta oma kliinikus."
+      },
+      "reviews": {
+        "title": "Modereeritud arvustused",
+        "text": "Arvustusi saavad kirjutada ainult toimunud visiidiga patsiendid. Need ilmuvad pärast modereerimist."
+      },
+      "pricing": {
+        "title": "Läbipaistvad hinnad",
+        "text": "Hinnad avaldatakse eurodes iga teenuse kohta, et patsiendid saaksid enne broneerimist võrrelda."
+      },
+      "privacy": {
+        "title": "Privaatsus vaikimisi",
+        "text": "Diagnoose ega kliinilisi märkmeid ei salvestata. Iga kliinik näeb ainult enda andmeid."
+      }
+    },
+    "steps": {
+      "one": {
+        "title": "Võtke ühendust",
+        "text": "Rääkige oma kliinikust, arstidest ja teenustest."
+      },
+      "two": {
+        "title": "Kontroll",
+        "text": "Kontrollime andmeid ja seadistame kliiniku tööruumi."
+      },
+      "three": {
+        "title": "Alustage",
+        "text": "Lisage graafikud ja hinnad. Patsiendid saavad broneerida."
+      }
+    },
+    "fairHeading": "Aus järjestus",
+    "fairText": "Otsingutulemused on järjestatud kinnitusstaatuse ja seejärel nime järgi. Kohta osta ei saa."
+  },
+  "Faq": {
+    "title": "Abi ja korduma kippuvad küsimused",
+    "text": "Kiired vastused broneerimise, muudatuste ja teie andmete kohta.",
+    "stillNeedHelp": "Vajate veel abi?",
+    "contactLink": "Võtke ühendust meie kontoritega",
+    "items": {
+      "book": {
+        "question": "Kuidas visiiti broneerida?",
+        "answer": "Leidke arst, valige teenus ja vaba aeg ning kinnitage. Broneerimiseks on vaja kinnitatud kontot."
+      },
+      "cancel": {
+        "question": "Kas saan visiiti tühistada või ümber tõsta?",
+        "answer": "Jah. Visiiti saab tühistada või ümber tõsta oma kontol. Vähemalt 24 tundi enne visiiti tehtud muudatused on tasuta ning broneeringuks on vaja vähemalt 2 tundi etteteatamist."
+      },
+      "account": {
+        "question": "Kas mul on kontot vaja?",
+        "answer": "Sirvida saab ilma. Broneerimiseks, lemmikute salvestamiseks või arvustuse kirjutamiseks on vaja tasuta kontot kinnitatud e-posti aadressiga."
+      },
+      "reminders": {
+        "question": "Kas saan meeldetuletusi?",
+        "answer": "Jah. Saate rakenduse teavituse ning, kui lubate seadetes, e-kirja umbes 24 tundi enne visiiti."
+      },
+      "payment": {
+        "question": "Kas maksan BaltCare'is?",
+        "answer": "Veel mitte. Hinnad on näha võrdlemiseks ja maksate otse kliinikule. Veebimakse on ette valmistatud, kuid pole sisse lülitatud."
+      },
+      "privacy": {
+        "question": "Mis saab minu andmetest?",
+        "answer": "BaltCare ei salvesta diagnoose, retsepte ega meditsiinilisi kirjeid. Teavitustes ei mainita kunagi terviseandmeid."
+      },
+      "demo": {
+        "question": "Miks ma näen demoprofiile?",
+        "answer": "Kuni BaltCare'i arendatakse, on arstid ja kliinikud väljamõeldud ning selgelt märgitud demoprofiilidena."
+      },
+      "reviews": {
+        "question": "Kes saavad arvustusi kirjutada?",
+        "answer": "Ainult toimunud visiidiga patsiendid, üks kord visiidi kohta. Arvustusi kontrollitakse enne avaldamist."
+      }
+    }
+  },
+  "Help": {
+    "button": "Abi",
+    "open": "Ava abi ja klienditoe vestlus",
+    "close": "Sulge abi",
+    "title": "Abi ja klienditugi",
+    "allHelp": "Kogu abi ja KKK",
+    "tips": {
+      "home": "Alustage arsti, kliiniku või linna sisestamisest või valige allpool eriala.",
+      "search": "Kitsendage tulemusi vasakpoolsete filtritega. Sorteerige varaseima aja järgi.",
+      "doctor": "Valige kuupäev ja vaba aeg paremal. Kinnitamiseks on vaja tasuta kontot.",
+      "nearYou": "Valige linn või jagage asukohta, et näha lähimat kliinikut ja hinda.",
+      "account": "Hallake broneeringuid, lemmikuid ja teavitusi konto menüüs.",
+      "default": "Kasutage peamenüüd arsti leidmiseks, kliinikute vaatamiseks või kontoriga ühenduse võtmiseks."
+    },
+    "guides": {
+      "find": {
+        "title": "Leia arst",
+        "text": "Otsi nime, eriala, linna või kindlustaja järgi"
+      },
+      "book": {
+        "title": "Broneeri ja halda",
+        "text": "Kuidas broneerimine, muudatused ja meeldetuletused töötavad"
+      },
+      "near": {
+        "title": "Kliinikud lähedal",
+        "text": "Hinnad kaardil"
+      }
+    },
+    "tabs": {
+      "guide": "Juhend",
+      "chat": "Vestlus"
+    },
+    "chat": {
+      "greeting": "Tere! Valige allpool küsimus või kirjutage oma. Vastan meie abiartiklite põhjal.",
+      "notice": "Automaatne assistent, mitte päris töötaja. Mida kirjutate, jääb teie brauserisse ja seda ei salvestata.",
+      "log": "Vestlus",
+      "suggestions": "Soovitatud küsimused",
+      "placeholder": "Kirjutage oma küsimus",
+      "send": "Saada",
+      "noAnswer": "Ma ei leidnud sellele vastust. Võtke ühendust ühe meie kontoriga ja inimene aitab teid.",
+      "contactPage": "Võta kontoriga ühendust",
+      "talkTitle": "Räägi inimesega",
+      "email": "Kirjuta klienditoele",
+      "call": "Helista klienditoele"
+    }
   }
 }

@@ -19,7 +19,7 @@ export async function Logo() {
         <span className="text-2xl font-semibold tracking-tight text-navy">
           Balt<span className="text-teal-strong">Care</span>
         </span>
-        <span className="mt-1 hidden text-xs text-ink-muted sm:block lg:hidden xl:block">
+        <span className="mt-1 hidden text-xs text-ink-muted min-[1700px]:block sm:block lg:hidden">
           {brand("tagline")}
         </span>
       </span>

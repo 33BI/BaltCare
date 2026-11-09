@@ -13,6 +13,7 @@ const environmentSchema = z
     AUTH_RATE_LIMIT_ENABLED: z.stringbool().default(true),
     CRON_SECRET: z.string().min(24).optional(),
     MAP_STYLE_URL: z.url().optional(),
+    GOOGLE_MAPS_API_KEY: z.string().min(20).optional(),
   })
   .refine(
     (environment) =>

@@ -45,7 +45,7 @@ export async function SlotPicker({
                   className={cn(
                     "flex min-h-14 min-w-20 flex-col items-center justify-center rounded-control border px-3 py-1 text-sm font-semibold transition-colors",
                     isActive
-                      ? "border-navy bg-navy text-white"
+                      ? "border-navy bg-brand text-white"
                       : "border-line bg-surface text-navy hover:bg-mint",
                   )}
                 >
@@ -73,7 +73,7 @@ export async function SlotPicker({
                   className={cn(
                     "flex min-h-11 items-center justify-center rounded-control border text-sm font-semibold transition-colors",
                     isSelected
-                      ? "border-navy bg-navy text-white"
+                      ? "border-navy bg-brand text-white"
                       : "border-line bg-surface text-navy hover:bg-mint",
                   )}
                 >

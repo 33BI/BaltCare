@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { HelpWidget } from "./help-widget";
 import { MobileTabBar } from "./mobile-tab-bar";
 import { ScrollTopButton } from "./scroll-top-button";
 import { SiteFooter } from "./site-footer";
@@ -16,7 +17,7 @@ export async function PageShell({ children }: { children: ReactNode }) {
     <>
       <a
         href="#main-content"
-        className="sr-only rounded-control bg-navy px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+        className="sr-only rounded-control bg-brand px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
       >
         {t("skipToContent")}
       </a>
@@ -25,6 +26,7 @@ export async function PageShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <HelpWidget />
       <ScrollTopButton label={footer("backToTop")} />
       <MobileTabBar
         label={navigation("tabs")}

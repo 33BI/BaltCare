@@ -37,13 +37,13 @@ export async function SiteFooter() {
           </p>
           <p className="text-sm text-white/80">{brand("tagline")}</p>
           <p className="max-w-prose pt-2 text-sm text-white/80">{footer("disclaimer")}</p>
-          <p className="text-sm font-semibold text-mint">{footer("emergency")}</p>
+          <p className="text-sm font-semibold text-on-dark">{footer("emergency")}</p>
         </div>
 
         <nav aria-labelledby="footer-explore" className="space-y-2">
           <h2
             id="footer-explore"
-            className="text-sm font-semibold tracking-wide text-mint uppercase"
+            className="text-sm font-semibold tracking-wide text-on-dark uppercase"
           >
             {footer("explore")}
           </h2>
@@ -59,6 +59,26 @@ export async function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/near-you" className={linkClassName}>
+                {footer("nearYou")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/clinics" className={linkClassName}>
+                {footer("clinicDirectory")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className={linkClassName}>
+                {footer("help")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className={linkClassName}>
+                {footer("contactLink")}
+              </Link>
+            </li>
+            <li>
               <Link href="/#how-heading" className={linkClassName}>
                 {footer("steps")}
               </Link>
@@ -69,7 +89,7 @@ export async function SiteFooter() {
         <nav aria-labelledby="footer-patients" className="space-y-2">
           <h2
             id="footer-patients"
-            className="text-sm font-semibold tracking-wide text-mint uppercase"
+            className="text-sm font-semibold tracking-wide text-on-dark uppercase"
           >
             {footer("patients")}
           </h2>
@@ -95,13 +115,13 @@ export async function SiteFooter() {
         <nav aria-labelledby="footer-clinics" className="space-y-2">
           <h2
             id="footer-clinics"
-            className="text-sm font-semibold tracking-wide text-mint uppercase"
+            className="text-sm font-semibold tracking-wide text-on-dark uppercase"
           >
             {footer("forClinics")}
           </h2>
           <ul>
             <li>
-              <Link href="/#clinics" className={linkClassName}>
+              <Link href="/for-professionals" className={linkClassName}>
                 {footer("partnerInfo")}
               </Link>
             </li>
@@ -114,7 +134,7 @@ export async function SiteFooter() {
         </nav>
 
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold tracking-wide text-mint uppercase">
+          <h2 className="text-sm font-semibold tracking-wide text-on-dark uppercase">
             {countries("heading")}
           </h2>
           <ul className="text-sm text-white/85">

@@ -1,5 +1,6 @@
 import {
   CalendarCheck,
+  ChevronRight,
   Euro,
   Languages,
   type LucideIcon,
@@ -31,7 +32,7 @@ export async function HowItWorksSection() {
   const t = await getTranslations("Home");
 
   return (
-    <section aria-labelledby="how-heading" className="bg-surface py-16">
+    <section aria-labelledby="how-heading" className="py-16">
       <PageContainer className="space-y-10">
         <h2
           id="how-heading"
@@ -39,26 +40,38 @@ export async function HowItWorksSection() {
         >
           {t("howHeading")}
         </h2>
-        <ol className="grid gap-5 md:grid-cols-3">
+        <ol className="grid gap-6 md:grid-cols-3">
           {steps.map(({ key, icon: Icon }, index) => (
             <li
               key={key}
-              className="scroll-rise hover-lift group relative overflow-hidden rounded-card border border-line bg-sky p-6 shadow-card"
+              className="scroll-rise hover-lift group relative flex flex-col gap-4 rounded-card border border-line bg-surface p-6 shadow-card"
               style={{ "--delay": `${index * 120}ms` } as React.CSSProperties}
             >
-              <span
-                aria-hidden="true"
-                className="absolute -top-4 right-3 text-8xl font-semibold text-navy/6 select-none"
-              >
-                {index + 1}
-              </span>
-              <span className="gradient-brand relative inline-flex size-14 items-center justify-center rounded-2xl text-white shadow-card transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
-                <Icon aria-hidden="true" className="size-7" />
-              </span>
-              <h3 className="relative mt-4 text-lg font-semibold text-navy">
-                {index + 1}. {t(`steps.${key}.title`)}
-              </h3>
-              <p className="relative mt-1 text-ink-muted">{t(`steps.${key}.text`)}</p>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-14 items-center justify-center rounded-2xl bg-mint text-teal-strong transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                  <Icon aria-hidden="true" className="size-7" />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex size-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white"
+                >
+                  {index + 1}
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-xl font-semibold text-navy">
+                  {index + 1}. {t(`steps.${key}.title`)}
+                </h3>
+                <p className="text-ink-muted">{t(`steps.${key}.text`)}</p>
+              </div>
+              {index < steps.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 -right-5 z-10 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-teal-strong shadow-card md:inline-flex"
+                >
+                  <ChevronRight className="size-5" />
+                </span>
+              ) : null}
             </li>
           ))}
         </ol>
@@ -86,7 +99,7 @@ export async function WhyBaltCareSection() {
               className="scroll-rise hover-lift group space-y-3 rounded-card border border-line bg-surface p-6 shadow-card"
               style={{ "--delay": `${index * 80}ms` } as React.CSSProperties}
             >
-              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-mint text-teal-strong transition-colors duration-300 group-hover:bg-teal-strong group-hover:text-white">
+              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-mint text-teal-strong transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
                 <Icon aria-hidden="true" className="size-6" />
               </span>
               <h3 className="text-lg font-semibold text-navy">{t(`why.${key}.title`)}</h3>
@@ -126,7 +139,7 @@ export async function ClinicPartnershipSection() {
               {t("clinicsHeading")}
             </h2>
             <p className="max-w-2xl text-white/90">{t("clinicsText")}</p>
-            <p className="text-sm font-semibold text-mint">{t("clinicsNote")}</p>
+            <p className="text-sm font-semibold text-on-dark">{t("clinicsNote")}</p>
           </div>
         </div>
       </PageContainer>

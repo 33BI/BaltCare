@@ -11,6 +11,7 @@ export default function proxy(request: NextRequest) {
     nonce,
     isDevelopment: process.env.NODE_ENV === "development",
     allowsMapTiles: Boolean(process.env["MAP_STYLE_URL"]),
+    allowsGoogleMaps: Boolean(process.env["GOOGLE_MAPS_API_KEY"]),
   });
 
   const requestHeaders = new Headers(request.headers);

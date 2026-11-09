@@ -21,7 +21,7 @@ export function ScopeTabs({ label, basePath, parameter, current, scopes }: Scope
               className={cn(
                 "inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold",
                 scope.value === current
-                  ? "border-navy bg-navy text-white"
+                  ? "border-navy bg-brand text-white"
                   : "border-line bg-surface text-navy hover:bg-mint",
               )}
             >

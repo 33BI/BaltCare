@@ -2,6 +2,7 @@ type PolicyOptions = {
   nonce: string;
   isDevelopment: boolean;
   allowsMapTiles: boolean;
+  allowsGoogleMaps?: boolean;
 };
 
 export function buildContentSecurityPolicy(options: PolicyOptions): string {
@@ -13,21 +14,33 @@ export function buildContentSecurityPolicy(options: PolicyOptions): string {
   if (options.isDevelopment) {
     connectSources.push("ws:", "wss:");
   }
-  if (options.allowsMapTiles) {
+  if (options.allowsMapTiles || options.allowsGoogleMaps) {
     connectSources.push("https:");
   }
   const imageSources = ["'self'", "data:", "blob:"];
-  if (options.allowsMapTiles) {
+  if (options.allowsMapTiles || options.allowsGoogleMaps) {
     imageSources.push("https:");
   }
 
   const directives: [string, string[]][] = [
     ["default-src", ["'self'"]],
     ["script-src", scriptSources],
-    ["style-src", ["'self'", `'nonce-${options.nonce}'`]],
+    [
+      "style-src",
+      options.isDevelopment
+        ? ["'self'", "'unsafe-inline'"]
+        : options.allowsGoogleMaps
+          ? ["'self'", `'nonce-${options.nonce}'`, "https://fonts.googleapis.com"]
+          : ["'self'", `'nonce-${options.nonce}'`],
+    ],
     ["style-src-attr", ["'unsafe-inline'"]],
     ["img-src", imageSources],
-    ["font-src", ["'self'", "data:"]],
+    [
+      "font-src",
+      options.allowsGoogleMaps
+        ? ["'self'", "data:", "https://fonts.gstatic.com"]
+        : ["'self'", "data:"],
+    ],
     ["connect-src", connectSources],
     ["worker-src", ["'self'", "blob:"]],
     ["child-src", ["'self'", "blob:"]],

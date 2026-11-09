@@ -6,6 +6,7 @@ import {
   HowItWorksSection,
   WhyBaltCareSection,
 } from "@/features/home/components/information-sections";
+import { ContactSection } from "@/features/contact/components/contact-section";
 import { SpecialtiesSection } from "@/features/home/components/specialties-section";
 import { resolveLocale } from "@/i18n/locale";
 
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <HowItWorksSection />
       <WhyBaltCareSection />
       <ClinicPartnershipSection />
+      <ContactSection />
     </>
   );
 }

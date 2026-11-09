@@ -77,7 +77,7 @@ export function FormFeedback() {
       role={isError ? "alert" : "status"}
       className={cn(
         "rounded-control p-3 text-sm font-semibold",
-        isError ? "bg-red-50 text-red-800" : "bg-mint text-success",
+        isError ? "bg-danger-bg text-danger-text" : "bg-mint text-success",
       )}
     >
       {t(state.code, { count })}
@@ -120,7 +120,7 @@ function FieldFrame({
       <p
         id={errorId}
         role={message ? "alert" : undefined}
-        className="mt-1 text-sm font-semibold text-red-700"
+        className="mt-1 text-sm font-semibold text-danger-text"
       >
         {message}
       </p>
@@ -264,7 +264,7 @@ export function FormCheckboxGroup({
       <p
         id={errorId}
         role={message ? "alert" : undefined}
-        className="mt-1 text-sm font-semibold text-red-700"
+        className="mt-1 text-sm font-semibold text-danger-text"
       >
         {message}
       </p>

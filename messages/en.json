@@ -31,7 +31,24 @@
     "tabHome": "Home",
     "tabSearch": "Search",
     "tabBookings": "Bookings",
-    "tabProfile": "Profile"
+    "tabProfile": "Profile",
+    "nearYou": "Near you",
+    "bell": "Alerts",
+    "contact": "Contact",
+    "menu": {
+      "professionals": "For professionals",
+      "join": "Join as a clinic",
+      "joinText": "Benefits and how onboarding works",
+      "directory": "Clinic directory",
+      "directoryText": "Browse clinics by country",
+      "help": "Help and FAQ",
+      "helpText": "Answers about booking and your data",
+      "login": "Clinic log in",
+      "loginText": "Sign in to your clinic workspace",
+      "allDoctors": "All doctors",
+      "soonest": "Soonest available",
+      "doctors": "Doctors"
+    }
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -207,7 +224,14 @@
     "clinicLogin": "Clinic log in",
     "languages": "Languages",
     "backToTop": "Back to top",
-    "madeIn": "Built for the Baltic region"
+    "madeIn": "Built for the Baltic region",
+    "nearYou": "Clinics near you",
+    "ctaTitle": "Ready to book your visit?",
+    "ctaText": "Compare prices and book an appointment online in minutes.",
+    "ctaAction": "Browse providers",
+    "contactLink": "Contact us",
+    "clinicDirectory": "Clinic directory",
+    "help": "Help and FAQ"
   },
   "NotFound": {
     "title": "Page not found",
@@ -315,7 +339,8 @@
       "profile": "Personal profile",
       "settings": "Settings",
       "notifications": "Notifications",
-      "unread": "Unread"
+      "unread": "Unread",
+      "calendar": "Calendar"
     },
     "overview": {
       "welcome": "Welcome, {name}",
@@ -510,6 +535,14 @@
       "noTimes": "No other times are available right now.",
       "confirmTitle": "Move to this time?",
       "confirm": "Confirm new time"
+    },
+    "calendar": {
+      "heading": "Add to your calendar",
+      "note": "The calendar entry contains the doctor, clinic, address and time. It never contains a reason for the visit.",
+      "google": "Google Calendar",
+      "download": "Download .ics file",
+      "directions": "Directions in Google Maps",
+      "eventTitle": "Appointment with {doctor}"
     }
   },
   "ClinicAdmin": {
@@ -966,5 +999,220 @@
     "hide": "Hide map",
     "label": "Map of clinic locations",
     "unavailable": "The map could not be loaded. Use the clinic page or the OpenStreetMap link instead."
+  },
+  "NearYou": {
+    "title": "Doctors near you",
+    "text": "See clinics on a map with prices, then open a profile to book.",
+    "locationHeading": "Your location",
+    "useLocation": "Use my location",
+    "locating": "Finding your location…",
+    "denied": "Location access was not allowed. Choose a city instead.",
+    "unsupported": "Your browser cannot share location. Choose a city instead.",
+    "locatedDevice": "Showing distances from your location.",
+    "locatedCity": "Showing distances from {city}.",
+    "orChoose": "Or choose a city",
+    "privacy": "Your location stays in your browser. BaltCare does not store or send it.",
+    "mapLabel": "Map of clinics with prices",
+    "schematic": "Schematic map for orientation only, not for navigation.",
+    "selectHint": "Select a price marker to see doctors.",
+    "nearest": "Nearest clinics",
+    "allClinics": "All clinics",
+    "away": "{km} km away",
+    "doctorsCount": "{count, plural, one {# doctor} other {# doctors}}",
+    "moreDoctors": "{count} more doctors at this clinic",
+    "close": "Close",
+    "howTitle": "How it works",
+    "steps": {
+      "one": {
+        "title": "Share or choose a location",
+        "text": "Allow your browser to find you, or just pick a city. Nothing is stored."
+      },
+      "two": {
+        "title": "Compare nearby clinics",
+        "text": "Price markers show the lowest consultation price at each clinic. The nearest one is highlighted."
+      },
+      "three": {
+        "title": "Open a profile and book",
+        "text": "Tap a marker, pick a doctor and choose an available time."
+      }
+    },
+    "directions": "Directions in Google Maps",
+    "googleFailed": "Google Maps could not be loaded. Showing the schematic map instead.",
+    "googleNote": "Map by Google. Loading it shares your IP address with Google."
+  },
+  "Toast": {
+    "dismiss": "Dismiss notification"
+  },
+  "Contact": {
+    "title": "Contact us",
+    "text": "Questions about booking, your account or joining as a clinic? Write to us or visit the office.",
+    "visit": "Visit us",
+    "hours": "Opening hours",
+    "hoursValue": "Monday to Friday, {hours}",
+    "email": "Email",
+    "phone": "Phone",
+    "directions": "Directions in Google Maps",
+    "openMap": "Open in Google Maps",
+    "demoNote": "These are fictional test offices used while BaltCare is being built. No one is available at these addresses.",
+    "emergency": "For medical emergencies call 112. BaltCare cannot respond to urgent medical questions.",
+    "mapLabel": "Office location in central Riga",
+    "officeIn": "{city} office",
+    "homeHeading": "Contact our offices",
+    "homeText": "We have an office in the centre of each country. Call, write or visit.",
+    "allContacts": "All contact details"
+  },
+  "Calendar": {
+    "title": "My calendar",
+    "text": "All your appointments in one month view. Times are shown in clinic time.",
+    "previous": "Previous month",
+    "next": "Next month",
+    "thisMonth": "This month",
+    "monthNavigation": "Choose month",
+    "empty": "You have no appointments this month."
+  },
+  "Clinics": {
+    "title": "Clinics",
+    "text": "Browse clinics across Latvia, Lithuania and Estonia and see how many doctors and what prices they offer.",
+    "filterLabel": "Filter clinics by country",
+    "all": "All countries",
+    "count": "{count, plural, one {# clinic found} other {# clinics found}}",
+    "empty": "No clinics match this filter yet.",
+    "doctors": "{count, plural, one {# doctor} other {# doctors}}"
+  },
+  "Professionals": {
+    "title": "For clinics and medical professionals",
+    "text": "Reach patients across the Baltics with a workspace built for schedules, bookings and transparent prices.",
+    "status": "Clinic onboarding is not open yet. Contact us to be among the first partners.",
+    "cta": "Contact us",
+    "benefitsHeading": "What you get",
+    "joinHeading": "How joining will work",
+    "benefits": {
+      "schedule": {
+        "title": "Schedules and calendar",
+        "text": "Set weekly hours and time off. Patients only see times that are really free, and double bookings are blocked by the database."
+      },
+      "verified": {
+        "title": "Verified profile",
+        "text": "After review, your clinic and doctors receive a verified badge and appear in the verified filter."
+      },
+      "notifications": {
+        "title": "Booking notifications",
+        "text": "Get an email for new, moved and cancelled appointments in your clinic."
+      },
+      "reviews": {
+        "title": "Moderated reviews",
+        "text": "Only patients with a completed visit can review. Reviews appear after moderation."
+      },
+      "pricing": {
+        "title": "Transparent prices",
+        "text": "Prices are published per service in euros, so patients can compare before they book."
+      },
+      "privacy": {
+        "title": "Privacy by design",
+        "text": "No diagnoses or clinical notes are stored. Each clinic can only ever see its own data."
+      }
+    },
+    "steps": {
+      "one": {
+        "title": "Get in touch",
+        "text": "Tell us about your clinic, doctors and services."
+      },
+      "two": {
+        "title": "Verification",
+        "text": "We check your details and set up your clinic workspace."
+      },
+      "three": {
+        "title": "Go live",
+        "text": "Add schedules and prices. Patients can start booking."
+      }
+    },
+    "fairHeading": "Fair ranking",
+    "fairText": "Search results are ordered by verification status and then by name. Placement cannot be bought."
+  },
+  "Faq": {
+    "title": "Help and frequently asked questions",
+    "text": "Quick answers about booking, changes and your data.",
+    "stillNeedHelp": "Still need help?",
+    "contactLink": "Contact our offices",
+    "items": {
+      "book": {
+        "question": "How do I book an appointment?",
+        "answer": "Find a doctor, choose a service and a free time, then confirm. You need a verified account to book."
+      },
+      "cancel": {
+        "question": "Can I cancel or reschedule?",
+        "answer": "Yes. You can cancel or move an appointment from your account. Changes made at least 24 hours before the visit are free, and bookings need at least 2 hours of notice."
+      },
+      "account": {
+        "question": "Do I need an account?",
+        "answer": "You can browse without one. To book, save favorites or leave a review you need a free account with a confirmed email address."
+      },
+      "reminders": {
+        "question": "Will I get reminders?",
+        "answer": "Yes. You get an in-app notification and, if you allow it in your settings, an email about 24 hours before your visit."
+      },
+      "payment": {
+        "question": "Do I pay on BaltCare?",
+        "answer": "Not yet. Prices are shown so you can compare, and you pay the clinic directly. Online payment is prepared but not enabled."
+      },
+      "privacy": {
+        "question": "What happens to my data?",
+        "answer": "BaltCare does not store diagnoses, prescriptions or medical records. Notifications never mention health details."
+      },
+      "demo": {
+        "question": "Why do I see demo profiles?",
+        "answer": "While BaltCare is being built, doctors and clinics are fictional and clearly labelled as demo profiles."
+      },
+      "reviews": {
+        "question": "Who can write reviews?",
+        "answer": "Only patients with a completed appointment, once per visit. Reviews are checked before they are published."
+      }
+    }
+  },
+  "Help": {
+    "button": "Help",
+    "open": "Open help and support chat",
+    "close": "Close help",
+    "title": "Help and support",
+    "allHelp": "All help and FAQ",
+    "tips": {
+      "home": "Start by typing a doctor, clinic or city, or pick a specialty below.",
+      "search": "Narrow results with the filters on the left. Sort by earliest availability to find the soonest time.",
+      "doctor": "Pick a date, then a free time on the right to book. You need a free account to confirm.",
+      "nearYou": "Choose a city or share your location to see which clinic is nearest and what it costs.",
+      "account": "Manage bookings, favorites and notification settings from the account menu.",
+      "default": "Use the main menu to find a doctor, see clinics near you or contact an office."
+    },
+    "guides": {
+      "find": {
+        "title": "Find a doctor",
+        "text": "Search by name, specialty, city or insurer"
+      },
+      "book": {
+        "title": "Book and manage",
+        "text": "How booking, changes and reminders work"
+      },
+      "near": {
+        "title": "Clinics near you",
+        "text": "See prices on a map"
+      }
+    },
+    "tabs": {
+      "guide": "Guide",
+      "chat": "Chat"
+    },
+    "chat": {
+      "greeting": "Hi! Pick a question below or type your own. I answer from our help articles.",
+      "notice": "Automated assistant, not a live agent. What you type stays in your browser and is not stored.",
+      "log": "Conversation",
+      "suggestions": "Suggested questions",
+      "placeholder": "Type your question",
+      "send": "Send",
+      "noAnswer": "I could not find an answer to that. Please contact one of our offices and a person will help you.",
+      "contactPage": "Contact an office",
+      "talkTitle": "Talk to a person",
+      "email": "Email support",
+      "call": "Call support"
+    }
   }
 }

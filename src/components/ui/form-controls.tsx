@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +10,22 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
 }
 
 export function Select({ className, ...props }: ComponentProps<"select">) {
-  return <select className={cn(controlClassName, className)} {...props} />;
+  return (
+    <span className="relative block">
+      <select
+        className={cn(
+          controlClassName,
+          "cursor-pointer appearance-none pr-10 transition-colors hover:border-navy/40",
+          className,
+        )}
+        {...props}
+      />
+      <ChevronDown
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-ink-muted"
+      />
+    </span>
+  );
 }
 
 export function FieldLabel({ className, ...props }: ComponentProps<"label">) {

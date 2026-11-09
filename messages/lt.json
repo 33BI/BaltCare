@@ -31,7 +31,24 @@
     "tabHome": "Pradžia",
     "tabSearch": "Paieška",
     "tabBookings": "Vizitai",
-    "tabProfile": "Profilis"
+    "tabProfile": "Profilis",
+    "nearYou": "Netoliese",
+    "bell": "Pranešimai",
+    "contact": "Kontaktai",
+    "menu": {
+      "professionals": "Specialistams",
+      "join": "Prisijungti kaip klinika",
+      "joinText": "Nauda ir prisijungimo eiga",
+      "directory": "Klinikų katalogas",
+      "directoryText": "Klinikos pagal šalį",
+      "help": "Pagalba ir DUK",
+      "helpText": "Atsakymai apie rezervaciją ir duomenis",
+      "login": "Klinikos prisijungimas",
+      "loginText": "Prisijunkite prie klinikos darbo erdvės",
+      "allDoctors": "Visi gydytojai",
+      "soonest": "Ankstyviausias laikas",
+      "doctors": "Gydytojai"
+    }
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -207,7 +224,14 @@
     "clinicLogin": "Klinikos prisijungimas",
     "languages": "Kalbos",
     "backToTop": "Į viršų",
-    "madeIn": "Sukurta Baltijos regionui"
+    "madeIn": "Sukurta Baltijos regionui",
+    "nearYou": "Klinikos netoliese",
+    "ctaTitle": "Pasiruošę registruotis vizitui?",
+    "ctaText": "Palyginkite kainas ir užsiregistruokite internetu per kelias minutes.",
+    "ctaAction": "Naršyti teikėjus",
+    "contactLink": "Susisiekite",
+    "clinicDirectory": "Klinikų katalogas",
+    "help": "Pagalba ir DUK"
   },
   "NotFound": {
     "title": "Puslapis nerastas",
@@ -315,7 +339,8 @@
       "profile": "Asmeninis profilis",
       "settings": "Nustatymai",
       "notifications": "Pranešimai",
-      "unread": "Neperskaityta"
+      "unread": "Neperskaityta",
+      "calendar": "Kalendorius"
     },
     "overview": {
       "welcome": "Sveiki, {name}",
@@ -510,6 +535,14 @@
       "noTimes": "Šiuo metu kitų laisvų laikų nėra.",
       "confirmTitle": "Perkelti į šį laiką?",
       "confirm": "Patvirtinti naują laiką"
+    },
+    "calendar": {
+      "heading": "Pridėti į kalendorių",
+      "note": "Kalendoriaus įraše yra gydytojas, klinika, adresas ir laikas. Jame niekada nenurodoma vizito priežastis.",
+      "google": "Google Calendar",
+      "download": "Atsisiųsti .ics failą",
+      "directions": "Maršrutas Google Maps",
+      "eventTitle": "Vizitas pas {doctor}"
     }
   },
   "ClinicAdmin": {
@@ -966,5 +999,220 @@
     "hide": "Slėpti žemėlapį",
     "label": "Klinikų vietų žemėlapis",
     "unavailable": "Žemėlapio nepavyko įkelti. Naudokite klinikos puslapį arba OpenStreetMap nuorodą."
+  },
+  "NearYou": {
+    "title": "Gydytojai netoliese",
+    "text": "Peržiūrėkite klinikas žemėlapyje su kainomis ir atidarykite profilį rezervacijai.",
+    "locationHeading": "Jūsų vieta",
+    "useLocation": "Naudoti mano vietą",
+    "locating": "Nustatoma vieta…",
+    "denied": "Prieiga prie vietos neleista. Pasirinkite miestą.",
+    "unsupported": "Jūsų naršyklė negali dalytis vieta. Pasirinkite miestą.",
+    "locatedDevice": "Atstumai rodomi nuo jūsų vietos.",
+    "locatedCity": "Atstumai rodomi nuo: {city}.",
+    "orChoose": "Arba pasirinkite miestą",
+    "privacy": "Jūsų vieta lieka naršyklėje. BaltCare jos nesaugo ir nesiunčia.",
+    "mapLabel": "Klinikų žemėlapis su kainomis",
+    "schematic": "Schematinis žemėlapis orientacijai, ne navigacijai.",
+    "selectHint": "Pasirinkite kainos žymeklį, kad pamatytumėte gydytojus.",
+    "nearest": "Artimiausios klinikos",
+    "allClinics": "Visos klinikos",
+    "away": "{km} km nuo jūsų",
+    "doctorsCount": "{count, plural, one {# gydytojas} few {# gydytojai} other {# gydytojų}}",
+    "moreDoctors": "Dar {count} gydytojai šioje klinikoje",
+    "close": "Uždaryti",
+    "howTitle": "Kaip tai veikia",
+    "steps": {
+      "one": {
+        "title": "Pasidalykite arba pasirinkite vietą",
+        "text": "Leiskite naršyklei jus rasti arba tiesiog pasirinkite miestą. Niekas nesaugoma."
+      },
+      "two": {
+        "title": "Palyginkite artimiausias klinikas",
+        "text": "Kainos žymekliai rodo mažiausią konsultacijos kainą kiekvienoje klinikoje. Artimiausia paryškinta."
+      },
+      "three": {
+        "title": "Atidarykite profilį ir rezervuokite",
+        "text": "Palieskite žymeklį, pasirinkite gydytoją ir laisvą laiką."
+      }
+    },
+    "directions": "Maršrutas Google Maps",
+    "googleFailed": "Nepavyko įkelti Google Maps. Rodomas schematinis žemėlapis.",
+    "googleNote": "Žemėlapį teikia Google. Įkeliant jį Google gauna jūsų IP adresą."
+  },
+  "Toast": {
+    "dismiss": "Uždaryti pranešimą"
+  },
+  "Contact": {
+    "title": "Susisiekite",
+    "text": "Klausimų dėl rezervacijos, paskyros ar prisijungimo kaip klinikai? Rašykite mums arba aplankykite biurą.",
+    "visit": "Aplankykite mus",
+    "hours": "Darbo laikas",
+    "hoursValue": "Pirmadienis–penktadienis, {hours}",
+    "email": "El. paštas",
+    "phone": "Telefonas",
+    "directions": "Maršrutas Google Maps",
+    "openMap": "Atidaryti Google Maps",
+    "demoNote": "Tai išgalvoti bandomieji biurai, kol kuriamas BaltCare. Šiais adresais niekas nedirba.",
+    "emergency": "Skubios medicinos pagalbos atveju skambinkite 112. BaltCare negali atsakyti į skubius medicininius klausimus.",
+    "mapLabel": "Biuro vieta Rygos centre",
+    "officeIn": "{city} biuras",
+    "homeHeading": "Mūsų biurai",
+    "homeText": "Kiekvienoje šalyje turime biurą centre. Skambinkite, rašykite arba apsilankykite.",
+    "allContacts": "Visi kontaktai"
+  },
+  "Calendar": {
+    "title": "Mano kalendorius",
+    "text": "Visi jūsų vizitai mėnesio rodinyje. Laikas rodomas klinikos laiku.",
+    "previous": "Ankstesnis mėnuo",
+    "next": "Kitas mėnuo",
+    "thisMonth": "Šis mėnuo",
+    "monthNavigation": "Pasirinkti mėnesį",
+    "empty": "Šį mėnesį vizitų neturite."
+  },
+  "Clinics": {
+    "title": "Klinikos",
+    "text": "Naršykite klinikas Latvijoje, Lietuvoje ir Estijoje ir matykite gydytojų skaičių bei kainas.",
+    "filterLabel": "Filtruoti klinikas pagal šalį",
+    "all": "Visos šalys",
+    "count": "{count, plural, one {Rasta # klinika} few {Rastos # klinikos} other {Rasta # klinikų}}",
+    "empty": "Šio filtro klinikų kol kas nėra.",
+    "doctors": "{count, plural, one {# gydytojas} few {# gydytojai} other {# gydytojų}}"
+  },
+  "Professionals": {
+    "title": "Klinikoms ir medicinos specialistams",
+    "text": "Pasiekite pacientus visoje Baltijoje su darbo erdve tvarkaraščiams, rezervacijoms ir skaidrioms kainoms.",
+    "status": "Klinikų prijungimas dar neatidarytas. Susisiekite, kad taptumėte vienais pirmųjų partnerių.",
+    "cta": "Susisiekti",
+    "benefitsHeading": "Ką gaunate",
+    "joinHeading": "Kaip vyks prisijungimas",
+    "benefits": {
+      "schedule": {
+        "title": "Tvarkaraščiai ir kalendorius",
+        "text": "Nustatykite darbo valandas ir laisvas dienas. Pacientai mato tik tikrai laisvus laikus, dvigubas rezervacijas blokuoja duomenų bazė."
+      },
+      "verified": {
+        "title": "Patvirtintas profilis",
+        "text": "Po patikros klinika ir gydytojai gauna patvirtinimo ženklą ir patenka į patvirtintų filtrą."
+      },
+      "notifications": {
+        "title": "Rezervacijų pranešimai",
+        "text": "Gaukite el. laišką apie naujus, perkeltus ir atšauktus vizitus klinikoje."
+      },
+      "reviews": {
+        "title": "Moderuojami atsiliepimai",
+        "text": "Atsiliepimus gali rašyti tik pacientai po įvykusio vizito. Jie skelbiami po moderavimo."
+      },
+      "pricing": {
+        "title": "Skaidrios kainos",
+        "text": "Kainos skelbiamos eurais už kiekvieną paslaugą, kad pacientai galėtų palyginti prieš rezervuodami."
+      },
+      "privacy": {
+        "title": "Privatumas pagal numatymą",
+        "text": "Nesaugomos diagnozės ar klinikinės pastabos. Kiekviena klinika mato tik savo duomenis."
+      }
+    },
+    "steps": {
+      "one": {
+        "title": "Susisiekite",
+        "text": "Papasakokite apie savo kliniką, gydytojus ir paslaugas."
+      },
+      "two": {
+        "title": "Patikra",
+        "text": "Patikriname duomenis ir paruošiame klinikos darbo erdvę."
+      },
+      "three": {
+        "title": "Pradėkite",
+        "text": "Pridėkite tvarkaraščius ir kainas. Pacientai gali rezervuoti."
+      }
+    },
+    "fairHeading": "Sąžiningas reitingavimas",
+    "fairText": "Paieškos rezultatai rūšiuojami pagal patvirtinimo būseną, tada pagal pavadinimą. Vietos nnusipirkti negalima."
+  },
+  "Faq": {
+    "title": "Pagalba ir dažniausiai užduodami klausimai",
+    "text": "Trumpi atsakymai apie rezervaciją, pakeitimus ir jūsų duomenis.",
+    "stillNeedHelp": "Reikia daugiau pagalbos?",
+    "contactLink": "Susisiekite su mūsų biurais",
+    "items": {
+      "book": {
+        "question": "Kaip užsiregistruoti vizitui?",
+        "answer": "Raskite gydytoją, pasirinkite paslaugą ir laisvą laiką, tada patvirtinkite. Rezervacijai reikia patvirtintos paskyros."
+      },
+      "cancel": {
+        "question": "Ar galiu atšaukti arba perkelti vizitą?",
+        "answer": "Taip. Vizitą galite atšaukti ar perkelti savo paskyroje. Pakeitimai bent 24 valandas iki vizito nemokami, o rezervacijai reikia bent 2 valandų."
+      },
+      "account": {
+        "question": "Ar man reikia paskyros?",
+        "answer": "Naršyti galite be jos. Norint rezervuoti, išsaugoti mėgstamus ar rašyti atsiliepimą reikia nemokamos paskyros su patvirtintu el. paštu."
+      },
+      "reminders": {
+        "question": "Ar gausiu priminimų?",
+        "answer": "Taip. Gausite pranešimą programoje ir, jei leisite nustatymuose, el. laišką maždaug 24 valandas prieš vizitą."
+      },
+      "payment": {
+        "question": "Ar mokėsiu BaltCare?",
+        "answer": "Kol kas ne. Kainos rodomos palyginimui, o mokate klinikai tiesiogiai. Mokėjimas internetu paruoštas, bet neįjungtas."
+      },
+      "privacy": {
+        "question": "Kas nutinka mano duomenims?",
+        "answer": "BaltCare nesaugo diagnozių, receptų ar medicininių įrašų. Pranešimuose niekada nenurodoma sveikatos informacija."
+      },
+      "demo": {
+        "question": "Kodėl matau demonstracinius profilius?",
+        "answer": "Kol kuriamas BaltCare, gydytojai ir klinikos yra išgalvoti ir aiškiai pažymėti kaip demonstraciniai profiliai."
+      },
+      "reviews": {
+        "question": "Kas gali rašyti atsiliepimus?",
+        "answer": "Tik pacientai po įvykusio vizito, vieną kartą už vizitą. Atsiliepimai tikrinami prieš skelbiant."
+      }
+    }
+  },
+  "Help": {
+    "button": "Pagalba",
+    "open": "Atidaryti pagalbą ir palaikymo pokalbį",
+    "close": "Uždaryti pagalbą",
+    "title": "Pagalba ir palaikymas",
+    "allHelp": "Visa pagalba ir DUK",
+    "tips": {
+      "home": "Pradėkite įvesdami gydytoją, kliniką ar miestą arba pasirinkite specialybę žemiau.",
+      "search": "Siaurinkite rezultatus filtrais kairėje. Rūšiuokite pagal ankstyviausią laiką.",
+      "doctor": "Pasirinkite datą ir laisvą laiką dešinėje. Patvirtinti reikia nemokamos paskyros.",
+      "nearYou": "Pasirinkite miestą arba pasidalykite vieta, kad matytumėte artimiausią kliniką ir kainą.",
+      "account": "Tvarkykite rezervacijas, mėgstamus ir pranešimus paskyros meniu.",
+      "default": "Naudokite pagrindinį meniu gydytojui rasti, klinikoms netoliese ar biurui susisiekti."
+    },
+    "guides": {
+      "find": {
+        "title": "Rasti gydytoją",
+        "text": "Ieškokite pagal vardą, specialybę, miestą ar draudiką"
+      },
+      "book": {
+        "title": "Rezervuoti ir tvarkyti",
+        "text": "Kaip veikia rezervacija, pakeitimai ir priminimai"
+      },
+      "near": {
+        "title": "Klinikos netoliese",
+        "text": "Kainos žemėlapyje"
+      }
+    },
+    "tabs": {
+      "guide": "Vadovas",
+      "chat": "Pokalbis"
+    },
+    "chat": {
+      "greeting": "Sveiki! Pasirinkite klausimą žemiau arba parašykite savo. Atsakau pagal mūsų pagalbos straipsnius.",
+      "notice": "Automatinis asistentas, ne gyvas darbuotojas. Ką rašote, lieka jūsų naršyklėje ir nesaugoma.",
+      "log": "Pokalbis",
+      "suggestions": "Siūlomi klausimai",
+      "placeholder": "Parašykite savo klausimą",
+      "send": "Siųsti",
+      "noAnswer": "Neradau atsakymo. Susisiekite su vienu iš mūsų biurų ir žmogus jums padės.",
+      "contactPage": "Susisiekti su biuru",
+      "talkTitle": "Kalbėti su žmogumi",
+      "email": "Rašyti palaikymui",
+      "call": "Skambinti palaikymui"
+    }
   }
 }

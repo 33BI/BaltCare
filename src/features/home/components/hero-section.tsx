@@ -1,3 +1,4 @@
+import { MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { PageContainer } from "@/components/shared/page-container";
 import { CountryFlag } from "@/components/shared/country-flag";
@@ -8,17 +9,14 @@ import { countryCodes } from "@/lib/countries";
 import { HeroIllustration } from "./hero-illustration";
 
 export async function HeroSection() {
-  const [home, countries] = await Promise.all([
+  const [home, countries, navigation] = await Promise.all([
     getTranslations("Home"),
     getTranslations("Countries"),
+    getTranslations("Navigation"),
   ]);
 
   return (
-    <section className="relative overflow-hidden border-b border-line bg-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-[radial-gradient(ellipse_at_70%_40%,rgb(214_238_233/0.9),transparent_65%)] lg:block"
-      />
+    <section className="relative overflow-hidden border-b border-line bg-linear-to-b from-surface to-sky">
       <PageContainer className="relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         <div className="space-y-8">
           <div className="anim-rise max-w-2xl space-y-4">
@@ -38,7 +36,7 @@ export async function HeroSection() {
                 <li key={code}>
                   <Link
                     href={`/doctors?country=${code}`}
-                    className="press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-2 text-[13px] font-semibold text-navy shadow-sm transition-colors hover:border-navy/30 hover:bg-sky sm:w-auto sm:px-4 sm:text-sm"
+                    className="press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-2 text-[13px] font-semibold text-navy shadow-sm transition-colors hover:border-navy/30 hover:bg-sky sm:w-auto sm:px-4 sm:text-sm"
                   >
                     <CountryFlag code={code} />
                     {countries(code)}
@@ -55,6 +53,12 @@ export async function HeroSection() {
               <Link href="/doctors">{home("findDoctor")}</Link>
             </Button>
             <Button asChild variant="secondary">
+              <Link href="/near-you">
+                <MapPin aria-hidden="true" className="size-4" />
+                {navigation("nearYou")}
+              </Link>
+            </Button>
+            <Button asChild variant="secondary">
               <a href="#clinics">{home("forClinics")}</a>
             </Button>
           </div>
@@ -63,7 +67,7 @@ export async function HeroSection() {
           className="anim-rise hidden lg:block"
           style={{ "--delay": "150ms" } as React.CSSProperties}
         >
-          <HeroIllustration className="mx-auto w-full max-w-md" />
+          <HeroIllustration className="art mx-auto w-full max-w-md" />
         </div>
       </PageContainer>
     </section>

@@ -23,7 +23,7 @@ export function SpecialtyGrid({ specialties }: { specialties: SpecialtySummary[]
           <li key={specialty.slug}>
             <Link
               href={`/doctors?specialty=${specialty.slug}`}
-              className={`press group flex h-full min-h-28 flex-col items-center justify-center gap-2.5 rounded-2xl border border-black/[0.04] p-3 text-center text-sm font-semibold text-navy transition-shadow hover:shadow-card ${tone.tile}`}
+              className={`press group flex h-full min-h-28 flex-col items-center justify-center gap-2.5 rounded-2xl border border-black/[0.04] p-3 text-center text-sm font-semibold text-navy transition-shadow hover:shadow-pop ${tone.tile}`}
             >
               <SpecialtyIcon
                 slug={specialty.slug}

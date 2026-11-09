@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FormNotice } from "@/components/ui/fields";
 import { cancelAppointmentAction } from "@/features/booking/actions";
 import { getAppointment } from "@/features/booking/booking-service";
+import { AddToCalendar } from "@/features/booking/components/add-to-calendar";
 import { AppointmentDetails } from "@/features/booking/components/appointment-details";
 import { first, parseChangeError, parseNotice, parseUuid } from "@/features/booking/params";
 import { bookingPolicy } from "@/features/booking/policy";
@@ -112,6 +113,10 @@ export default async function AppointmentPage({ params, searchParams }: Appointm
       ) : null}
 
       {isActiveStatus(appointment.status) ? (
+        <AddToCalendar appointment={appointment} locale={locale} />
+      ) : null}
+
+      {isActiveStatus(appointment.status) ? (
         <section aria-labelledby="manage-heading" className="space-y-3">
           <h2 id="manage-heading" className="text-xl font-semibold text-navy">
             {t("manage")}
@@ -130,7 +135,10 @@ export default async function AppointmentPage({ params, searchParams }: Appointm
               <h3 className="text-lg font-semibold text-navy">{actions("cancelTitle")}</h3>
               <p className="text-ink-muted">{actions("cancelText")}</p>
               <div className="flex flex-wrap gap-3">
-                <Button type="submit" className="bg-red-700 text-white hover:bg-red-800">
+                <Button
+                  type="submit"
+                  className="bg-danger-solid text-white hover:bg-danger-solid-hover"
+                >
                   {actions("cancelConfirm")}
                 </Button>
                 <Button asChild variant="secondary">

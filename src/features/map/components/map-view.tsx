@@ -61,7 +61,7 @@ export default function MapView({
           anchor.setAttribute("aria-label", marker.label);
           anchor.title = marker.label;
           anchor.className =
-            "block size-7 rounded-full border-2 border-white bg-navy shadow-card focus-visible:outline-2 focus-visible:outline-offset-2";
+            "block size-7 rounded-full border-2 border-white bg-brand shadow-card focus-visible:outline-2 focus-visible:outline-offset-2";
           return new maplibre.Marker({ element: anchor })
             .setLngLat([marker.longitude, marker.latitude])
             .addTo(map);

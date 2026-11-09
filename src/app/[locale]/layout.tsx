@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout/page-shell";
+import { ToastProvider } from "@/components/ui/toast";
 import { Wallpaper } from "@/components/layout/wallpaper";
 import { locales, routing } from "@/i18n/routing";
 import { getEnvironment } from "@/lib/env";
@@ -52,13 +53,16 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
   setRequestLocale(locale);
+  const toast = await getTranslations("Toast");
 
   return (
     <html lang={locale} className={GeistSans.variable}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
-          <Wallpaper />
-          <PageShell>{children}</PageShell>
+          <ToastProvider dismissLabel={toast("dismiss")}>
+            <Wallpaper />
+            <PageShell>{children}</PageShell>
+          </ToastProvider>
         </NextIntlClientProvider>
       </body>
     </html>

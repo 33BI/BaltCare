@@ -1,4 +1,4 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { getClinicInsurerNames } from "@/features/insurance/insurance-repository";
 import { getDatabase } from "@/server/db/client";
 import { cities, clinics, doctors, services } from "@/server/db/schema";
@@ -85,4 +85,55 @@ export async function getClinicProfile(slug: string): Promise<ClinicProfile | nu
 export async function listClinicSlugs(): Promise<string[]> {
   const rows = await getDatabase().select({ slug: clinics.slug }).from(clinics);
   return rows.map((row) => row.slug);
+}
+
+export type ClinicListItem = {
+  slug: string;
+  displayName: string;
+  cityName: string;
+  countryCode: ClinicProfile["countryCode"];
+  isVerified: boolean;
+  isDemo: boolean;
+  doctorCount: number;
+  fromPriceCents: number | null;
+};
+
+export async function listClinics(
+  countryCode?: ClinicProfile["countryCode"],
+): Promise<ClinicListItem[]> {
+  const rows = await getDatabase()
+    .select({
+      slug: clinics.slug,
+      displayName: clinics.displayName,
+      cityName: cities.name,
+      countryCode: clinics.countryCode,
+      verificationStatus: clinics.verificationStatus,
+      isDemo: clinics.isDemo,
+      doctorCount: sql<number>`count(distinct ${services.doctorId})`.mapWith(Number),
+      fromPriceCents: sql<number | null>`min(${services.priceCents})`,
+    })
+    .from(clinics)
+    .innerJoin(cities, eq(cities.id, clinics.cityId))
+    .leftJoin(services, and(eq(services.clinicId, clinics.id), eq(services.isActive, true)))
+    .where(
+      and(
+        ne(clinics.verificationStatus, "rejected"),
+        countryCode ? eq(clinics.countryCode, countryCode) : undefined,
+      ),
+    )
+    .groupBy(clinics.id, cities.name)
+    .orderBy(asc(cities.name), asc(clinics.displayName));
+
+  return rows
+    .filter((row) => row.doctorCount > 0)
+    .map((row) => ({
+      slug: row.slug,
+      displayName: row.displayName,
+      cityName: row.cityName,
+      countryCode: row.countryCode,
+      isVerified: row.verificationStatus === "verified",
+      isDemo: row.isDemo,
+      doctorCount: row.doctorCount,
+      fromPriceCents: row.fromPriceCents === null ? null : Number(row.fromPriceCents),
+    }));
 }

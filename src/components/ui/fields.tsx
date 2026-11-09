@@ -25,7 +25,7 @@ function FieldFrame({ id, label, error, hint, children }: FieldFrameProps) {
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} role="alert" className="mt-1 text-sm font-semibold text-red-700">
+        <p id={errorId} role="alert" className="mt-1 text-sm font-semibold text-danger-text">
           {error}
         </p>
       ) : null}
@@ -95,7 +95,7 @@ export function FormNotice({ tone, children }: { tone: "error" | "success"; chil
       role={tone === "error" ? "alert" : "status"}
       className={cn(
         "rounded-control p-3 text-sm font-semibold",
-        tone === "error" ? "bg-red-50 text-red-800" : "bg-mint text-success",
+        tone === "error" ? "bg-danger-bg text-danger-text" : "bg-mint text-success",
       )}
     >
       {children}

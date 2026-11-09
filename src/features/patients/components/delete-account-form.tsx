@@ -63,7 +63,7 @@ export function DeleteAccountForm() {
           <p
             id="delete-confirmation-error"
             role="alert"
-            className="mt-1 text-sm font-semibold text-red-700"
+            className="mt-1 text-sm font-semibold text-danger-text"
           >
             {fieldErrors.confirmation.message}
           </p>
@@ -72,7 +72,7 @@ export function DeleteAccountForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="bg-red-700 text-white hover:bg-red-800"
+        className="bg-danger-solid text-white hover:bg-danger-solid-hover"
       >
         {isSubmitting ? t("submitting") : t("submit")}
       </Button>

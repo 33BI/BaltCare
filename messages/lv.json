@@ -31,7 +31,24 @@
     "tabHome": "Sākums",
     "tabSearch": "Meklēt",
     "tabBookings": "Vizītes",
-    "tabProfile": "Profils"
+    "tabProfile": "Profils",
+    "nearYou": "Tuvumā",
+    "bell": "Paziņojumi",
+    "contact": "Kontakti",
+    "menu": {
+      "professionals": "Speciālistiem",
+      "join": "Pievienoties kā klīnikai",
+      "joinText": "Ieguvumi un pievienošanās process",
+      "directory": "Klīniku katalogs",
+      "directoryText": "Klīnikas pa valstīm",
+      "help": "Palīdzība un BUJ",
+      "helpText": "Atbildes par pieteikšanos un datiem",
+      "login": "Klīnikas pieslēgšanās",
+      "loginText": "Ieejiet savā klīnikas darba vidē",
+      "allDoctors": "Visi ārsti",
+      "soonest": "Agrākais pieejamais laiks",
+      "doctors": "Ārsti"
+    }
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -207,7 +224,14 @@
     "clinicLogin": "Klīnikas pieslēgšanās",
     "languages": "Valodas",
     "backToTop": "Uz augšu",
-    "madeIn": "Veidots Baltijas reģionam"
+    "madeIn": "Veidots Baltijas reģionam",
+    "nearYou": "Klīnikas tuvumā",
+    "ctaTitle": "Gatavi pieteikties vizītei?",
+    "ctaText": "Salīdziniet cenas un pieteicieties tiešsaistē dažās minūtēs.",
+    "ctaAction": "Pārlūkot sniedzējus",
+    "contactLink": "Sazināties",
+    "clinicDirectory": "Klīniku katalogs",
+    "help": "Palīdzība un BUJ"
   },
   "NotFound": {
     "title": "Lapa nav atrasta",
@@ -315,7 +339,8 @@
       "profile": "Personīgais profils",
       "settings": "Iestatījumi",
       "notifications": "Paziņojumi",
-      "unread": "Nelasīti"
+      "unread": "Nelasīti",
+      "calendar": "Kalendārs"
     },
     "overview": {
       "welcome": "Sveiki, {name}",
@@ -510,6 +535,14 @@
       "noTimes": "Pašlaik nav citu pieejamu laiku.",
       "confirmTitle": "Pārcelt uz šo laiku?",
       "confirm": "Apstiprināt jauno laiku"
+    },
+    "calendar": {
+      "heading": "Pievienot kalendāram",
+      "note": "Kalendāra ieraksts satur ārstu, klīniku, adresi un laiku. Tajā nekad nav norādīts vizītes iemesls.",
+      "google": "Google Calendar",
+      "download": "Lejupielādēt .ics failu",
+      "directions": "Norādes Google Maps",
+      "eventTitle": "Vizīte pie {doctor}"
     }
   },
   "ClinicAdmin": {
@@ -966,5 +999,220 @@
     "hide": "Slēpt karti",
     "label": "Klīniku atrašanās vietu karte",
     "unavailable": "Karti neizdevās ielādēt. Izmantojiet klīnikas lapu vai OpenStreetMap saiti."
+  },
+  "NearYou": {
+    "title": "Ārsti tuvumā",
+    "text": "Skatiet klīnikas kartē ar cenām un atveriet profilu, lai pieteiktos.",
+    "locationHeading": "Jūsu atrašanās vieta",
+    "useLocation": "Izmantot manu atrašanās vietu",
+    "locating": "Nosaka atrašanās vietu…",
+    "denied": "Piekļuve atrašanās vietai nav atļauta. Izvēlieties pilsētu.",
+    "unsupported": "Jūsu pārlūks nevar kopīgot atrašanās vietu. Izvēlieties pilsētu.",
+    "locatedDevice": "Attālumi rādīti no jūsu atrašanās vietas.",
+    "locatedCity": "Attālumi rādīti no: {city}.",
+    "orChoose": "Vai izvēlieties pilsētu",
+    "privacy": "Jūsu atrašanās vieta paliek pārlūkā. BaltCare to neglabā un nesūta.",
+    "mapLabel": "Klīniku karte ar cenām",
+    "schematic": "Shematiska karte orientēšanai, nav paredzēta navigācijai.",
+    "selectHint": "Izvēlieties cenas marķieri, lai redzētu ārstus.",
+    "nearest": "Tuvākās klīnikas",
+    "allClinics": "Visas klīnikas",
+    "away": "{km} km attālumā",
+    "doctorsCount": "{count, plural, one {# ārsts} other {# ārsti}}",
+    "moreDoctors": "Vēl {count} ārsti šajā klīnikā",
+    "close": "Aizvērt",
+    "howTitle": "Kā tas darbojas",
+    "steps": {
+      "one": {
+        "title": "Kopīgojiet vai izvēlieties vietu",
+        "text": "Atļaujiet pārlūkam jūs atrast vai vienkārši izvēlieties pilsētu. Nekas netiek glabāts."
+      },
+      "two": {
+        "title": "Salīdziniet tuvākās klīnikas",
+        "text": "Cenas marķieri rāda zemāko konsultācijas cenu katrā klīnikā. Tuvākā ir izcelta."
+      },
+      "three": {
+        "title": "Atveriet profilu un pieteikties",
+        "text": "Pieskarieties marķierim, izvēlieties ārstu un pieejamo laiku."
+      }
+    },
+    "directions": "Norādes Google Maps",
+    "googleFailed": "Google Maps neizdevās ielādēt. Tiek rādīta shematiskā karte.",
+    "googleNote": "Karti nodrošina Google. Ielādējot to, Google tiek kopīgota jūsu IP adrese."
+  },
+  "Toast": {
+    "dismiss": "Aizvērt paziņojumu"
+  },
+  "Contact": {
+    "title": "Sazinieties ar mums",
+    "text": "Jautājumi par pieteikšanos, kontu vai pievienošanos kā klīnikai? Rakstiet mums vai apmeklējiet biroju.",
+    "visit": "Apmeklējiet mūs",
+    "hours": "Darba laiks",
+    "hoursValue": "Pirmdiena–piektdiena, {hours}",
+    "email": "E-pasts",
+    "phone": "Tālrunis",
+    "directions": "Norādes Google Maps",
+    "openMap": "Atvērt Google Maps",
+    "demoNote": "Šie ir izdomāti testa biroji, kamēr tiek veidota BaltCare. Šajās adresēs neviens nav pieejams.",
+    "emergency": "Neatliekamā medicīniskā situācijā zvaniet 112. BaltCare nevar atbildēt uz steidzamiem medicīniskiem jautājumiem.",
+    "mapLabel": "Biroja atrašanās vieta Rīgas centrā",
+    "officeIn": "{city} birojs",
+    "homeHeading": "Mūsu biroji",
+    "homeText": "Katrā valstī mums ir birojs centrā. Zvaniet, rakstiet vai apmeklējiet.",
+    "allContacts": "Visi kontakti"
+  },
+  "Calendar": {
+    "title": "Mans kalendārs",
+    "text": "Visas jūsu vizītes mēneša skatā. Laiki rādīti klīnikas laikā.",
+    "previous": "Iepriekšējais mēnesis",
+    "next": "Nākamais mēnesis",
+    "thisMonth": "Šis mēnesis",
+    "monthNavigation": "Izvēlēties mēnesi",
+    "empty": "Šajā mēnesī jums nav vizīšu."
+  },
+  "Clinics": {
+    "title": "Klīnikas",
+    "text": "Pārlūkojiet klīnikas Latvijā, Lietuvā un Igaunijā un redziet ārstu skaitu un cenas.",
+    "filterLabel": "Filtrēt klīnikas pēc valsts",
+    "all": "Visas valstis",
+    "count": "{count, plural, one {Atrasta # klīnika} other {Atrastas # klīnikas}}",
+    "empty": "Pagaidām nav klīniku, kas atbilstu šim filtram.",
+    "doctors": "{count, plural, one {# ārsts} other {# ārsti}}"
+  },
+  "Professionals": {
+    "title": "Klīnikām un medicīnas speciālistiem",
+    "text": "Sasniedziet pacientus visā Baltijā ar darba vidi grafikiem, pierakstiem un caurspīdīgām cenām.",
+    "status": "Klīniku pievienošana vēl nav atvērta. Sazinieties ar mums, lai kļūtu par vieniem no pirmajiem partneriem.",
+    "cta": "Sazināties",
+    "benefitsHeading": "Ko jūs saņemat",
+    "joinHeading": "Kā notiks pievienošanās",
+    "benefits": {
+      "schedule": {
+        "title": "Grafiki un kalendārs",
+        "text": "Iestatiet darba laiku un brīvdienas. Pacienti redz tikai patiešām brīvus laikus, dubultpieraksti tiek bloķēti datubāzē."
+      },
+      "verified": {
+        "title": "Verificēts profils",
+        "text": "Pēc pārbaudes klīnika un ārsti saņem verificēta nozīmīti un parādās verificēto filtrā."
+      },
+      "notifications": {
+        "title": "Pierakstu paziņojumi",
+        "text": "Saņemiet e-pastu par jauniem, pārcelt un atceltiem pierakstiem klīnikā."
+      },
+      "reviews": {
+        "title": "Moderētas atsauksmes",
+        "text": "Atsauksmes drīkst rakstīt tikai pacienti ar pabeigtu vizīti. Tās parādās pēc moderācijas."
+      },
+      "pricing": {
+        "title": "Caurspīdīgas cenas",
+        "text": "Cenas ir publicētas eiro par katru pakalpojumu, lai pacienti var salīdzināt pirms pieteikšanās."
+      },
+      "privacy": {
+        "title": "Privātums pēc noklusējuma",
+        "text": "Netiek glabātas diagnozes vai klīniskas piezīmes. Katra klīnika redz tikai savus datus."
+      }
+    },
+    "steps": {
+      "one": {
+        "title": "Sazinieties",
+        "text": "Pastāstiet par savu klīniku, ārstiem un pakalpojumiem."
+      },
+      "two": {
+        "title": "Verifikācija",
+        "text": "Mēs pārbaudām jūsu datus un izveidojam klīnikas darba vidi."
+      },
+      "three": {
+        "title": "Sāciet darbu",
+        "text": "Pievienojiet grafikus un cenas. Pacienti var sākt pieteikties."
+      }
+    },
+    "fairHeading": "Godīga kārtošana",
+    "fairText": "Meklēšanas rezultāti tiek kārtoti pēc verifikācijas statusa un tad pēc nosaukuma. Vietu nevar nopirkt."
+  },
+  "Faq": {
+    "title": "Palīdzība un biežāk uzdotie jautājumi",
+    "text": "Ātras atbildes par pieteikšanos, izmaiņām un jūsu datiem.",
+    "stillNeedHelp": "Vajag vēl palīdzību?",
+    "contactLink": "Sazināties ar mūsu birojiem",
+    "items": {
+      "book": {
+        "question": "Kā pieteikt vizīti?",
+        "answer": "Atrodiet ārstu, izvēlieties pakalpojumu un brīvu laiku, tad apstipriniet. Pieteikšanai nepieciešams apstiprināts konts."
+      },
+      "cancel": {
+        "question": "Vai varu atcelt vai pārcelt vizīti?",
+        "answer": "Jā. Vizīti var atcelt vai pārcelt savā kontā. Izmaiņas vismaz 24 stundas pirms vizītes ir bez maksas, un pierakstam vajag vismaz 2 stundu laiku."
+      },
+      "account": {
+        "question": "Vai man vajag kontu?",
+        "answer": "Pārlūkot var bez konta. Lai pieteiktos, saglabātu izlasi vai rakstītu atsauksmi, vajag bezmaksas kontu ar apstiprinātu e-pastu."
+      },
+      "reminders": {
+        "question": "Vai saņemšu atgādinājumus?",
+        "answer": "Jā. Saņemsiet paziņojumu lietotnē un, ja atļausiet iestatījumos, e-pastu apmēram 24 stundas pirms vizītes."
+      },
+      "payment": {
+        "question": "Vai maksāju BaltCare?",
+        "answer": "Pagaidām nē. Cenas ir redzamas salīdzināšanai, un maksājat klīnikai tieši. Tiešsaistes maksājums ir sagatavots, bet nav ieslēgts."
+      },
+      "privacy": {
+        "question": "Kas notiek ar maniem datiem?",
+        "answer": "BaltCare neglabā diagnozes, receptes vai medicīniskos ierakstus. Paziņojumos nekad netiek minēta veselības informācija."
+      },
+      "demo": {
+        "question": "Kāpēc redzu demonstrācijas profilus?",
+        "answer": "Kamēr BaltCare tiek veidota, ārsti un klīnikas ir izdomāti un skaidri atzīmēti kā demonstrācijas profili."
+      },
+      "reviews": {
+        "question": "Kas drīkst rakstīt atsauksmes?",
+        "answer": "Tikai pacienti ar pabeigtu vizīti, vienu reizi par vizīti. Atsauksmes tiek pārbaudītas pirms publicēšanas."
+      }
+    }
+  },
+  "Help": {
+    "button": "Palīdzība",
+    "open": "Atvērt palīdzību un atbalsta tērzēšanu",
+    "close": "Aizvērt palīdzību",
+    "title": "Palīdzība un atbalsts",
+    "allHelp": "Visa palīdzība un BUJ",
+    "tips": {
+      "home": "Sāciet ar ārsta, klīnikas vai pilsētas ievadi vai izvēlieties specialitāti zemāk.",
+      "search": "Sašauniniet rezultātus ar filtriem kreisajā pusē. Kārtojiet pēc agrākā laika, lai atrastu tuvāko vizīti.",
+      "doctor": "Izvēlieties datumu un brīvu laiku labajā pusē. Apstiprināšanai vajag bezmaksas kontu.",
+      "nearYou": "Izvēlieties pilsētu vai kopīgojiet atrašanās vietu, lai redzētu tuvāko klīniku un cenu.",
+      "account": "Pārvaldiet pierakstus, izlasi un paziņojumus konta izvēlnē.",
+      "default": "Izmantojiet galveno izvēlni, lai atrastu ārstu, klīnikas tuvumā vai sazinātos ar biroju."
+    },
+    "guides": {
+      "find": {
+        "title": "Atrast ārstu",
+        "text": "Meklēt pēc vārda, specialitātes, pilsētas vai apdrošinātāja"
+      },
+      "book": {
+        "title": "Pieteikties un pārvaldīt",
+        "text": "Kā darbojas pieteikšanās, izmaiņas un atgādinājumi"
+      },
+      "near": {
+        "title": "Klīnikas tuvumā",
+        "text": "Cenas kartē"
+      }
+    },
+    "tabs": {
+      "guide": "Ceļvedis",
+      "chat": "Tērzēšana"
+    },
+    "chat": {
+      "greeting": "Sveiki! Izvēlieties jautājumu zemāk vai uzrakstiet savu. Atbildu pēc mūsu palīdzības rakstiem.",
+      "notice": "Automātisks asistents, nevis dzīvs darbinieks. Ko rakstāt, paliek jūsu pārlūkā un netiek glabāts.",
+      "log": "Saruna",
+      "suggestions": "Ieteiktie jautājumi",
+      "placeholder": "Uzrakstiet savu jautājumu",
+      "send": "Sūtīt",
+      "noAnswer": "Neatradu atbildi uz šo. Lūdzu, sazinieties ar kādu no mūsu birojiem, un cilvēks jums palīdzēs.",
+      "contactPage": "Sazināties ar biroju",
+      "talkTitle": "Runāt ar cilvēku",
+      "email": "Rakstīt atbalstam",
+      "call": "Zvanīt atbalstam"
+    }
   }
 }

@@ -8,8 +8,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-navy text-white shadow-sm hover:bg-[#0a4b6b] hover:shadow-md",
-        secondary: "border border-navy/25 bg-surface text-navy hover:border-navy/50 hover:bg-sky",
+        primary: "bg-brand text-white shadow-brand hover:bg-brand-hover",
+        secondary:
+          "border border-navy/25 bg-surface text-navy shadow-card hover:border-navy/50 hover:bg-mint",
       },
     },
     defaultVariants: { variant: "primary" },
