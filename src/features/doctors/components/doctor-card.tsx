@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatShortDateTime } from "@/features/booking/format";
 import { bookingPolicy } from "@/features/booking/policy";
+import { RatingBadge } from "@/features/reviews/components/rating-summary";
 import { FavoriteButton } from "@/features/patients/components/favorite-button";
 import { Link } from "@/i18n/navigation";
 import { formatEuroCents } from "@/lib/money";
@@ -54,6 +55,7 @@ export async function DoctorCard({ doctor, favorite }: DoctorCardProps) {
             </span>
           </p>
         ) : null}
+        {doctor.rating ? <RatingBadge rating={doctor.rating} /> : null}
         <ul className="flex flex-wrap gap-1.5">
           {doctor.consultationTypes.map((type) => (
             <li key={type}>

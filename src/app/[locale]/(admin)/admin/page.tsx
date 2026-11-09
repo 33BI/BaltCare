@@ -29,6 +29,7 @@ export default async function AdminOverviewPage({ params }: OverviewProps) {
     { key: "pendingReviews", value: overview.pendingReviews },
     { key: "users", value: overview.users },
     { key: "upcomingAppointments", value: overview.upcomingAppointments },
+    { key: "failedNotifications", value: overview.failedNotifications },
   ] as const;
 
   return (

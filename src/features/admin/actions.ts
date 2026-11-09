@@ -1,14 +1,19 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { formValues, parseForm } from "@/features/clinic-admin/schemas";
+import { notifyVerificationDecision } from "@/features/notifications/appointment-notifications";
 import { failure, success, type ActionState } from "@/lib/form-state";
 import { authorizeAdmin } from "./access";
 import { createCity, createSpecialty, updateCity, updateSpecialty } from "./catalog-service";
+import { createInsurer, updateInsurer } from "@/features/insurance/insurance-repository";
 import { moderateReview } from "./reviews-service";
 import {
   cityCreateSchema,
   cityUpdateSchema,
+  insurerCreateSchema,
+  insurerUpdateSchema,
   membershipSchema,
   reviewSchema,
   specialtyCreateSchema,
@@ -74,6 +79,14 @@ async function verificationAction(
       result.reason === "note_required" ? { note: "noteRequired" } : {},
     );
   }
+  after(() =>
+    notifyVerificationDecision({
+      kind,
+      resourceId: parsed.data.id,
+      status: parsed.data.status,
+      note: parsed.data.note,
+    }),
+  );
   refresh();
   return success("verificationSaved");
 }
@@ -266,4 +279,44 @@ export async function moderateReviewAction(
   }
   refresh();
   return success("reviewModerated");
+}
+
+export async function createInsurerAction(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const admin = await authorizeAdmin();
+  if (!admin) {
+    return forbidden;
+  }
+  const parsed = parseForm(insurerCreateSchema, formValues(formData));
+  if (!parsed.ok) {
+    return failure("validationFailed", parsed.fields);
+  }
+  const result = await createInsurer({ adminId: admin.id, ...parsed.data });
+  if (!result.ok) {
+    return failure("slugTaken", { slug: "slugTaken" });
+  }
+  refresh();
+  return success("insurerCreated");
+}
+
+export async function updateInsurerAction(
+  _previous: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const admin = await authorizeAdmin();
+  if (!admin) {
+    return forbidden;
+  }
+  const parsed = parseForm(insurerUpdateSchema, formValues(formData));
+  if (!parsed.ok) {
+    return failure("validationFailed", parsed.fields);
+  }
+  const result = await updateInsurer({ adminId: admin.id, ...parsed.data });
+  if (!result.ok) {
+    return failure("notFound");
+  }
+  refresh();
+  return success("insurerSaved");
 }

@@ -133,7 +133,8 @@
     "sort": {
       "relevance": "Tinkamumo",
       "price_asc": "Kaina: nuo mažiausios",
-      "price_desc": "Kaina: nuo didžiausios"
+      "price_desc": "Kaina: nuo didžiausios",
+      "availability": "Anksčiausias laisvas laikas"
     },
     "apply": "Taikyti filtrus",
     "clear": "Išvalyti filtrus",
@@ -147,7 +148,11 @@
     "previous": "Ankstesnis",
     "next": "Kitas",
     "pageOf": "{page} puslapis iš {total}",
-    "nextAvailable": "Artimiausias laisvas laikas: {when}"
+    "nextAvailable": "Artimiausias laisvas laikas: {when}",
+    "insurer": "Draudikas",
+    "anyInsurer": "Bet kuris draudikas",
+    "availableOn": "Galimas data",
+    "insurerNotice": "Draudikų filtras remiasi klinikų nurodyta informacija. Padengimas negarantuojamas; pasitikslinkite klinikoje ir pas draudiką."
   },
   "Doctor": {
     "about": "Apie gydytoją",
@@ -283,7 +288,9 @@
       "appointments": "Mano vizitai",
       "favorites": "Mėgstami gydytojai",
       "profile": "Asmeninis profilis",
-      "settings": "Nustatymai"
+      "settings": "Nustatymai",
+      "notifications": "Pranešimai",
+      "unread": "Neperskaityta"
     },
     "overview": {
       "welcome": "Sveiki, {name}",
@@ -364,6 +371,48 @@
       "greeting": "Sveiki, {name},",
       "body": "Atidarykite šią nuorodą, kad pasirinktumėte naują slaptažodį:",
       "ignore": "Jei to neprašėte, galite ignoruoti šį laišką. Slaptažodis nebus pakeistas."
+    },
+    "greeting": "Sveiki, {name},",
+    "notification": {
+      "booking_confirmed": {
+        "subject": "Jūsų vizitas patvirtintas",
+        "body": "Jūsų vizitas pas {doctor} klinikoje {clinic} užregistruotas {when}."
+      },
+      "appointment_rescheduled": {
+        "subject": "Jūsų vizitas perkeltas",
+        "body": "Jūsų vizitas pas {doctor} klinikoje {clinic} dabar vyks {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "subject": "Klinika atšaukė jūsų vizitą",
+        "body": "Klinika {clinic} atšaukė jūsų vizitą pas {doctor}, planuotą {when}. Bet kada galite užsiregistruoti naujam laikui."
+      },
+      "appointment_reminder": {
+        "subject": "Vizito priminimas",
+        "body": "Primename apie jūsų vizitą pas {doctor} klinikoje {clinic} {when}."
+      },
+      "clinic_booking_received": {
+        "subject": "Gauta nauja rezervacija",
+        "body": "Užregistruotas naujas vizitas pas {doctor} {when}."
+      },
+      "clinic_appointment_rescheduled": {
+        "subject": "Vizitas perkeltas",
+        "body": "Vizitas pas {doctor} perkeltas į {when}."
+      },
+      "clinic_appointment_cancelled": {
+        "subject": "Vizitas atšauktas",
+        "body": "Vizitas pas {doctor}, planuotas {when}, atšauktas."
+      },
+      "clinic_verification_decision": {
+        "subject": "Patikros būsenos atnaujinimas",
+        "body": "{name} patikros būsena dabar: {decision}."
+      },
+      "decisions": {
+        "pending": "laukiama",
+        "verified": "patvirtinta",
+        "rejected": "atmesta"
+      },
+      "noteLine": "Pastaba: {note}",
+      "footer": "Šį laišką gaunate dėl savo BaltCare paskyros nustatymų. Pacientai el. pašto pranešimus gali keisti paskyros nustatymuose."
     }
   },
   "Booking": {
@@ -448,7 +497,8 @@
       "services": "Paslaugos",
       "availability": "Prieinamumas",
       "profile": "Klinikos profilis",
-      "settings": "Nustatymai"
+      "settings": "Nustatymai",
+      "insurance": "Draudimas"
     },
     "workspace": {
       "title": "Klinikos darbo erdvė",
@@ -637,7 +687,17 @@
       "specialtySaved": "Specialybė išsaugota.",
       "cityCreated": "Miestas pridėtas.",
       "citySaved": "Miestas išsaugotas.",
-      "reviewModerated": "Atsiliepimas peržiūrėtas."
+      "reviewModerated": "Atsiliepimas peržiūrėtas.",
+      "preferencesSaved": "Pranešimų nustatymai išsaugoti.",
+      "notificationsRead": "Visi pranešimai pažymėti kaip perskaityti.",
+      "reviewSubmitted": "Ačiū. Jūsų atsiliepimas laukia moderavimo.",
+      "alreadyReviewed": "Šį vizitą jau įvertinote.",
+      "notEligible": "Galima vertinti tik įvykusius vizitus.",
+      "ratingInvalid": "Pasirinkite įvertinimą nuo 1 iki 5.",
+      "reviewLong": "Naudokite ne daugiau kaip 1000 simbolių.",
+      "insurersSaved": "Draudikai išsaugoti.",
+      "insurerCreated": "Draudikas pridėtas.",
+      "insurerSaved": "Draudikas atnaujintas."
     }
   },
   "Admin": {
@@ -651,7 +711,8 @@
       "cities": "Miestai",
       "reviews": "Atsiliepimų moderavimas",
       "audit": "Audito žurnalas",
-      "security": "Sauga"
+      "security": "Sauga",
+      "insurers": "Draudikai"
     },
     "workspace": {
       "title": "Platformos administravimas"
@@ -662,7 +723,8 @@
         "pendingDoctors": "Gydytojai, laukiantys patikrinimo",
         "pendingReviews": "Atsiliepimai moderuoti",
         "users": "Paskyros",
-        "upcomingAppointments": "Artimiausi vizitai"
+        "upcomingAppointments": "Artimiausi vizitai",
+        "failedNotifications": "Nepavykę pranešimai (24 val.)"
       },
       "shortcuts": "Eiti į"
     },
@@ -802,5 +864,82 @@
       "disableText": "Prarasite prieigą prie administravimo, kol nustatysite iš naujo.",
       "disable": "Išjungti"
     }
+  },
+  "Notifications": {
+    "title": "Pranešimai",
+    "empty": "Pranešimų dar neturite.",
+    "managePreferences": "Tvarkyti pranešimų nustatymus",
+    "unread": "Naujas",
+    "view": "Peržiūrėti vizitą",
+    "markRead": "Pažymėti viską kaip perskaitytą",
+    "items": {
+      "booking_confirmed": {
+        "title": "Vizitas patvirtintas",
+        "text": "Jūsų vizitas pas {doctor} klinikoje {clinic} užregistruotas {when}."
+      },
+      "appointment_rescheduled": {
+        "title": "Vizitas perkeltas",
+        "text": "Jūsų vizitas pas {doctor} klinikoje {clinic} dabar vyks {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "title": "Klinika atšaukė vizitą",
+        "text": "{clinic} atšaukė jūsų vizitą pas {doctor}, planuotą {when}."
+      },
+      "appointment_reminder": {
+        "title": "Vizito priminimas",
+        "text": "Jūsų vizitas pas {doctor} klinikoje {clinic} vyks {when}."
+      }
+    },
+    "preferences": {
+      "title": "Pranešimai",
+      "text": "Pasirinkite, kokius el. laiškus BaltCare jums siunčia. Paskyros laiškai, pvz., el. pašto patvirtinimas ir slaptažodžio atkūrimas, siunčiami visada. Pranešimai programoje rodomi visada.",
+      "bookingUpdates": "Siųsti el. laišką apie rezervacijų pokyčius (patvirtinimas, perkėlimas, atšaukimas)",
+      "reminders": "Siųsti el. laišką su vizitų priminimais",
+      "save": "Išsaugoti nustatymus"
+    }
+  },
+  "Reviews": {
+    "none": "Patvirtintų atsiliepimų dar nėra.",
+    "starsLabel": "{rating} iš 5 žvaigždučių",
+    "ratingLabel": "Vidutinis įvertinimas {average} iš 5, {count, plural, one {# atsiliepimas} few {# atsiliepimai} other {# atsiliepimų}}",
+    "count": "{count, plural, one {# atsiliepimas} few {# atsiliepimai} other {# atsiliepimų}}",
+    "yourReview": "Jūsų atsiliepimas",
+    "moderationNote": "Atsiliepimai skirti jūsų patirčiai rezervuojant ir aptarnaujant, o ne medicininei informacijai. Nenurodykite sveikatos duomenų. Atsiliepimai skelbiami po moderavimo.",
+    "moderation": {
+      "pending": "Laukiama moderavimo. Dar neskelbiama viešai.",
+      "approved": "Paskelbta gydytojo profilyje.",
+      "rejected": "Po moderavimo neskelbiama."
+    },
+    "form": {
+      "rating": "Įvertinimas",
+      "ratingOption": "{rating} iš 5",
+      "text": "Jūsų komentaras (neprivaloma)",
+      "hint": "Iki 1000 simbolių. Be sveikatos duomenų.",
+      "submit": "Pateikti atsiliepimą"
+    }
+  },
+  "Insurance": {
+    "declaredHeading": "Klinikos nurodyti draudikai",
+    "noneDeclared": "Ši klinika nenurodė draudikų.",
+    "disclaimer": "Nurodė klinika. Padengimas negarantuojamas. Prieš rezervuodami pasitikslinkite klinikoje ir pas savo draudiką.",
+    "pageTitle": "Draudimas",
+    "pageText": "Pasirinkite draudikus, su kuriais dirba jūsų klinika. Pacientai mato šį sąrašą su pastaba, kad padengimas negarantuojamas.",
+    "save": "Išsaugoti draudikus",
+    "adminTitle": "Draudikai",
+    "adminText": "Tvarkykite draudikų katalogą, iš kurio klinikos renkasi.",
+    "name": "Pavadinimas",
+    "slug": "Identifikatorius",
+    "country": "Šalis",
+    "active": "Aktyvus",
+    "demo": "Demonstracinis",
+    "create": "Pridėti draudiką",
+    "update": "Išsaugoti pakeitimus",
+    "empty": "Draudikų dar nėra."
+  },
+  "Map": {
+    "show": "Rodyti žemėlapį",
+    "hide": "Slėpti žemėlapį",
+    "label": "Klinikų vietų žemėlapis",
+    "unavailable": "Žemėlapio nepavyko įkelti. Naudokite klinikos puslapį arba OpenStreetMap nuorodą."
   }
 }

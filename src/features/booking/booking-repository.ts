@@ -1,4 +1,5 @@
 import { and, asc, eq, gt, inArray, lt, ne, type SQL } from "drizzle-orm";
+import type { CountryCode } from "@/lib/countries";
 import { getDatabase, type Executor } from "@/server/db/client";
 import {
   appointments,
@@ -11,6 +12,7 @@ import {
   doctors,
   patientProfiles,
   services,
+  specialties,
 } from "@/server/db/schema";
 import { minutesFromTime, type AvailabilityRuleInput, type TimeRange } from "./slots";
 import { activeStatuses, type AppointmentStatus } from "./status";
@@ -301,7 +303,17 @@ export async function listAppointmentRows(
 }
 
 export type BatchScheduleInputs = {
-  offerings: { doctorId: string; clinicId: string; durationMinutes: number; timeZone: string }[];
+  offerings: {
+    doctorId: string;
+    clinicId: string;
+    durationMinutes: number;
+    timeZone: string;
+    consultationType: "in_person" | "video";
+    priceCents: number;
+    countryCode: CountryCode;
+    citySlug: string;
+    specialtySlug: string;
+  }[];
   rules: (AvailabilityRuleInput & { doctorId: string; clinicId: string })[];
   exceptions: (TimeRange & { doctorId: string; clinicId: string })[];
   booked: (TimeRange & { doctorId: string })[];
@@ -319,9 +331,16 @@ export async function loadBatchScheduleInputs(
         clinicId: services.clinicId,
         durationMinutes: services.durationMinutes,
         timeZone: countries.timeZone,
+        consultationType: services.consultationType,
+        priceCents: services.priceCents,
+        countryCode: clinics.countryCode,
+        citySlug: cities.slug,
+        specialtySlug: specialties.slug,
       })
       .from(services)
       .innerJoin(clinics, eq(clinics.id, services.clinicId))
+      .innerJoin(cities, eq(cities.id, clinics.cityId))
+      .innerJoin(specialties, eq(specialties.id, services.specialtyId))
       .innerJoin(countries, eq(countries.code, clinics.countryCode))
       .where(and(inArray(services.doctorId, doctorIds), eq(services.isActive, true))),
     database.select().from(availabilityRules).where(inArray(availabilityRules.doctorId, doctorIds)),

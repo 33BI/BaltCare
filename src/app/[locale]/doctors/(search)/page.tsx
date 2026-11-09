@@ -4,6 +4,7 @@ import { PageContainer } from "@/components/shared/page-container";
 import { Button } from "@/components/ui/button";
 import { searchDoctors } from "@/features/doctors/doctor-search-repository";
 import { DoctorCard } from "@/features/doctors/components/doctor-card";
+import { ResultsMap } from "@/features/map/components/results-map";
 import { SearchFilters } from "@/features/search/components/search-filters";
 import { SearchPagination } from "@/features/search/components/search-pagination";
 import {
@@ -80,6 +81,7 @@ export default async function DoctorsPage({ params, searchParams }: DoctorsPageP
               {common("demoNotice")}
             </p>
           ) : null}
+          <ResultsMap doctors={result.items} />
           {result.items.length === 0 ? (
             <div className="space-y-3 rounded-card border border-line bg-surface p-6 shadow-card">
               <h3 className="text-lg font-semibold text-navy">{t("emptyTitle")}</h3>

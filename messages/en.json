@@ -133,7 +133,8 @@
     "sort": {
       "relevance": "Relevance",
       "price_asc": "Price: low to high",
-      "price_desc": "Price: high to low"
+      "price_desc": "Price: high to low",
+      "availability": "Earliest availability"
     },
     "apply": "Apply filters",
     "clear": "Clear filters",
@@ -147,7 +148,11 @@
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {total}",
-    "nextAvailable": "Next available: {when}"
+    "nextAvailable": "Next available: {when}",
+    "insurer": "Insurer",
+    "anyInsurer": "Any insurer",
+    "availableOn": "Available on",
+    "insurerNotice": "Insurer filter uses what clinics declare. Coverage is not guaranteed; confirm with the clinic and your insurer."
   },
   "Doctor": {
     "about": "About",
@@ -283,7 +288,9 @@
       "appointments": "My appointments",
       "favorites": "Favorite doctors",
       "profile": "Personal profile",
-      "settings": "Settings"
+      "settings": "Settings",
+      "notifications": "Notifications",
+      "unread": "Unread"
     },
     "overview": {
       "welcome": "Welcome, {name}",
@@ -364,6 +371,48 @@
       "greeting": "Hello {name},",
       "body": "Open this link to choose a new password:",
       "ignore": "If you did not ask for this, you can ignore this message. Your password will not change."
+    },
+    "greeting": "Hello {name},",
+    "notification": {
+      "booking_confirmed": {
+        "subject": "Your appointment is confirmed",
+        "body": "Your appointment with {doctor} at {clinic} is booked for {when}."
+      },
+      "appointment_rescheduled": {
+        "subject": "Your appointment was rescheduled",
+        "body": "Your appointment with {doctor} at {clinic} now takes place on {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "subject": "Your appointment was cancelled by the clinic",
+        "body": "The clinic {clinic} cancelled your appointment with {doctor} planned for {when}. You can book a new time at any moment."
+      },
+      "appointment_reminder": {
+        "subject": "Appointment reminder",
+        "body": "This is a reminder of your appointment with {doctor} at {clinic} on {when}."
+      },
+      "clinic_booking_received": {
+        "subject": "New booking received",
+        "body": "A new appointment with {doctor} is booked for {when}."
+      },
+      "clinic_appointment_rescheduled": {
+        "subject": "An appointment was rescheduled",
+        "body": "An appointment with {doctor} was moved to {when}."
+      },
+      "clinic_appointment_cancelled": {
+        "subject": "An appointment was cancelled",
+        "body": "An appointment with {doctor} planned for {when} was cancelled."
+      },
+      "clinic_verification_decision": {
+        "subject": "Verification status update",
+        "body": "The verification status of {name} is now: {decision}."
+      },
+      "decisions": {
+        "pending": "pending",
+        "verified": "verified",
+        "rejected": "rejected"
+      },
+      "noteLine": "Note: {note}",
+      "footer": "You receive this message because of your BaltCare account settings. Patients can change email notifications in account settings."
     }
   },
   "Booking": {
@@ -448,7 +497,8 @@
       "services": "Services",
       "availability": "Availability",
       "profile": "Clinic profile",
-      "settings": "Settings"
+      "settings": "Settings",
+      "insurance": "Insurance"
     },
     "workspace": {
       "title": "Clinic workspace",
@@ -637,7 +687,17 @@
       "specialtySaved": "Specialty saved.",
       "cityCreated": "City added.",
       "citySaved": "City saved.",
-      "reviewModerated": "Review moderated."
+      "reviewModerated": "Review moderated.",
+      "preferencesSaved": "Notification settings saved.",
+      "notificationsRead": "All notifications marked as read.",
+      "reviewSubmitted": "Thank you. Your review awaits moderation.",
+      "alreadyReviewed": "You have already reviewed this appointment.",
+      "notEligible": "Only completed appointments can be reviewed.",
+      "ratingInvalid": "Choose a rating from 1 to 5.",
+      "reviewLong": "Use at most 1000 characters.",
+      "insurersSaved": "Insurers saved.",
+      "insurerCreated": "Insurer added.",
+      "insurerSaved": "Insurer updated."
     }
   },
   "Admin": {
@@ -651,7 +711,8 @@
       "cities": "Cities",
       "reviews": "Review moderation",
       "audit": "Audit log",
-      "security": "Security"
+      "security": "Security",
+      "insurers": "Insurers"
     },
     "workspace": {
       "title": "Platform administration"
@@ -662,7 +723,8 @@
         "pendingDoctors": "Doctors awaiting review",
         "pendingReviews": "Reviews to moderate",
         "users": "Accounts",
-        "upcomingAppointments": "Upcoming appointments"
+        "upcomingAppointments": "Upcoming appointments",
+        "failedNotifications": "Failed notifications (24 h)"
       },
       "shortcuts": "Go to"
     },
@@ -802,5 +864,82 @@
       "disableText": "You will lose access to the administration area until you set it up again.",
       "disable": "Turn off"
     }
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "empty": "You have no notifications yet.",
+    "managePreferences": "Manage notification settings",
+    "unread": "New",
+    "view": "View appointment",
+    "markRead": "Mark all as read",
+    "items": {
+      "booking_confirmed": {
+        "title": "Appointment confirmed",
+        "text": "Your appointment with {doctor} at {clinic} is booked for {when}."
+      },
+      "appointment_rescheduled": {
+        "title": "Appointment rescheduled",
+        "text": "Your appointment with {doctor} at {clinic} now takes place on {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "title": "Appointment cancelled by the clinic",
+        "text": "{clinic} cancelled your appointment with {doctor} planned for {when}."
+      },
+      "appointment_reminder": {
+        "title": "Appointment reminder",
+        "text": "Your appointment with {doctor} at {clinic} is on {when}."
+      }
+    },
+    "preferences": {
+      "title": "Notifications",
+      "text": "Choose which emails BaltCare sends you. Account emails such as email confirmation and password reset are always sent. In-app notifications are always shown.",
+      "bookingUpdates": "Email me about booking changes (confirmation, rescheduling, cancellation)",
+      "reminders": "Email me appointment reminders",
+      "save": "Save settings"
+    }
+  },
+  "Reviews": {
+    "none": "No verified reviews yet.",
+    "starsLabel": "{rating} out of 5 stars",
+    "ratingLabel": "Average rating {average} out of 5 from {count, plural, one {# review} other {# reviews}}",
+    "count": "{count, plural, one {# review} other {# reviews}}",
+    "yourReview": "Your review",
+    "moderationNote": "Reviews are about your experience of the booking and service, not medical details. Please do not include health information. Reviews are published after moderation.",
+    "moderation": {
+      "pending": "Awaiting moderation. It is not public yet.",
+      "approved": "Published on the doctor's profile.",
+      "rejected": "Not published after moderation."
+    },
+    "form": {
+      "rating": "Rating",
+      "ratingOption": "{rating} out of 5",
+      "text": "Your comment (optional)",
+      "hint": "Up to 1000 characters. No health information.",
+      "submit": "Submit review"
+    }
+  },
+  "Insurance": {
+    "declaredHeading": "Insurers declared by the clinic",
+    "noneDeclared": "This clinic has not declared any insurers.",
+    "disclaimer": "Declared by the clinic. Coverage is not guaranteed. Please confirm with the clinic and your insurer before booking.",
+    "pageTitle": "Insurance",
+    "pageText": "Select the insurers your clinic works with. Patients see this list with a notice that coverage is not guaranteed.",
+    "save": "Save insurers",
+    "adminTitle": "Insurers",
+    "adminText": "Manage the insurer catalogue clinics can choose from.",
+    "name": "Name",
+    "slug": "Identifier",
+    "country": "Country",
+    "active": "Active",
+    "demo": "Demo",
+    "create": "Add insurer",
+    "update": "Save changes",
+    "empty": "No insurers yet."
+  },
+  "Map": {
+    "show": "Show map",
+    "hide": "Hide map",
+    "label": "Map of clinic locations",
+    "unavailable": "The map could not be loaded. Use the clinic page or the OpenStreetMap link instead."
   }
 }

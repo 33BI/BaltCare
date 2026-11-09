@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { getLocale } from "next-intl/server";
 import { localToUtc, parseLocalDateTime } from "@/features/booking/time-zone";
 import { getCurrentUser, type CurrentUser } from "@/server/auth/session";
+import { notifyAppointmentCancelled } from "@/features/notifications/appointment-notifications";
 import { failure, success, type ActionState } from "@/lib/form-state";
 import { findClinicAccess, type ClinicAccess } from "./access";
 import { changeAppointmentStatus } from "./appointments-service";
@@ -309,6 +311,9 @@ export async function changeAppointmentStatusAction(
       too_early: "tooEarly",
     } as const;
     return failure(codes[result.reason]);
+  }
+  if (parsed.data.status === "cancelled") {
+    after(() => notifyAppointmentCancelled(parsed.data.appointmentId, "clinic"));
   }
   refresh();
   return success("statusChanged");

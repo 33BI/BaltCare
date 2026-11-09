@@ -1,9 +1,15 @@
 "use server";
 
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { getCurrentUser, redirectToLogin } from "@/server/auth/session";
+import {
+  notifyAppointmentCancelled,
+  notifyAppointmentRescheduled,
+  notifyBookingConfirmed,
+} from "@/features/notifications/appointment-notifications";
 import { bookAppointment, cancelAppointment, rescheduleAppointment } from "./booking-service";
 import type { ChangeError } from "./params";
 
@@ -42,7 +48,11 @@ export async function bookAppointmentAction(
     return { error: result.reason };
   }
   const locale = await getLocale();
-  redirect(`/${locale}/account/appointments/${result.value.appointmentId}?notice=booked`);
+  const { appointmentId, replayed } = result.value;
+  if (!replayed) {
+    after(() => notifyBookingConfirmed(appointmentId));
+  }
+  redirect(`/${locale}/account/appointments/${appointmentId}?notice=booked`);
 }
 
 export async function cancelAppointmentAction(formData: FormData): Promise<void> {
@@ -61,6 +71,9 @@ export async function cancelAppointmentAction(formData: FormData): Promise<void>
     appointmentId: input.data.appointmentId,
   });
   const target = `/${locale}/account/appointments/${input.data.appointmentId}`;
+  if (result.ok) {
+    after(() => notifyAppointmentCancelled(input.data.appointmentId, "patient"));
+  }
   redirect(result.ok ? `${target}?notice=cancelled` : `${target}?error=${result.reason}`);
 }
 
@@ -81,6 +94,9 @@ export async function rescheduleAppointmentAction(formData: FormData): Promise<v
     startsAt: new Date(input.data.startsAt),
   });
   const detail = `/${locale}/account/appointments/${input.data.appointmentId}`;
+  if (result.ok) {
+    after(() => notifyAppointmentRescheduled(input.data.appointmentId));
+  }
   redirect(
     result.ok ? `${detail}?notice=rescheduled` : `${detail}/reschedule?error=${result.reason}`,
   );

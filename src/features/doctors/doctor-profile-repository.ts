@@ -1,6 +1,7 @@
 import { and, asc, eq } from "drizzle-orm";
 import type { Locale } from "@/i18n/routing";
 import { doctorLanguageCodes, type DoctorLanguageCode } from "@/features/search/search-criteria";
+import { getClinicInsurerNames } from "@/features/insurance/insurance-repository";
 import { getDatabase } from "@/server/db/client";
 import {
   cities,
@@ -42,6 +43,7 @@ export async function getDoctorProfile(
         durationMinutes: services.durationMinutes,
         priceCents: services.priceCents,
         consultationType: services.consultationType,
+        clinicId: clinics.id,
         clinicSlug: clinics.slug,
         clinicName: clinics.displayName,
         address: clinics.address,
@@ -63,6 +65,7 @@ export async function getDoctorProfile(
       cityName: row.cityName,
       countryCode: row.countryCode,
       address: row.address,
+      insurers: [],
       services: [],
     };
     clinic.services.push({
@@ -75,7 +78,16 @@ export async function getDoctorProfile(
     clinicsBySlug.set(row.clinicSlug, clinic);
   }
 
+  const insurerNames = await getClinicInsurerNames([
+    ...new Set(serviceRows.map((row) => row.clinicId)),
+  ]);
+  const clinicIdBySlug = new Map(serviceRows.map((row) => [row.clinicSlug, row.clinicId]));
+  for (const clinic of clinicsBySlug.values()) {
+    clinic.insurers = insurerNames.get(clinicIdBySlug.get(clinic.slug) ?? "") ?? [];
+  }
+
   return {
+    id: doctor.id,
     slug: doctor.slug,
     displayName: doctor.displayName,
     professionalTitle: doctor.professionalTitle,

@@ -13,6 +13,7 @@ import {
   doctorLanguages,
   doctors,
   doctorSpecialties,
+  insurers,
   cities as cityTable,
   patientProfiles,
   reviews,
@@ -173,6 +174,7 @@ export async function removeFixtures(): Promise<void> {
   await database.delete(user).where(like(user.id, `${fixtureUserPrefix}%`));
   await database.delete(doctors).where(like(doctors.slug, `${fixtureDoctorPrefix}%`));
   await database.delete(clinics).where(like(clinics.slug, `${fixtureClinicPrefix}%`));
+  await database.delete(insurers).where(like(insurers.slug, `${fixtureInsurerPrefix}%`));
 }
 
 export async function grantClinicAdminByEmail(email: string, clinicId: string): Promise<void> {
@@ -267,4 +269,75 @@ export async function removeCatalogFixtures(): Promise<void> {
   const database = getDatabase();
   await database.delete(specialties).where(like(specialties.slug, "e2e-%"));
   await database.delete(cityTable).where(like(cityTable.slug, "e2e-%"));
+}
+
+export async function insertAppointmentAt(
+  doctor: BookableDoctor,
+  startsAt: Date,
+  status: "pending" | "confirmed" | "completed",
+): Promise<{ appointmentId: string; userId: string }> {
+  const patient = await createPatient();
+  const [row] = await getDatabase()
+    .insert(appointments)
+    .values({
+      patientId: patient.patientId,
+      doctorId: doctor.doctorId,
+      clinicId: doctor.clinicId,
+      serviceId: doctor.serviceId,
+      startsAt,
+      endsAt: new Date(startsAt.getTime() + 30 * 60_000),
+      status,
+      consultationType: "in_person",
+      priceCents: 4000,
+      idempotencyKey: randomUUID(),
+    })
+    .returning();
+  return { appointmentId: row?.id ?? "", userId: patient.userId };
+}
+
+export const fixtureInsurerPrefix = "it-insurer-";
+
+export async function createInsurerFixture(): Promise<{ id: string; slug: string }> {
+  const slug = `${fixtureInsurerPrefix}${randomUUID().slice(0, 8)}`;
+  const [row] = await getDatabase()
+    .insert(insurers)
+    .values({ slug, name: `Integration insurer ${slug}`, isDemo: true })
+    .returning();
+  return { id: row?.id ?? "", slug };
+}
+
+export async function insertAppointmentForEmail(
+  doctor: BookableDoctor,
+  email: string,
+  startsAt: Date,
+  status: "pending" | "confirmed" | "completed",
+): Promise<string> {
+  const database = getDatabase();
+  const [account] = await database.select().from(user).where(eq(user.email, email));
+  if (!account) {
+    throw new Error("Account not found");
+  }
+  const [profile] = await database
+    .select()
+    .from(patientProfiles)
+    .where(eq(patientProfiles.userId, account.id));
+  if (!profile) {
+    throw new Error("Patient profile not found");
+  }
+  const [row] = await database
+    .insert(appointments)
+    .values({
+      patientId: profile.id,
+      doctorId: doctor.doctorId,
+      clinicId: doctor.clinicId,
+      serviceId: doctor.serviceId,
+      startsAt,
+      endsAt: new Date(startsAt.getTime() + 30 * 60_000),
+      status,
+      consultationType: "in_person",
+      priceCents: 4000,
+      idempotencyKey: randomUUID(),
+    })
+    .returning();
+  return row?.id ?? "";
 }

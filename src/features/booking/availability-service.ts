@@ -7,7 +7,7 @@ import {
 } from "./booking-repository";
 import { bookingPolicy } from "./policy";
 import { generateSlots, type Slot } from "./slots";
-import { formatDateKey, localDateOf } from "./time-zone";
+import { formatDateKey, localDateOf, parseDateKey } from "./time-zone";
 import type { NextAvailability, ServiceContext } from "./types";
 
 const dayInMilliseconds = 86_400_000;
@@ -79,21 +79,41 @@ export async function isSlotBookable(
   return slots.some((slot) => slot.startsAt.getTime() === startsAt.getTime());
 }
 
-export async function getNextAvailabilityByDoctor(
+export type BatchOffering = Awaited<
+  ReturnType<typeof loadBatchScheduleInputs>
+>["offerings"][number];
+
+type EarliestSlotOptions = {
+  now?: Date;
+  dateKey?: string | undefined;
+  dayCount?: number;
+  accepts?: (offering: BatchOffering) => boolean;
+};
+
+export async function getEarliestSlots(
   doctorIds: string[],
-  now: Date = new Date(),
+  options: EarliestSlotOptions = {},
 ): Promise<Map<string, NextAvailability>> {
+  const now = options.now ?? new Date();
+  const dayCount = options.dayCount ?? (options.dateKey ? 1 : bookingPolicy.nextAvailabilityDays);
   const result = new Map<string, NextAvailability>();
   if (doctorIds.length === 0) {
+    return result;
+  }
+  const requestedDate = options.dateKey ? parseDateKey(options.dateKey) : null;
+  if (options.dateKey && !requestedDate) {
     return result;
   }
 
   const inputs = await loadBatchScheduleInputs(doctorIds, {
     start: new Date(now.getTime() - dayInMilliseconds),
-    end: new Date(now.getTime() + (bookingPolicy.nextAvailabilityDays + 2) * dayInMilliseconds),
+    end: new Date(now.getTime() + (bookingPolicy.maxAdvanceDays + 3) * dayInMilliseconds),
   });
 
   for (const offering of inputs.offerings) {
+    if (options.accepts && !options.accepts(offering)) {
+      continue;
+    }
     const slots = generateSlots({
       rules: inputs.rules.filter(
         (rule) => rule.doctorId === offering.doctorId && rule.clinicId === offering.clinicId,
@@ -105,8 +125,8 @@ export async function getNextAvailabilityByDoctor(
       booked: inputs.booked.filter((booking) => booking.doctorId === offering.doctorId),
       durationMinutes: offering.durationMinutes,
       timeZone: offering.timeZone,
-      fromDate: localDateOf(now, offering.timeZone),
-      dayCount: bookingPolicy.nextAvailabilityDays,
+      fromDate: requestedDate ?? localDateOf(now, offering.timeZone),
+      dayCount,
       now,
     });
     const first = slots[0];
@@ -117,6 +137,13 @@ export async function getNextAvailabilityByDoctor(
   }
 
   return result;
+}
+
+export function getNextAvailabilityByDoctor(
+  doctorIds: string[],
+  now: Date = new Date(),
+): Promise<Map<string, NextAvailability>> {
+  return getEarliestSlots(doctorIds, { now });
 }
 
 export async function previewBooking(

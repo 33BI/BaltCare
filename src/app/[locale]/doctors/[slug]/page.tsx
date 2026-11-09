@@ -12,6 +12,10 @@ import { getFavoriteContext } from "@/features/patients/favorite-context";
 import { FavoriteButton } from "@/features/patients/components/favorite-button";
 import { BookingPanel } from "@/features/booking/components/booking-panel";
 import { first, parseDateParam, parseUuid } from "@/features/booking/params";
+import { InsurerNotice } from "@/features/insurance/components/insurer-notice";
+import { RatingBadge } from "@/features/reviews/components/rating-summary";
+import { ReviewList } from "@/features/reviews/components/review-list";
+import { getRatingSummaries, listApprovedReviews } from "@/features/reviews/review-repository";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
 
@@ -50,6 +54,11 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
   if (!profile) {
     notFound();
   }
+  const [reviews, ratings] = await Promise.all([
+    listApprovedReviews(profile.id),
+    getRatingSummaries([profile.id]),
+  ]);
+  const rating = ratings.get(profile.id) ?? null;
 
   return (
     <PageContainer className="space-y-8 py-8 lg:py-12">
@@ -137,15 +146,19 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
                   {clinic.address}
                 </p>
                 <ServiceList services={clinic.services} />
+                <div className="pt-3">
+                  <InsurerNotice names={clinic.insurers} />
+                </div>
               </article>
             ))}
           </section>
 
-          <section aria-labelledby="reviews-heading" className="space-y-2">
+          <section aria-labelledby="reviews-heading" className="space-y-3">
             <h2 id="reviews-heading" className="text-xl font-semibold text-navy">
               {t("reviews")}
             </h2>
-            <p className="text-ink-muted">{t("noReviews")}</p>
+            {rating ? <RatingBadge rating={rating} /> : null}
+            <ReviewList reviews={reviews} />
           </section>
         </div>
 

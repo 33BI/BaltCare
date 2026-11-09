@@ -55,6 +55,15 @@ Reference: OWASP ASVS 5. Nothing here is a claim of legal or GDPR compliance; se
 
 The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appointment context can still reveal health information, so notification subjects and logs must not contain it. Development uses fictional data only.
 
+## Phase 7 controls
+
+- The reminder endpoint is disabled (404) without `CRON_SECRET`, compares the bearer token in constant time and returns no body on failure.
+- Notification email subjects and bodies contain no health information; delivery failures record only the error class, never addresses or message text.
+- Reviews: only the owner of a completed appointment can submit (row-locked, unique per appointment); output is escaped; the public name is abbreviated; nothing is public before moderation.
+- Insurer and notification-setting changes are validated with Zod and authorized server side (clinic membership or platform administrator with two-factor); declarations are audited.
+- The map requests tiles only after the visitor opens it, from the operator-chosen style URL; no third-party request happens without it.
+- The payment provider is disabled; no card data is accepted or stored.
+
 ## Checklist for upcoming phases
 
 - Content-Security-Policy with nonces (moved to Phase 8; requires dynamic rendering of every page, which public pages now mostly have).
@@ -67,7 +76,10 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 
 - Two-factor is enforced for platform administrators only; clinic administrators still use email and password, and the administration gate does not re-verify the second factor per session (see ROADMAP).
 - Clinic administrators can see patient names and phone numbers for their appointments; the legal basis and retention for this need privacy review.
-- Email failures are not recorded or retried (see DECISIONS.md).
+- Email failures are recorded and counted but not retried automatically; a patient may miss a reminder if SMTP is down.
+- Email bodies include doctor, clinic and time, which can indirectly suggest health context; recipients' mailboxes are outside our control.
+- Tile requests expose visitor IP addresses to the chosen map provider; choose one under a suitable data processing agreement.
+- Map markers can overlap for nearby clinics (WCAG target size); the results list is the accessible equivalent.
 - Consent, terms and privacy notice pages do not exist; they need legal review.
 - The session cookie is only Secure when the configured base URL is https; production must use https.
 - Content-Security-Policy is not set yet.

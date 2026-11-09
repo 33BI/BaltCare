@@ -28,6 +28,7 @@ test.describe("access control", () => {
     "/en/account/favorites",
     "/en/account/profile",
     "/en/account/settings",
+    "/en/account/notifications",
   ]) {
     test(`redirects anonymous visitors from ${path} to sign in`, async ({ page }) => {
       await page.goto(path);

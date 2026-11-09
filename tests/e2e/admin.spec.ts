@@ -47,6 +47,7 @@ const sections = [
   "/users",
   "/specialties",
   "/cities",
+  "/insurers",
   "/reviews",
   "/audit",
   "/security",
@@ -83,6 +84,7 @@ test.describe("access control and two-factor", () => {
       "/users",
       "/specialties",
       "/cities",
+      "/insurers",
       "/reviews",
       "/audit",
     ]) {
@@ -318,6 +320,40 @@ test.describe("catalog", () => {
         .getByLabel("Specialty", { exact: true })
         .locator("option", { hasText: `Allergist ${suffix}` }),
     ).toHaveCount(1);
+  });
+
+  test("manages the insurer catalogue and audits changes", async ({ page }) => {
+    await platformAdmin(page, "admin-insurers");
+    await openWhenHydrated(page, "/en/admin/insurers");
+    const form = page.locator('section[aria-labelledby="add-insurer-heading"]');
+    const slug = `it-insurer-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const name = `E2E Insurer ${slug.slice(-6)}`;
+
+    await form.getByLabel(/Identifier/).fill("Not Valid!");
+    await form.getByLabel(/Name/).fill(name);
+    await form.getByRole("button", { name: "Add insurer" }).click();
+    await expect(
+      form.getByText("Use 2 to 50 lowercase letters, digits and single hyphens."),
+    ).toBeVisible();
+
+    await form.getByLabel(/Identifier/).fill(slug);
+    await form.getByRole("button", { name: "Add insurer" }).click();
+    await expect(form.getByText("Insurer added.")).toBeVisible();
+
+    const card = page.locator("article", { hasText: slug });
+    await expect(card).toBeVisible();
+    await card.getByLabel(/Name/).fill(`${name} Updated`);
+    await card.getByLabel("Active").uncheck();
+    await card.getByRole("button", { name: "Save changes" }).click();
+    await expect(card.getByText("Insurer updated.")).toBeVisible();
+
+    await page.goto("/en/doctors");
+    await expect(
+      page.getByLabel("Insurer").locator("option", { hasText: `${name} Updated` }),
+    ).toHaveCount(0);
+
+    await page.goto("/en/admin/audit?action=insurer.created");
+    await expect(page.getByRole("article").first()).toContainText("insurer.created");
   });
 
   test("adds a city that appears in the public filters", async ({ page }) => {

@@ -55,6 +55,23 @@ export const specialtyCreateSchema = z.object({ slug, ...names, sortOrder });
 
 export const specialtyUpdateSchema = z.object({ id: uuid, ...names, sortOrder });
 
+const optionalCountry = z
+  .union([z.literal(""), z.enum(countryCodes)], { error: "selectionInvalid" })
+  .transform((value) => (value === "" ? null : value));
+
+export const insurerCreateSchema = z.object({
+  slug,
+  name: text(2, 100, "nameLength"),
+  countryCode: optionalCountry,
+});
+
+export const insurerUpdateSchema = z.object({
+  id: uuid,
+  name: text(2, 100, "nameLength"),
+  countryCode: optionalCountry,
+  isActive: z.preprocess((value) => value === "on", z.boolean()),
+});
+
 export const cityCreateSchema = z.object({
   countryCode: z.enum(countryCodes, { error: "selectionInvalid" }),
   slug,

@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 6 (Administration) complete.** Platform administrators (with mandatory two-factor authentication) approve and reject clinics and doctors, manage users and clinic administrators, specialties and cities, moderate reviews and inspect an audit log. Reviews cannot be submitted by patients yet. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 7 (Product enhancements) complete.** On top of discovery, accounts, booking, clinic workspace and administration, BaltCare now has in-app and email notifications with settings and appointment reminders, patient reviews with moderation, insurer declarations with an insurance filter, search by date and earliest availability, an optional map, and a payment architecture that is prepared but deliberately not connected to any provider. See [ROADMAP.md](ROADMAP.md).
 
 ## Requirements
 
@@ -43,6 +43,21 @@ pnpm admin:grant <email>
 
 promotes a registered, email-verified account to platform administrator (and writes an audit entry). The administrator must then open `/admin`, which redirects to `/admin/security` until two-factor authentication is enabled with an authenticator app. After that every sign in asks for a code. Clinic administrators can be added and removed in the administration area (Users) or with `pnpm clinic:grant`.
 
+## Reminders and scheduled jobs
+
+Appointment reminders are sent for confirmed appointments that start 20 to 28 hours from now. Each reminder is recorded with a unique key, so running the job more often than needed never sends a second one. Run it about once an hour with either:
+
+```bash
+pnpm jobs:reminders
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" https://your-host/api/jobs/reminders
+```
+
+The HTTP route answers 404 when `CRON_SECRET` is not set and 401 for a wrong secret. Nothing schedules the job by itself; choose a scheduler when deploying (Phase 8).
+
+## Map
+
+The map uses MapLibre GL and is only offered when `MAP_STYLE_URL` is set. BaltCare does not ship a tile provider: choose one whose terms and pricing fit your use (the public OpenStreetMap tile servers do not permit production traffic) and put its style URL in the variable. Without it, clinic pages keep the OpenStreetMap link and search shows no map toggle. The map library loads only after a visitor presses Show map.
+
 ## Environment
 
 | Variable                  | Purpose                                                           |
@@ -53,6 +68,8 @@ promotes a registered, email-verified account to platform administrator (and wri
 | `SMTP_URL`                | SMTP connection, for example `smtp://127.0.0.1:1025` for Mailpit  |
 | `EMAIL_FROM`              | Sender address                                                    |
 | `AUTH_RATE_LIMIT_ENABLED` | `true` by default; E2E runs disable it                            |
+| `CRON_SECRET`             | Optional, at least 24 characters; enables the reminder job route  |
+| `MAP_STYLE_URL`           | Optional MapLibre style URL; the map is hidden when unset         |
 
 Variables are validated with Zod in `src/lib/env.ts`. Never commit `.env.local`.
 
@@ -77,6 +94,7 @@ Variables are validated with Zod in `src/lib/env.ts`. Never commit `.env.local`.
 | `pnpm test`                         | Vitest unit and integration      |
 | `pnpm test:e2e`                     | Playwright (needs a prior build) |
 | `pnpm db:up` / `pnpm db:down`       | Start or stop local PostgreSQL   |
+| `pnpm jobs:reminders`               | Send due appointment reminders   |
 
 Integration tests need PostgreSQL and Mailpit running and the database migrated. E2E tests run against `next start` on port 3100, so run `pnpm build` first and `pnpm exec playwright install chromium` once.
 

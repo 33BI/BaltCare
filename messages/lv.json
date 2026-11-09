@@ -133,7 +133,8 @@
     "sort": {
       "relevance": "Atbilstības",
       "price_asc": "Cena: no zemākās",
-      "price_desc": "Cena: no augstākās"
+      "price_desc": "Cena: no augstākās",
+      "availability": "Agrākais pieejamais laiks"
     },
     "apply": "Lietot filtrus",
     "clear": "Notīrīt filtrus",
@@ -147,7 +148,11 @@
     "previous": "Iepriekšējā",
     "next": "Nākamā",
     "pageOf": "{page}. lapa no {total}",
-    "nextAvailable": "Tuvākais brīvais laiks: {when}"
+    "nextAvailable": "Tuvākais brīvais laiks: {when}",
+    "insurer": "Apdrošinātājs",
+    "anyInsurer": "Jebkurš apdrošinātājs",
+    "availableOn": "Pieejams datumā",
+    "insurerNotice": "Apdrošinātāju filtrs balstās uz klīniku norādīto. Segšana nav garantēta; pārbaudiet klīnikā un pie apdrošinātāja."
   },
   "Doctor": {
     "about": "Par ārstu",
@@ -283,7 +288,9 @@
       "appointments": "Manas vizītes",
       "favorites": "Izlases ārsti",
       "profile": "Personīgais profils",
-      "settings": "Iestatījumi"
+      "settings": "Iestatījumi",
+      "notifications": "Paziņojumi",
+      "unread": "Nelasīti"
     },
     "overview": {
       "welcome": "Sveiki, {name}",
@@ -364,6 +371,48 @@
       "greeting": "Sveiki, {name}!",
       "body": "Atveriet šo saiti, lai izvēlētos jaunu paroli:",
       "ignore": "Ja jūs to nepieprasījāt, varat ignorēt šo ziņojumu. Parole netiks mainīta."
+    },
+    "greeting": "Sveicināti, {name}!",
+    "notification": {
+      "booking_confirmed": {
+        "subject": "Jūsu vizīte ir apstiprināta",
+        "body": "Jūsu vizīte pie {doctor} klīnikā {clinic} ir pieteikta uz {when}."
+      },
+      "appointment_rescheduled": {
+        "subject": "Jūsu vizīte ir pārcelta",
+        "body": "Jūsu vizīte pie {doctor} klīnikā {clinic} tagad notiks {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "subject": "Klīnika atcēla jūsu vizīti",
+        "body": "Klīnika {clinic} atcēla jūsu vizīti pie {doctor}, kas bija plānota {when}. Jebkurā brīdī varat pieteikt jaunu laiku."
+      },
+      "appointment_reminder": {
+        "subject": "Atgādinājums par vizīti",
+        "body": "Atgādinām par jūsu vizīti pie {doctor} klīnikā {clinic} {when}."
+      },
+      "clinic_booking_received": {
+        "subject": "Saņemts jauns pieteikums",
+        "body": "Pieteikta jauna vizīte pie {doctor} uz {when}."
+      },
+      "clinic_appointment_rescheduled": {
+        "subject": "Vizīte ir pārcelta",
+        "body": "Vizīte pie {doctor} pārcelta uz {when}."
+      },
+      "clinic_appointment_cancelled": {
+        "subject": "Vizīte ir atcelta",
+        "body": "Vizīte pie {doctor}, kas bija plānota {when}, ir atcelta."
+      },
+      "clinic_verification_decision": {
+        "subject": "Verifikācijas statusa atjauninājums",
+        "body": "{name} verifikācijas statuss tagad ir: {decision}."
+      },
+      "decisions": {
+        "pending": "gaida izskatīšanu",
+        "verified": "verificēts",
+        "rejected": "noraidīts"
+      },
+      "noteLine": "Piezīme: {note}",
+      "footer": "Šo ziņojumu saņemat jūsu BaltCare konta iestatījumu dēļ. Pacienti e-pasta paziņojumus var mainīt konta iestatījumos."
     }
   },
   "Booking": {
@@ -448,7 +497,8 @@
       "services": "Pakalpojumi",
       "availability": "Pieejamība",
       "profile": "Klīnikas profils",
-      "settings": "Iestatījumi"
+      "settings": "Iestatījumi",
+      "insurance": "Apdrošināšana"
     },
     "workspace": {
       "title": "Klīnikas darba vide",
@@ -637,7 +687,17 @@
       "specialtySaved": "Specialitāte saglabāta.",
       "cityCreated": "Pilsēta pievienota.",
       "citySaved": "Pilsēta saglabāta.",
-      "reviewModerated": "Atsauksme izskatīta."
+      "reviewModerated": "Atsauksme izskatīta.",
+      "preferencesSaved": "Paziņojumu iestatījumi saglabāti.",
+      "notificationsRead": "Visi paziņojumi atzīmēti kā lasīti.",
+      "reviewSubmitted": "Paldies. Jūsu atsauksme gaida moderāciju.",
+      "alreadyReviewed": "Jūs jau esat novērtējis šo vizīti.",
+      "notEligible": "Novērtēt var tikai pabeigtas vizītes.",
+      "ratingInvalid": "Izvēlieties vērtējumu no 1 līdz 5.",
+      "reviewLong": "Izmantojiet ne vairāk kā 1000 rakstzīmes.",
+      "insurersSaved": "Apdrošinātāji saglabāti.",
+      "insurerCreated": "Apdrošinātājs pievienots.",
+      "insurerSaved": "Apdrošinātājs atjaunināts."
     }
   },
   "Admin": {
@@ -651,7 +711,8 @@
       "cities": "Pilsētas",
       "reviews": "Atsauksmju moderēšana",
       "audit": "Audita žurnāls",
-      "security": "Drošība"
+      "security": "Drošība",
+      "insurers": "Apdrošinātāji"
     },
     "workspace": {
       "title": "Platformas administrēšana"
@@ -662,7 +723,8 @@
         "pendingDoctors": "Ārsti, kas gaida pārbaudi",
         "pendingReviews": "Moderējamās atsauksmes",
         "users": "Konti",
-        "upcomingAppointments": "Gaidāmās vizītes"
+        "upcomingAppointments": "Gaidāmās vizītes",
+        "failedNotifications": "Neizdevušies paziņojumi (24 h)"
       },
       "shortcuts": "Doties uz"
     },
@@ -802,5 +864,82 @@
       "disableText": "Zaudēsiet piekļuvi administrēšanai, līdz to iestatīsiet no jauna.",
       "disable": "Izslēgt"
     }
+  },
+  "Notifications": {
+    "title": "Paziņojumi",
+    "empty": "Jums vēl nav paziņojumu.",
+    "managePreferences": "Pārvaldīt paziņojumu iestatījumus",
+    "unread": "Jauns",
+    "view": "Skatīt vizīti",
+    "markRead": "Atzīmēt visus kā lasītus",
+    "items": {
+      "booking_confirmed": {
+        "title": "Vizīte apstiprināta",
+        "text": "Jūsu vizīte pie {doctor} klīnikā {clinic} ir pieteikta uz {when}."
+      },
+      "appointment_rescheduled": {
+        "title": "Vizīte pārcelta",
+        "text": "Jūsu vizīte pie {doctor} klīnikā {clinic} tagad notiks {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "title": "Klīnika atcēla vizīti",
+        "text": "{clinic} atcēla jūsu vizīti pie {doctor}, kas bija plānota {when}."
+      },
+      "appointment_reminder": {
+        "title": "Atgādinājums par vizīti",
+        "text": "Jūsu vizīte pie {doctor} klīnikā {clinic} notiks {when}."
+      }
+    },
+    "preferences": {
+      "title": "Paziņojumi",
+      "text": "Izvēlieties, kādus e-pastus BaltCare jums sūta. Konta e-pasti, piemēram, e-pasta apstiprināšana un paroles atiestatīšana, tiek sūtīti vienmēr. Paziņojumi lietotnē tiek rādīti vienmēr.",
+      "bookingUpdates": "Sūtīt e-pastu par pieteikumu izmaiņām (apstiprinājums, pārcelšana, atcelšana)",
+      "reminders": "Sūtīt e-pastu ar atgādinājumiem par vizītēm",
+      "save": "Saglabāt iestatījumus"
+    }
+  },
+  "Reviews": {
+    "none": "Verificētu atsauksmju vēl nav.",
+    "starsLabel": "{rating} no 5 zvaigznēm",
+    "ratingLabel": "Vidējais vērtējums {average} no 5, {count, plural, one {# atsauksme} other {# atsauksmes}}",
+    "count": "{count, plural, one {# atsauksme} other {# atsauksmes}}",
+    "yourReview": "Jūsu atsauksme",
+    "moderationNote": "Atsauksmēm jāattiecas uz pieteikšanās un apkalpošanas pieredzi, nevis uz medicīnisku informāciju. Lūdzu, nenorādiet veselības datus. Atsauksmes tiek publicētas pēc moderācijas.",
+    "moderation": {
+      "pending": "Gaida moderāciju. Vēl nav publiska.",
+      "approved": "Publicēta ārsta profilā.",
+      "rejected": "Pēc moderācijas nav publicēta."
+    },
+    "form": {
+      "rating": "Vērtējums",
+      "ratingOption": "{rating} no 5",
+      "text": "Jūsu komentārs (neobligāti)",
+      "hint": "Līdz 1000 rakstzīmēm. Bez veselības datiem.",
+      "submit": "Iesniegt atsauksmi"
+    }
+  },
+  "Insurance": {
+    "declaredHeading": "Klīnikas norādītie apdrošinātāji",
+    "noneDeclared": "Šī klīnika nav norādījusi apdrošinātājus.",
+    "disclaimer": "Norādījusi klīnika. Segšana nav garantēta. Pirms pieteikšanās lūdzu pārbaudiet to klīnikā un pie sava apdrošinātāja.",
+    "pageTitle": "Apdrošināšana",
+    "pageText": "Izvēlieties apdrošinātājus, ar kuriem klīnika sadarbojas. Pacienti redz šo sarakstu ar norādi, ka segšana nav garantēta.",
+    "save": "Saglabāt apdrošinātājus",
+    "adminTitle": "Apdrošinātāji",
+    "adminText": "Pārvaldiet apdrošinātāju katalogu, no kura klīnikas izvēlas.",
+    "name": "Nosaukums",
+    "slug": "Identifikators",
+    "country": "Valsts",
+    "active": "Aktīvs",
+    "demo": "Demo",
+    "create": "Pievienot apdrošinātāju",
+    "update": "Saglabāt izmaiņas",
+    "empty": "Apdrošinātāju vēl nav."
+  },
+  "Map": {
+    "show": "Rādīt karti",
+    "hide": "Slēpt karti",
+    "label": "Klīniku atrašanās vietu karte",
+    "unavailable": "Karti neizdevās ielādēt. Izmantojiet klīnikas lapu vai OpenStreetMap saiti."
   }
 }

@@ -15,19 +15,23 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
-      testIgnore: /(clinic|admin).spec.ts/,
+      testIgnore: /(clinic|admin|engagement).spec.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
-    { name: "mobile", testIgnore: /(clinic|admin).spec.ts/, use: { ...devices["Pixel 7"] } },
+    {
+      name: "mobile",
+      testIgnore: /(clinic|admin|engagement).spec.ts/,
+      use: { ...devices["Pixel 7"] },
+    },
     {
       name: "clinic-desktop",
-      testMatch: /(clinic|admin).spec.ts/,
+      testMatch: /(clinic|admin|engagement).spec.ts/,
       dependencies: ["desktop", "mobile"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "clinic-mobile",
-      testMatch: /(clinic|admin).spec.ts/,
+      testMatch: /(clinic|admin|engagement).spec.ts/,
       dependencies: ["desktop", "mobile"],
       use: { ...devices["Pixel 7"] },
     },
@@ -40,6 +44,7 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_APP_URL: baseURL,
       AUTH_RATE_LIMIT_ENABLED: "false",
+      MAP_STYLE_URL: "https://maps.example.test/style.json",
     },
   },
 });

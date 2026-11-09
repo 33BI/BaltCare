@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { parseDateKey } from "@/features/booking/time-zone";
 import { countryCodes } from "@/lib/countries";
 
 export const doctorLanguageCodes = ["en", "lv", "lt", "et", "ru"] as const;
 export const consultationTypes = ["in_person", "video"] as const;
-export const sortOptions = ["relevance", "price_asc", "price_desc"] as const;
+export const sortOptions = ["relevance", "price_asc", "price_desc", "availability"] as const;
 
 export type DoctorLanguageCode = (typeof doctorLanguageCodes)[number];
 export type ConsultationTypeValue = (typeof consultationTypes)[number];
@@ -29,6 +30,8 @@ const searchParamsSchema = z.object({
   minPrice: optionalField(z.coerce.number().int().min(0).max(10000)),
   maxPrice: optionalField(z.coerce.number().int().min(0).max(10000)),
   verified: optionalField(z.literal("1")),
+  insurer: optionalField(slug),
+  date: optionalField(z.string().refine((value) => parseDateKey(value) !== null)),
   sort: z.enum(sortOptions).catch("relevance"),
   page: z.coerce.number().int().min(1).max(1000).catch(1),
 });
@@ -63,7 +66,9 @@ export function hasActiveFilters(criteria: SearchCriteria): boolean {
     criteria.type ??
     criteria.minPrice ??
     criteria.maxPrice ??
-    criteria.verified,
+    criteria.verified ??
+    criteria.insurer ??
+    criteria.date,
   );
 }
 

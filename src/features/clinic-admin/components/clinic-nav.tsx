@@ -11,6 +11,7 @@ const items = [
   { path: "/doctors", key: "doctors" },
   { path: "/services", key: "services" },
   { path: "/availability", key: "availability" },
+  { path: "/insurance", key: "insurance" },
   { path: "/profile", key: "profile" },
   { path: "/settings", key: "settings" },
 ] as const;

@@ -15,6 +15,7 @@
     "drizzle-orm": "^0.45.4",
     "geist": "^1.9.2",
     "lucide-react": "^1.70.0",
+    "maplibre-gl": "^6.17.0",
     "next": "^16.4.5",
     "next-intl": "^4.14.9",
     "nodemailer": "^10.4.0",
@@ -65,6 +66,7 @@
     "db:migrate": "tsx --env-file-if-exists=.env.local src/server/db/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=.env.local src/server/db/seeds/run.ts",
     "clinic:grant": "tsx --env-file-if-exists=.env.local src/server/db/grant-clinic-admin.ts",
-    "admin:grant": "tsx --env-file-if-exists=.env.local src/server/db/grant-platform-admin.ts"
+    "admin:grant": "tsx --env-file-if-exists=.env.local src/server/db/grant-platform-admin.ts",
+    "jobs:reminders": "tsx --env-file-if-exists=.env.local src/server/jobs/send-reminders.ts"
   }
 }

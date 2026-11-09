@@ -63,6 +63,37 @@ Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_
 
 Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 
+## Notifications (Phase 7)
+
+`features/notifications`, `server/email` and `/api/jobs/reminders`.
+
+- **Single entry point:** `notifyUser` is called after a booking is confirmed, rescheduled or cancelled by the clinic, when a clinic or doctor decision is made, and by the reminder job. It writes an in-app row for patient notification types and, when the recipient's preferences allow, an email row that moves from `pending` to `sent` or `failed`. Failures store the error class only, never the message or address.
+- **Preferences:** patients choose email for booking changes and for reminders. In-app items and account emails (verification, password reset) are not optional. Clinic administrators receive email about bookings in their clinic.
+- **Idempotency:** a unique key per channel prevents duplicates; reminders use `appointment_reminder:<appointment id>`.
+- **After the response:** server actions send notifications with `after()`, so a slow SMTP server never delays a booking and a failure never undoes one. Failed deliveries are counted on the administration overview. They are not retried automatically.
+- **Privacy:** subjects are generic (for example "Your appointment is confirmed"). Bodies contain the doctor, clinic and time and a link; they never contain a specialty, service, reason for visit or any health information.
+- **Localization:** emails are rendered with the recipient's preferred language through `createTranslator`.
+
+## Reviews
+
+`features/reviews`. Only the patient of a completed appointment can review it, once (unique per appointment, checked inside a row-locked transaction). Reviews start as `pending` and appear publicly only after a platform administrator approves them (Phase 6 queue). Public pages show the average rating (one decimal) and the count of approved reviews, and the author as first name and last initial. The form tells patients not to write health information; free text is escaped on render and limited to 1000 characters. Review text is not used in search ranking.
+
+## Insurance
+
+`features/insurance`. Platform administrators maintain an insurer catalogue; clinic administrators declare which insurers they work with (audited as `clinic.insurers_declared`). Search can filter by declared insurer, and profile pages list them. This is declared information, not verified coverage: every place that shows it says coverage is not guaranteed and must be confirmed with the clinic and insurer. Demo insurers are fictional and flagged `is_demo`.
+
+## Search by date and availability
+
+Filtering by date or sorting by earliest availability cannot be done in SQL because slots are generated from rules, exceptions and bookings. The repository narrows candidates in SQL (all other filters, capped at 300 doctors), generates slots for those doctors in batches with `getEarliestSlots`, then filters, sorts and paginates in memory. Beyond 300 matching doctors the cap would hide results; the product needs a precomputed availability index at that scale.
+
+## Map
+
+`features/map`: a client component that dynamically imports MapLibre when the visitor opens the map. The style URL is read on the server from `MAP_STYLE_URL` and passed as a prop; without it nothing renders. Markers are links to clinic pages with accessible names. If the style or WebGL fails, a message replaces the map and the list stays usable.
+
+## Payments (prepared, not connected)
+
+`features/payments` holds the payment status state machine (requires payment, processing, paid, failed, cancelled, refunded), a `PaymentProvider` interface and a disabled provider that refuses every call. The `payment` table exists with unique provider references and non-negative amounts. There is no payment UI, no card data handling and no provider. Choosing a provider needs a product, pricing and compliance decision (see DECISIONS.md).
+
 ## Administration
 
 `features/admin` and the `(admin)` route group, under `/[locale]/admin`.

@@ -1,4 +1,5 @@
 import { getDatabase, getPool } from "../client";
+import { seedInsurers } from "./seed-insurers";
 import { seedProviders } from "./seed-providers";
 import { seedReferenceData } from "./seed-reference-data";
 
@@ -6,6 +7,7 @@ async function seed(): Promise<void> {
   const database = getDatabase();
   await seedReferenceData(database);
   await seedProviders(database);
+  await seedInsurers(database);
 }
 
 seed()

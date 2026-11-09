@@ -1,5 +1,6 @@
 import type { CountryCode } from "@/lib/countries";
 import type { NextAvailability } from "@/features/booking/types";
+import type { RatingSummary } from "@/features/reviews/review-repository";
 import type { ConsultationTypeValue, DoctorLanguageCode } from "@/features/search/search-criteria";
 
 export type ClinicReference = {
@@ -15,12 +16,13 @@ export type DoctorSummary = {
   professionalTitle: string;
   specialtyNames: string[];
   languages: DoctorLanguageCode[];
-  clinic: ClinicReference | null;
+  clinic: (ClinicReference & { latitude: number; longitude: number }) | null;
   consultationTypes: ConsultationTypeValue[];
   fromPriceCents: number;
   isVerified: boolean;
   isDemo: boolean;
   nextAvailable: NextAvailability | null;
+  rating: RatingSummary | null;
 };
 
 export type DoctorSearchResult = {
@@ -38,10 +40,12 @@ export type ServiceOffering = {
 
 export type DoctorClinicProfile = ClinicReference & {
   address: string;
+  insurers: string[];
   services: ServiceOffering[];
 };
 
 export type DoctorProfile = {
+  id: string;
   slug: string;
   displayName: string;
   professionalTitle: string;
@@ -56,6 +60,7 @@ export type DoctorProfile = {
 
 export type ClinicProfile = ClinicReference & {
   address: string;
+  insurers: string[];
   latitude: number;
   longitude: number;
   contactEmail: string | null;

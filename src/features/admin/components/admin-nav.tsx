@@ -11,6 +11,7 @@ const items = [
   { path: "/users", key: "users" },
   { path: "/specialties", key: "specialties" },
   { path: "/cities", key: "cities" },
+  { path: "/insurers", key: "insurers" },
   { path: "/reviews", key: "reviews" },
   { path: "/audit", key: "audit" },
   { path: "/security", key: "security" },

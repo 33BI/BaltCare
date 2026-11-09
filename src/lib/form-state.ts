@@ -61,6 +61,16 @@ export const formCodes = [
   "cityCreated",
   "citySaved",
   "reviewModerated",
+  "preferencesSaved",
+  "notificationsRead",
+  "reviewSubmitted",
+  "alreadyReviewed",
+  "notEligible",
+  "ratingInvalid",
+  "reviewLong",
+  "insurersSaved",
+  "insurerCreated",
+  "insurerSaved",
 ] as const;
 
 export type FormCode = (typeof formCodes)[number];

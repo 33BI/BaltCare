@@ -1,3 +1,4 @@
+import { countFailedSince } from "@/features/notifications/notification-repository";
 import { and, count, desc, eq, sql, type SQL } from "drizzle-orm";
 import { getDatabase } from "@/server/db/client";
 import type { AuditMetadata } from "@/server/audit/audit";
@@ -67,6 +68,7 @@ export type PlatformOverview = {
   pendingReviews: number;
   users: number;
   upcomingAppointments: number;
+  failedNotifications: number;
 };
 
 export async function getPlatformOverview(now: Date): Promise<PlatformOverview> {
@@ -98,5 +100,6 @@ export async function getPlatformOverview(now: Date): Promise<PlatformOverview> 
     pendingReviews: reviewRows[0]?.total ?? 0,
     users: userRows[0]?.total ?? 0,
     upcomingAppointments: appointmentRows[0]?.total ?? 0,
+    failedNotifications: await countFailedSince(new Date(now.getTime() - 24 * 60 * 60 * 1000)),
   };
 }

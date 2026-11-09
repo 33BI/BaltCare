@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { ProviderBadges } from "@/features/doctors/components/provider-badges";
 import { ServiceList } from "@/features/doctors/components/service-list";
 import { getClinicProfile } from "@/features/clinics/clinic-repository";
+import { ClinicMap } from "@/features/map/components/clinic-map";
+import { InsurerNotice } from "@/features/insurance/components/insurer-notice";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
 
@@ -136,7 +138,14 @@ export default async function ClinicPage({ params }: ClinicPageProps) {
               </div>
             ) : null}
           </dl>
+          <InsurerNotice names={clinic.insurers} />
           <h3 className="text-sm font-semibold text-ink">{t("location")}</h3>
+          <ClinicMap
+            slug={clinic.slug}
+            name={clinic.displayName}
+            latitude={clinic.latitude}
+            longitude={clinic.longitude}
+          />
           <a
             href={mapUrl(clinic.latitude, clinic.longitude)}
             rel="noopener noreferrer"

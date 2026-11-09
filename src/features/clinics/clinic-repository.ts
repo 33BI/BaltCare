@@ -1,4 +1,5 @@
 import { and, asc, eq } from "drizzle-orm";
+import { getClinicInsurerNames } from "@/features/insurance/insurance-repository";
 import { getDatabase } from "@/server/db/client";
 import { cities, clinics, doctors, services } from "@/server/db/schema";
 import type { ClinicProfile } from "@/features/doctors/types";
@@ -70,6 +71,7 @@ export async function getClinicProfile(slug: string): Promise<ClinicProfile | nu
     cityName: clinic.cityName,
     countryCode: clinic.countryCode,
     address: clinic.address,
+    insurers: (await getClinicInsurerNames([clinic.id])).get(clinic.id) ?? [],
     latitude: clinic.latitude,
     longitude: clinic.longitude,
     contactEmail: clinic.contactEmail,

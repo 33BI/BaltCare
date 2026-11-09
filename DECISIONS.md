@@ -163,3 +163,35 @@ Each administrative change writes its audit row in the same transaction, so a ch
 ## Shared form kit
 
 The server-validated `ActionForm` moved to `components/forms` with a shared set of message codes (`Forms.codes`) so clinic and administration screens behave identically.
+
+## Notifications are written, then delivered
+
+Every email has a row before it is sent and ends as `sent` or `failed`. This gives idempotency (unique key), an operational signal (failed count on the overview) and a place to add retries later, without a queue service.
+
+## Reminders by an authenticated job endpoint, not an in-process timer
+
+A timer inside a web process runs zero or many times depending on deployment. A POST route protected by a bearer secret (404 when unset, constant-time comparison) and a CLI command can be driven by any scheduler, and the unique key makes repeated runs harmless.
+
+## Generic email subjects
+
+Subjects never name a doctor, specialty or reason, and bodies stay to doctor, clinic and time. Appointment context can still hint at health information, so this is documented as a risk rather than claimed to be solved.
+
+## Reviews are moderated and tied to completed appointments
+
+Only patients with a completed appointment can review, once, so ratings cannot be inflated without visits. Reviews are hidden until approved, display an abbreviated name, and the form asks patients not to write health information.
+
+## Insurance is declared, not verified
+
+Clinics declare insurers and the product says coverage is not guaranteed wherever it is shown. Verifying coverage would require contracts with insurers and is out of scope.
+
+## Date and availability search computed in memory
+
+Slots are derived from rules, exceptions and bookings, so SQL cannot filter them. Candidates are narrowed in SQL, capped at 300, and slots are generated in batches. This is simple and correct at demo scale; a stored availability index is the next step if the cap is reached.
+
+## Map is opt-in and provider-neutral
+
+MapLibre is open source and needs a style URL, so the product does not commit to a tile vendor, and no map request is made until a visitor asks for the map. A map is hidden when no style is configured rather than showing a broken control.
+
+## Payments prepared without a provider
+
+The status machine, interface and table are defined and tested, and the provider is explicitly disabled. This keeps the architecture ready while the provider, fee and compliance decisions are made by people. Hosted checkout would keep card data out of BaltCare.

@@ -1,6 +1,12 @@
 import { and, asc, desc, eq, exists, gte, inArray, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import type { Locale } from "@/i18n/routing";
-import { getNextAvailabilityByDoctor } from "@/features/booking/availability-service";
+import {
+  getEarliestSlots,
+  getNextAvailabilityByDoctor,
+  type BatchOffering,
+} from "@/features/booking/availability-service";
+import type { NextAvailability } from "@/features/booking/types";
+import { getRatingSummaries } from "@/features/reviews/review-repository";
 import { euroToCents } from "@/lib/money";
 import {
   doctorLanguageCodes,
@@ -10,10 +16,12 @@ import {
 import { getDatabase } from "@/server/db/client";
 import {
   cities,
+  clinicInsurers,
   clinics,
   doctorLanguages,
   doctors,
   doctorSpecialties,
+  insurers,
   services,
   specialties,
 } from "@/server/db/schema";
@@ -94,6 +102,23 @@ function buildConditions(criteria: SearchCriteria): SQL[] {
       ),
     );
   }
+  if (criteria.insurer) {
+    conditions.push(
+      exists(
+        getDatabase()
+          .select({ one: sql`1` })
+          .from(clinicInsurers)
+          .innerJoin(insurers, eq(insurers.id, clinicInsurers.insurerId))
+          .where(
+            and(
+              eq(clinicInsurers.clinicId, clinics.id),
+              eq(insurers.slug, criteria.insurer),
+              eq(insurers.isActive, true),
+            ),
+          ),
+      ),
+    );
+  }
   if (criteria.q) {
     conditions.push(textCondition(criteria.q));
   }
@@ -125,42 +150,47 @@ async function hydrateSummaries(
   ranked: RankedDoctor[],
   locale: Locale,
   criteria: SearchCriteria,
+  availabilityOverride?: Map<string, NextAvailability>,
 ): Promise<DoctorSummary[]> {
   if (ranked.length === 0) {
     return [];
   }
   const database = getDatabase();
   const ids = ranked.map((row) => row.id);
-  const [doctorRows, specialtyRows, languageRows, offeringRows, nextAvailable] = await Promise.all([
-    database.select().from(doctors).where(inArray(doctors.id, ids)),
-    database
-      .select({ doctorId: doctorSpecialties.doctorId, name: specialties.localizedName })
-      .from(doctorSpecialties)
-      .innerJoin(specialties, eq(specialties.id, doctorSpecialties.specialtyId))
-      .where(inArray(doctorSpecialties.doctorId, ids)),
-    database.select().from(doctorLanguages).where(inArray(doctorLanguages.doctorId, ids)),
-    database
-      .select({
-        doctorId: services.doctorId,
-        consultationType: services.consultationType,
-        clinicSlug: clinics.slug,
-        clinicName: clinics.displayName,
-        countryCode: clinics.countryCode,
-        cityName: cities.name,
-      })
-      .from(services)
-      .innerJoin(clinics, eq(clinics.id, services.clinicId))
-      .innerJoin(cities, eq(cities.id, clinics.cityId))
-      .where(
-        and(
-          inArray(services.doctorId, ids),
-          eq(services.isActive, true),
-          ...locationConditions(criteria),
-        ),
-      )
-      .orderBy(asc(services.priceCents)),
-    getNextAvailabilityByDoctor(ids),
-  ]);
+  const [doctorRows, specialtyRows, languageRows, offeringRows, nextAvailable, ratings] =
+    await Promise.all([
+      database.select().from(doctors).where(inArray(doctors.id, ids)),
+      database
+        .select({ doctorId: doctorSpecialties.doctorId, name: specialties.localizedName })
+        .from(doctorSpecialties)
+        .innerJoin(specialties, eq(specialties.id, doctorSpecialties.specialtyId))
+        .where(inArray(doctorSpecialties.doctorId, ids)),
+      database.select().from(doctorLanguages).where(inArray(doctorLanguages.doctorId, ids)),
+      database
+        .select({
+          doctorId: services.doctorId,
+          consultationType: services.consultationType,
+          clinicSlug: clinics.slug,
+          clinicName: clinics.displayName,
+          countryCode: clinics.countryCode,
+          cityName: cities.name,
+          latitude: clinics.latitude,
+          longitude: clinics.longitude,
+        })
+        .from(services)
+        .innerJoin(clinics, eq(clinics.id, services.clinicId))
+        .innerJoin(cities, eq(cities.id, clinics.cityId))
+        .where(
+          and(
+            inArray(services.doctorId, ids),
+            eq(services.isActive, true),
+            ...locationConditions(criteria),
+          ),
+        )
+        .orderBy(asc(services.priceCents)),
+      getNextAvailabilityByDoctor(ids),
+      getRatingSummaries(ids),
+    ]);
 
   const items = ranked.flatMap((row): DoctorSummary[] => {
     const doctor = doctorRows.find((candidate) => candidate.id === row.id);
@@ -188,13 +218,16 @@ async function hydrateSummaries(
               displayName: firstOffering.clinicName,
               cityName: firstOffering.cityName,
               countryCode: firstOffering.countryCode,
+              latitude: firstOffering.latitude,
+              longitude: firstOffering.longitude,
             }
           : null,
         consultationTypes: [...new Set(offerings.map((offering) => offering.consultationType))],
         fromPriceCents: row.fromPriceCents,
         isVerified: doctor.verificationStatus === "verified",
         isDemo: doctor.isDemo,
-        nextAvailable: nextAvailable.get(row.id) ?? null,
+        nextAvailable: availabilityOverride?.get(row.id) ?? nextAvailable.get(row.id) ?? null,
+        rating: ratings.get(row.id) ?? null,
       },
     ];
   });
@@ -202,14 +235,21 @@ async function hydrateSummaries(
   return items;
 }
 
-export async function searchDoctors(
-  criteria: SearchCriteria,
-  locale: Locale,
-  pageSize: number,
-): Promise<DoctorSearchResult> {
-  const database = getDatabase();
+const availabilityCandidateLimit = 300;
 
-  const ranked = await database
+function offeringMatches(criteria: SearchCriteria, offering: BatchOffering): boolean {
+  return (
+    (!criteria.country || offering.countryCode === criteria.country) &&
+    (!criteria.city || offering.citySlug === criteria.city) &&
+    (!criteria.specialty || offering.specialtySlug === criteria.specialty) &&
+    (!criteria.type || offering.consultationType === criteria.type) &&
+    (criteria.minPrice === undefined || offering.priceCents >= euroToCents(criteria.minPrice)) &&
+    (criteria.maxPrice === undefined || offering.priceCents <= euroToCents(criteria.maxPrice))
+  );
+}
+
+function rankedQuery(criteria: SearchCriteria) {
+  return getDatabase()
     .select({
       id: doctors.id,
       fromPriceCents: sql<number>`min(${services.priceCents})`.mapWith(Number),
@@ -222,10 +262,46 @@ export async function searchDoctors(
     .innerJoin(cities, eq(cities.id, clinics.cityId))
     .where(and(...buildConditions(criteria)))
     .groupBy(doctors.id)
-    .orderBy(...buildOrdering(criteria))
+    .orderBy(...buildOrdering(criteria));
+}
+
+async function searchByAvailability(
+  criteria: SearchCriteria,
+  locale: Locale,
+  pageSize: number,
+): Promise<DoctorSearchResult> {
+  const candidates = await rankedQuery(criteria).limit(availabilityCandidateLimit);
+  const availability = await getEarliestSlots(
+    candidates.map((candidate) => candidate.id),
+    { dateKey: criteria.date, accepts: (offering) => offeringMatches(criteria, offering) },
+  );
+
+  const eligible = candidates.filter(
+    (candidate) => !criteria.date || availability.has(candidate.id),
+  );
+  if (criteria.sort === "availability") {
+    const timeOf = (id: string) =>
+      availability.get(id)?.startsAt.getTime() ?? Number.MAX_SAFE_INTEGER;
+    eligible.sort((first, second) => timeOf(first.id) - timeOf(second.id));
+  }
+  const start = (criteria.page - 1) * pageSize;
+  const pageRows = eligible.slice(start, start + pageSize);
+  const items = await hydrateSummaries(pageRows, locale, criteria, availability);
+
+  return { items, total: eligible.length };
+}
+
+export async function searchDoctors(
+  criteria: SearchCriteria,
+  locale: Locale,
+  pageSize: number,
+): Promise<DoctorSearchResult> {
+  if (criteria.date || criteria.sort === "availability") {
+    return searchByAvailability(criteria, locale, pageSize);
+  }
+  const ranked = await rankedQuery(criteria)
     .limit(pageSize)
     .offset((criteria.page - 1) * pageSize);
-
   const items = await hydrateSummaries(ranked, locale, criteria);
 
   return { items, total: ranked[0]?.total ?? 0 };

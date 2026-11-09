@@ -133,7 +133,8 @@
     "sort": {
       "relevance": "Asjakohasus",
       "price_asc": "Hind: odavamast",
-      "price_desc": "Hind: kallimast"
+      "price_desc": "Hind: kallimast",
+      "availability": "Varaseim vaba aeg"
     },
     "apply": "Rakenda filtrid",
     "clear": "Tühjenda filtrid",
@@ -147,7 +148,11 @@
     "previous": "Eelmine",
     "next": "Järgmine",
     "pageOf": "Lehekülg {page} / {total}",
-    "nextAvailable": "Lähim vaba aeg: {when}"
+    "nextAvailable": "Lähim vaba aeg: {when}",
+    "insurer": "Kindlustaja",
+    "anyInsurer": "Mis tahes kindlustaja",
+    "availableOn": "Saadaval kuupäeval",
+    "insurerNotice": "Kindlustaja filter põhineb kliinikute esitatud andmetel. Katet ei garanteerita; kinnitage see kliinikus ja kindlustajalt."
   },
   "Doctor": {
     "about": "Arsti kohta",
@@ -283,7 +288,9 @@
       "appointments": "Minu vastuvõtud",
       "favorites": "Lemmikarstid",
       "profile": "Isiklik profiil",
-      "settings": "Seaded"
+      "settings": "Seaded",
+      "notifications": "Teavitused",
+      "unread": "Lugemata"
     },
     "overview": {
       "welcome": "Tere, {name}",
@@ -364,6 +371,48 @@
       "greeting": "Tere, {name}!",
       "body": "Ava see link, et valida uus parool:",
       "ignore": "Kui sa seda ei palunud, võid selle kirja ignoreerida. Sinu parool ei muutu."
+    },
+    "greeting": "Tere, {name}!",
+    "notification": {
+      "booking_confirmed": {
+        "subject": "Teie visiit on kinnitatud",
+        "body": "Teie visiit arsti {doctor} juurde kliinikus {clinic} on broneeritud ajaks {when}."
+      },
+      "appointment_rescheduled": {
+        "subject": "Teie visiit on ümber planeeritud",
+        "body": "Teie visiit arsti {doctor} juurde kliinikus {clinic} toimub nüüd {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "subject": "Kliinik tühistas teie visiidi",
+        "body": "Kliinik {clinic} tühistas teie visiidi arsti {doctor} juurde, mis oli planeeritud ajaks {when}. Saate igal ajal uue aja broneerida."
+      },
+      "appointment_reminder": {
+        "subject": "Visiidi meeldetuletus",
+        "body": "Meenutame teie visiiti arsti {doctor} juurde kliinikus {clinic} ajal {when}."
+      },
+      "clinic_booking_received": {
+        "subject": "Uus broneering on laekunud",
+        "body": "Uus visiit arsti {doctor} juurde on broneeritud ajaks {when}."
+      },
+      "clinic_appointment_rescheduled": {
+        "subject": "Visiit on ümber planeeritud",
+        "body": "Visiit arsti {doctor} juurde on viidud ajale {when}."
+      },
+      "clinic_appointment_cancelled": {
+        "subject": "Visiit on tühistatud",
+        "body": "Visiit arsti {doctor} juurde, mis oli planeeritud ajaks {when}, on tühistatud."
+      },
+      "clinic_verification_decision": {
+        "subject": "Kinnitamise staatuse uuendus",
+        "body": "{name} kinnitamise staatus on nüüd: {decision}."
+      },
+      "decisions": {
+        "pending": "ootel",
+        "verified": "kinnitatud",
+        "rejected": "tagasi lükatud"
+      },
+      "noteLine": "Märkus: {note}",
+      "footer": "Saate selle kirja oma BaltCare'i konto seadete tõttu. Patsiendid saavad e-posti teavitusi konto seadetes muuta."
     }
   },
   "Booking": {
@@ -448,7 +497,8 @@
       "services": "Teenused",
       "availability": "Saadavus",
       "profile": "Kliiniku profiil",
-      "settings": "Seaded"
+      "settings": "Seaded",
+      "insurance": "Kindlustus"
     },
     "workspace": {
       "title": "Kliiniku töökeskkond",
@@ -637,7 +687,17 @@
       "specialtySaved": "Eriala salvestatud.",
       "cityCreated": "Linn lisatud.",
       "citySaved": "Linn salvestatud.",
-      "reviewModerated": "Arvustus modereeritud."
+      "reviewModerated": "Arvustus modereeritud.",
+      "preferencesSaved": "Teavituste seaded salvestatud.",
+      "notificationsRead": "Kõik teavitused märgiti loetuks.",
+      "reviewSubmitted": "Aitäh. Teie arvustus ootab modereerimist.",
+      "alreadyReviewed": "Olete selle visiidi juba hinnanud.",
+      "notEligible": "Hinnata saab ainult toimunud visiite.",
+      "ratingInvalid": "Valige hinnang 1 kuni 5.",
+      "reviewLong": "Kasuta kuni 1000 märki.",
+      "insurersSaved": "Kindlustajad salvestatud.",
+      "insurerCreated": "Kindlustaja lisatud.",
+      "insurerSaved": "Kindlustaja uuendatud."
     }
   },
   "Admin": {
@@ -651,7 +711,8 @@
       "cities": "Linnad",
       "reviews": "Arvustuste modereerimine",
       "audit": "Auditilogi",
-      "security": "Turvalisus"
+      "security": "Turvalisus",
+      "insurers": "Kindlustajad"
     },
     "workspace": {
       "title": "Platvormi haldus"
@@ -662,7 +723,8 @@
         "pendingDoctors": "Kontrolli ootavad arstid",
         "pendingReviews": "Modereerimist ootavad arvustused",
         "users": "Kontod",
-        "upcomingAppointments": "Tulevased vastuvõtud"
+        "upcomingAppointments": "Tulevased vastuvõtud",
+        "failedNotifications": "Ebaõnnestunud teavitused (24 t)"
       },
       "shortcuts": "Mine"
     },
@@ -802,5 +864,82 @@
       "disableText": "Kaotad halduse juurdepääsu, kuni seadistad selle uuesti.",
       "disable": "Lülita välja"
     }
+  },
+  "Notifications": {
+    "title": "Teavitused",
+    "empty": "Teavitusi veel pole.",
+    "managePreferences": "Halda teavituste seadeid",
+    "unread": "Uus",
+    "view": "Vaata visiiti",
+    "markRead": "Märgi kõik loetuks",
+    "items": {
+      "booking_confirmed": {
+        "title": "Visiit kinnitatud",
+        "text": "Teie visiit arsti {doctor} juurde kliinikus {clinic} on broneeritud ajaks {when}."
+      },
+      "appointment_rescheduled": {
+        "title": "Visiit ümber planeeritud",
+        "text": "Teie visiit arsti {doctor} juurde kliinikus {clinic} toimub nüüd {when}."
+      },
+      "appointment_cancelled_by_clinic": {
+        "title": "Kliinik tühistas visiidi",
+        "text": "{clinic} tühistas teie visiidi arsti {doctor} juurde, mis oli planeeritud ajaks {when}."
+      },
+      "appointment_reminder": {
+        "title": "Visiidi meeldetuletus",
+        "text": "Teie visiit arsti {doctor} juurde kliinikus {clinic} toimub {when}."
+      }
+    },
+    "preferences": {
+      "title": "Teavitused",
+      "text": "Valige, milliseid e-kirju BaltCare teile saadab. Konto e-kirju, näiteks e-posti kinnitust ja parooli lähtestamist, saadetakse alati. Rakendusesisesed teavitused kuvatakse alati.",
+      "bookingUpdates": "Saada e-kiri broneeringu muutuste kohta (kinnitus, ümberplaneerimine, tühistamine)",
+      "reminders": "Saada e-kirjaga visiidi meeldetuletusi",
+      "save": "Salvesta seaded"
+    }
+  },
+  "Reviews": {
+    "none": "Kinnitatud arvustusi veel pole.",
+    "starsLabel": "{rating} 5-st tärnist",
+    "ratingLabel": "Keskmine hinnang {average} 5-st, {count, plural, one {# arvustus} other {# arvustust}}",
+    "count": "{count, plural, one {# arvustus} other {# arvustust}}",
+    "yourReview": "Teie arvustus",
+    "moderationNote": "Arvustused peaksid käsitlema broneerimise ja teeninduse kogemust, mitte meditsiinilisi üksikasju. Palun ärge lisage terviseandmeid. Arvustused avaldatakse pärast modereerimist.",
+    "moderation": {
+      "pending": "Ootab modereerimist. Veel pole avalik.",
+      "approved": "Avaldatud arsti profiilil.",
+      "rejected": "Pärast modereerimist avaldamata."
+    },
+    "form": {
+      "rating": "Hinnang",
+      "ratingOption": "{rating} 5-st",
+      "text": "Teie kommentaar (valikuline)",
+      "hint": "Kuni 1000 märki. Ilma terviseandmeteta.",
+      "submit": "Esita arvustus"
+    }
+  },
+  "Insurance": {
+    "declaredHeading": "Kliiniku esitatud kindlustajad",
+    "noneDeclared": "See kliinik pole kindlustajaid esitanud.",
+    "disclaimer": "Esitanud kliinik. Katet ei ole garanteeritud. Palun kinnitage see enne broneerimist kliinikus ja oma kindlustajalt.",
+    "pageTitle": "Kindlustus",
+    "pageText": "Valige kindlustajad, kellega teie kliinik koostööd teeb. Patsiendid näevad seda loendit märkusega, et katet ei garanteerita.",
+    "save": "Salvesta kindlustajad",
+    "adminTitle": "Kindlustajad",
+    "adminText": "Hallake kindlustajate kataloogi, millest kliinikud valivad.",
+    "name": "Nimi",
+    "slug": "Tunnus",
+    "country": "Riik",
+    "active": "Aktiivne",
+    "demo": "Demo",
+    "create": "Lisa kindlustaja",
+    "update": "Salvesta muudatused",
+    "empty": "Kindlustajaid veel pole."
+  },
+  "Map": {
+    "show": "Näita kaarti",
+    "hide": "Peida kaart",
+    "label": "Kliinikute asukohtade kaart",
+    "unavailable": "Kaarti ei õnnestunud laadida. Kasutage kliiniku lehte või OpenStreetMapi linki."
   }
 }

@@ -9,6 +9,8 @@ import { AppointmentDetails } from "@/features/booking/components/appointment-de
 import { first, parseChangeError, parseNotice, parseUuid } from "@/features/booking/params";
 import { bookingPolicy } from "@/features/booking/policy";
 import { isActiveStatus } from "@/features/booking/status";
+import { ReviewForm } from "@/features/reviews/components/review-form";
+import { findOwnReview } from "@/features/reviews/review-repository";
 import { Link } from "@/i18n/navigation";
 import { resolveLocale } from "@/i18n/locale";
 import { requirePatient } from "@/server/auth/session";
@@ -46,7 +48,10 @@ export default async function AppointmentPage({ params, searchParams }: Appointm
     (notice === "booked" || notice === "rescheduled") && appointment.status === "confirmed";
   const showsCancelledNotice = notice === "cancelled" && appointment.status === "cancelled";
   const isCancelPrompt = first(query["confirm"]) === "cancel" && appointment.canCancel;
+  const review =
+    appointment.status === "completed" ? await findOwnReview(user.id, appointment.id) : null;
   const t = await getTranslations("Appointments.detail");
+  const reviewText = await getTranslations("Reviews");
   const errors = await getTranslations("Booking.errors");
   const actions = await getTranslations("Appointments.actions");
 
@@ -83,6 +88,28 @@ export default async function AppointmentPage({ params, searchParams }: Appointm
         priceCents={appointment.priceCents}
         status={appointment.status}
       />
+
+      {appointment.status === "completed" ? (
+        <section aria-labelledby="review-heading" className="space-y-3">
+          <h2 id="review-heading" className="text-xl font-semibold text-navy">
+            {reviewText("yourReview")}
+          </h2>
+          {review ? (
+            <div className="space-y-1 rounded-card border border-line bg-surface p-5 shadow-card">
+              <p className="font-semibold text-ink">
+                {reviewText("starsLabel", { rating: review.rating })}
+              </p>
+              {review.reviewText === "" ? null : <p className="text-ink">{review.reviewText}</p>}
+              <p className="text-sm text-ink-muted">{reviewText(`moderation.${review.status}`)}</p>
+            </div>
+          ) : (
+            <>
+              <p className="max-w-xl text-sm text-ink-muted">{reviewText("moderationNote")}</p>
+              <ReviewForm appointmentId={appointment.id} />
+            </>
+          )}
+        </section>
+      ) : null}
 
       {isActiveStatus(appointment.status) ? (
         <section aria-labelledby="manage-heading" className="space-y-3">

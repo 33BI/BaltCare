@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { FieldLabel, Input, Select } from "@/components/ui/form-controls";
 import type { SpecialtySummary } from "@/features/doctors/types";
+import { listActiveInsurers } from "@/features/insurance/insurance-repository";
 import { countryCodes } from "@/lib/countries";
 import { FilterForm } from "./filter-form";
 import {
@@ -17,10 +18,11 @@ type SearchFiltersProps = {
 };
 
 export async function SearchFilters({ criteria, specialties, cities }: SearchFiltersProps) {
-  const [t, common, countries] = await Promise.all([
+  const [t, common, countries, insurers] = await Promise.all([
     getTranslations("Search"),
     getTranslations("Common"),
     getTranslations("Countries"),
+    listActiveInsurers(),
   ]);
 
   return (
@@ -138,6 +140,22 @@ export async function SearchFilters({ criteria, specialties, cities }: SearchFil
             </div>
           </div>
         </fieldset>
+        <div>
+          <FieldLabel htmlFor="filter-insurer">{t("insurer")}</FieldLabel>
+          <Select id="filter-insurer" name="insurer" defaultValue={criteria.insurer ?? ""}>
+            <option value="">{t("anyInsurer")}</option>
+            {insurers.map((insurer) => (
+              <option key={insurer.slug} value={insurer.slug}>
+                {insurer.name}
+              </option>
+            ))}
+          </Select>
+          <p className="mt-1 text-xs text-ink-muted">{t("insurerNotice")}</p>
+        </div>
+        <div>
+          <FieldLabel htmlFor="filter-date">{t("availableOn")}</FieldLabel>
+          <Input id="filter-date" name="date" type="date" defaultValue={criteria.date ?? ""} />
+        </div>
         <div>
           <FieldLabel htmlFor="filter-sort">{t("sortBy")}</FieldLabel>
           <Select id="filter-sort" name="sort" defaultValue={criteria.sort}>

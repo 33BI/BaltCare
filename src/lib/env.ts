@@ -11,6 +11,8 @@ const environmentSchema = z
     SMTP_URL: z.string().regex(/^smtps?:\/\//),
     EMAIL_FROM: z.string().min(3),
     AUTH_RATE_LIMIT_ENABLED: z.stringbool().default(true),
+    CRON_SECRET: z.string().min(24).optional(),
+    MAP_STYLE_URL: z.url().optional(),
   })
   .refine(
     (environment) =>

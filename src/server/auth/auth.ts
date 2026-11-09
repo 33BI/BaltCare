@@ -15,13 +15,15 @@ import {
   user,
   verification,
 } from "@/server/db/schema";
+import { deliverAccountEmail } from "@/features/notifications/notification-service";
 import { sendAuthEmail } from "@/server/email/auth-emails";
 
 const sevenDays = 60 * 60 * 24 * 7;
 const oneDay = 60 * 60 * 24;
 
-function dispatchEmail(input: Parameters<typeof sendAuthEmail>[0]): void {
-  void sendAuthEmail(input).catch(() => undefined);
+function dispatchEmail(userId: string, input: Parameters<typeof sendAuthEmail>[0]): void {
+  const type = input.kind === "verify" ? "account_verification" : "password_reset";
+  void deliverAccountEmail(userId, type, () => sendAuthEmail(input)).catch(() => undefined);
 }
 
 function readPreferredLanguage(recipient: object): string {
@@ -58,7 +60,7 @@ function createAuth() {
       requireEmailVerification: true,
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user: recipient, url }) => {
-        dispatchEmail({
+        dispatchEmail(recipient.id, {
           kind: "reset",
           to: recipient.email,
           name: recipient.name,
@@ -72,7 +74,7 @@ function createAuth() {
       sendOnSignIn: true,
       autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user: recipient, url }) => {
-        dispatchEmail({
+        dispatchEmail(recipient.id, {
           kind: "verify",
           to: recipient.email,
           name: recipient.name,

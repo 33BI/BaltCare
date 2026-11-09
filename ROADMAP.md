@@ -4,11 +4,11 @@
 | ----- | ------------------------------------------------------------- | --------------------------- |
 | 1     | Foundation: tooling, i18n, design tokens, database, CI        | Done                        |
 | 2     | Public discovery: home, search, doctors, clinics, specialties | Done (with deferrals below) |
-| 3     | Accounts: registration, login, patient dashboard, favorites   | Not started                 |
-| 4     | Booking: availability, reservations, cancel, reschedule       | Not started                 |
-| 5     | Clinic management dashboard                                   | Not started                 |
-| 6     | Platform administration                                       | Not started                 |
-| 7     | Insurance, payments, reminders, reviews, map search           | Not started                 |
+| 3     | Accounts: registration, login, patient dashboard, favorites   | Done                        |
+| 4     | Booking: availability, reservations, cancel, reschedule       | Done                        |
+| 5     | Clinic management dashboard                                   | Done (with deferrals below) |
+| 6     | Platform administration                                       | Done (with deferrals below) |
+| 7     | Insurance, payments, reminders, reviews, map search           | Done (with deferrals below) |
 | 8     | Production hardening and deployment                           | Not started                 |
 
 ## Phase 1 acceptance
@@ -76,7 +76,7 @@
 - **Inviting more clinic administrators and a doctor role**: the `doctor` role (own schedule only) and member management are not built; the membership table is ready for them.
 - **Removing a doctor from a clinic**: doctors can be edited and their services hidden, but not unlinked.
 - **Rescheduling an appointment on the patient's behalf**: clinics can confirm, cancel and record outcomes; moving an appointment is still done by the patient.
-- **Patient notification when a clinic cancels or blocks time**: Phase 7; the clinic sees how many existing appointments a time-off entry overlaps and must contact them.
+- **Patient notification when a clinic blocks time**: Phase 7 notifies patients when a clinic cancels an appointment, but a time-off entry still sends nothing; the clinic sees how many existing appointments it overlaps and must contact them.
 - **Audit log**: status history records the actor for appointment changes; a general audit log arrives with Phase 6.
 
 ## Phase 6 acceptance
@@ -90,9 +90,30 @@
 - **Platform configuration beyond specialties and cities** (for example booking policy values) stays in code (`booking/policy.ts`); no settings editor.
 - **QR code for the authenticator**: the secret key is shown for manual entry to avoid a dependency; a QR image can be added later.
 - **Step-up authentication**: the administration gate checks that two-factor is enabled on the account, not that the current session passed it; a session opened before enrollment stays valid. Short administrator session lifetimes are a Phase 8 item.
-- **Clinic-facing explanation of a rejection**: the reason is stored and audited, but the clinic workspace shows only the status; notifications about decisions arrive with Phase 7.
-- **Review submission and ratings on profiles**: Phase 7.
+- **Clinic-facing explanation of a rejection**: the reason is stored and audited; Phase 7 emails it to the clinic's administrators, but the clinic workspace still shows only the status.
+- **Review submission and ratings on profiles**: done in Phase 7.
 - **Existing appointments of a rejected provider** are left untouched; an operational process is needed.
+
+## Phase 7 acceptance
+
+- Notifications are created, delivered by email according to preferences, de-duplicated and failure-tracked: verified by integration tests (delivery to Mailpit, preferences off, duplicate keys, reminder window and idempotency, failure counting) and E2E tests (unread items, mark as read, settings persistence).
+- Reviews: verified that only completed appointments of the signed-in patient can be reviewed, once, that reviews are public only after moderation, and that the rating appears on search cards and profiles.
+- Insurance: verified filtering by declared insurer (fixtures and seed), clinic-side declaration with audit entry, administrator catalogue management, and the coverage disclaimer on profiles and in the filter.
+- Search by date and earliest availability: verified against generated slots, including a date outside the booking horizon.
+- Map: verified with an intercepted style for open, marker links, and the failure message; hidden when `MAP_STYLE_URL` is unset.
+- Payments: status machine and disabled provider are unit tested; nothing is connected.
+
+### Deferred from Phase 7
+
+- **Payment provider integration:** only the architecture exists. A provider, fee model, refund policy and compliance review (PCI scope is avoided by hosted checkout only) must be decided first; no card data will ever be stored by BaltCare.
+- **Map tiles:** no provider is bundled. Choosing one (licensing, cost, privacy: tile requests reveal visitor IPs to the provider) is a decision for the operator.
+- **Map clustering and keyboard map interaction:** nearby clinics can have overlapping markers; the results list is the equivalent accessible way to reach every clinic. Clustering is a later improvement.
+- **Russian and other languages (improved localization):** the four launch languages are complete. Adding Russian needs professional translation and a decision about which surfaces to cover; the doctor language filter already lists it.
+- **Automatic email retries and a scheduler:** failures are recorded and counted, not retried; the reminder job must be scheduled by the deployment.
+- **Reminders for clinic-side events and SMS/push:** only email and in-app for patients.
+- **Review replies, editing and reporting:** not built; reviews cannot be edited after submission.
+- **Search beyond 300 candidates for date/availability queries** (see ARCHITECTURE.md).
+- **Verified insurance coverage:** insurer data is declared by clinics only.
 
 ## Notes for later phases
 
