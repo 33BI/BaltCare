@@ -23,7 +23,10 @@
     "account": "My account",
     "signOut": "Sign out",
     "workspace": "Clinic workspace",
-    "admin": "Administration"
+    "admin": "Administration",
+    "howItWorks": "How it works",
+    "why": "Why BaltCare",
+    "clinics": "Clinics"
   },
   "LanguageSwitcher": {
     "label": "Language",
@@ -162,7 +165,10 @@
     "appointments": "Appointments",
     "reviews": "Reviews",
     "noReviews": "No verified reviews yet.",
-    "breadcrumbLabel": "Breadcrumb"
+    "breadcrumbLabel": "Breadcrumb",
+    "quickExperience": "Experience",
+    "quickLocation": "Location",
+    "yearsValue": "{count, plural, one {# year} other {# years}}"
   },
   "Clinic": {
     "contact": "Contact",
@@ -182,7 +188,21 @@
   "Footer": {
     "disclaimer": "BaltCare helps you find and book healthcare providers. It does not provide medical advice or emergency services.",
     "emergency": "In an emergency, call 112.",
-    "rights": "© {year} BaltCare. All rights reserved."
+    "rights": "© {year} BaltCare. All rights reserved.",
+    "explore": "Explore",
+    "browse": "Browse providers",
+    "areas": "Areas of care",
+    "steps": "Booking steps",
+    "patients": "For patients",
+    "register": "Register as a patient",
+    "login": "Log in",
+    "bookings": "Your bookings",
+    "forClinics": "For clinics",
+    "partnerInfo": "Become a partner clinic",
+    "clinicLogin": "Clinic log in",
+    "languages": "Languages",
+    "backToTop": "Back to top",
+    "madeIn": "Built for the Baltic region"
   },
   "NotFound": {
     "title": "Page not found",

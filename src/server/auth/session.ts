@@ -2,7 +2,11 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { CountryCode } from "@/lib/countries";
+import { eq } from "drizzle-orm";
+import { getDatabase } from "@/server/db/client";
+import { session as sessionTable } from "@/server/db/schema";
 import { getAuth } from "./auth";
+import { isAdminSessionExpired } from "./session-policy";
 
 export type CurrentUser = {
   id: string;
@@ -29,6 +33,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     return null;
   }
   const { user } = result;
+  if (user.role === "platform_admin" && isAdminSessionExpired(new Date(result.session.createdAt))) {
+    await getDatabase().delete(sessionTable).where(eq(sessionTable.id, result.session.id));
+    return null;
+  }
 
   return {
     id: user.id,

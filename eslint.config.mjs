@@ -27,7 +27,7 @@ export default defineConfig([
       "@typescript-eslint/no-unused-vars": "error",
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
-      "no-console": "error",
+      "no-console": ["error", { allow: ["error"] }],
       "no-inline-comments": "error",
       "no-warning-comments": [
         "error",

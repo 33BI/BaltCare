@@ -1,10 +1,14 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { ScrollTopButton } from "./scroll-top-button";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 export async function PageShell({ children }: { children: ReactNode }) {
-  const t = await getTranslations("Accessibility");
+  const [t, footer] = await Promise.all([
+    getTranslations("Accessibility"),
+    getTranslations("Footer"),
+  ]);
 
   return (
     <>
@@ -19,6 +23,7 @@ export async function PageShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <ScrollTopButton label={footer("backToTop")} />
     </>
   );
 }

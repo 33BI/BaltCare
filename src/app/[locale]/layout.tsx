@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { PageShell } from "@/components/layout/page-shell";
+import { Wallpaper } from "@/components/layout/wallpaper";
 import { locales, routing } from "@/i18n/routing";
 import { getEnvironment } from "@/lib/env";
 import "../globals.css";
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html lang={locale} className={GeistSans.variable}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
+          <Wallpaper />
           <PageShell>{children}</PageShell>
         </NextIntlClientProvider>
       </body>

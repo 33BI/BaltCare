@@ -31,7 +31,7 @@ test.describe("home page", () => {
     await page.goto("/en");
     await page.getByRole("link", { name: "Estonia" }).first().click();
     await expect(page).toHaveURL(/country=EE/);
-    await expect(page.getByText("6 doctors found")).toBeVisible();
+    await expect(page.getByText("10 doctors found")).toBeVisible();
   });
 
   test("For clinics scrolls to the clinic section", async ({ page }) => {
@@ -45,12 +45,12 @@ test.describe("home page", () => {
 test.describe("doctor search", () => {
   test("lists all seeded doctors and paginates", async ({ page }) => {
     await page.goto("/en/doctors");
-    await expect(page.getByText("18 doctors found")).toBeVisible();
+    await expect(page.getByText("30 doctors found")).toBeVisible();
     await expect(page.getByRole("article")).toHaveCount(10);
     await page.getByRole("link", { name: "Next" }).click();
     await expect(page).toHaveURL(/page=2/);
-    await expect(page.getByRole("article")).toHaveCount(8);
-    await expect(page.getByText("Page 2 of 2")).toBeVisible();
+    await expect(page.getByRole("article")).toHaveCount(10);
+    await expect(page.getByText("Page 2 of 3")).toBeVisible();
   });
 
   test("keeps filters in the URL and restores them from it", async ({ page }) => {
@@ -66,12 +66,12 @@ test.describe("doctor search", () => {
     await page.goto("/en/doctors");
     await page.getByLabel("Country").selectOption("LV");
     await expect(page).toHaveURL(/country=LV/);
-    await expect(page.getByText("6 doctors found")).toBeVisible();
+    await expect(page.getByText("10 doctors found")).toBeVisible();
     await page.getByLabel("Spoken language").selectOption("ru");
-    await expect(page.getByText("3 doctors found")).toBeVisible();
+    await expect(page.getByText("5 doctors found")).toBeVisible();
     await page.getByRole("button", { name: "Clear filters" }).click();
     await expect(page).toHaveURL(/\/en\/doctors$/);
-    await expect(page.getByText("18 doctors found")).toBeVisible();
+    await expect(page.getByText("30 doctors found")).toBeVisible();
   });
 
   test("debounces typing into the search box", async ({ page }) => {
@@ -83,7 +83,7 @@ test.describe("doctor search", () => {
 
   test("filters by price range and sorts by price", async ({ page }) => {
     await page.goto("/en/doctors?maxPrice=40&sort=price_asc");
-    await expect(page.getByText("3 doctors found")).toBeVisible();
+    await expect(page.getByText("5 doctors found")).toBeVisible();
     const prices = await page.getByText(/^from €/).allTextContents();
     expect(prices[0]).toBe("from €30");
   });
@@ -93,15 +93,15 @@ test.describe("doctor search", () => {
     await expect(page.getByText("0 doctors found")).toBeVisible();
     await expect(page.getByRole("heading", { name: "No doctors match your search" })).toBeVisible();
     await page.getByRole("link", { name: "Clear filters" }).click();
-    await expect(page.getByText("18 doctors found")).toBeVisible();
+    await expect(page.getByText("30 doctors found")).toBeVisible();
   });
 
   test("ignores invalid parameters and out-of-range pages", async ({ page }) => {
     await page.goto("/en/doctors?country=XX&sort=oops&maxPrice=abc");
-    await expect(page.getByText("18 doctors found")).toBeVisible();
+    await expect(page.getByText("30 doctors found")).toBeVisible();
     await page.goto("/en/doctors?page=99");
     await expect(page).toHaveURL(/\/en\/doctors/);
-    await expect(page.getByText("18 doctors found")).toBeVisible();
+    await expect(page.getByText("30 doctors found")).toBeVisible();
   });
 
   test("treats wildcard characters literally", async ({ page }) => {
@@ -168,7 +168,7 @@ test.describe("language switching", () => {
     await page.goto("/en/doctors?country=EE");
     await page.getByRole("link", { name: "Switch language to Eesti" }).click();
     await expect(page).toHaveURL(/\/et\/doctors\?country=EE$/);
-    await expect(page.getByText("Leitud 6 arsti")).toBeVisible();
+    await expect(page.getByText("Leitud 10 arsti")).toBeVisible();
   });
 });
 

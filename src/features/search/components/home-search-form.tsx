@@ -10,7 +10,7 @@ export async function HomeSearchForm() {
       action={`/${locale}/doctors`}
       method="get"
       role="search"
-      className="flex flex-col gap-3 rounded-card border border-line bg-surface p-3 shadow-card sm:flex-row"
+      className="surface-glass flex flex-col gap-3 rounded-2xl border border-line p-3 shadow-[0_12px_40px_rgb(7_59_86/0.14)] transition-shadow focus-within:shadow-[0_16px_48px_rgb(0_143_134/0.22)] sm:flex-row"
     >
       <label htmlFor="home-search" className="sr-only">
         {t("searchLabel")}

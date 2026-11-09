@@ -1,0 +1,45 @@
+services:
+  web:
+    image: baltcare:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://baltcare:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/baltcare
+      NEXT_PUBLIC_APP_URL: ${APP_URL:?set APP_URL to the public https URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      SMTP_URL: ${SMTP_URL:?set SMTP_URL}
+      EMAIL_FROM: ${EMAIL_FROM:?set EMAIL_FROM}
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET}
+      MAP_STYLE_URL: ${MAP_STYLE_URL:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  migrate:
+    image: baltcare:latest
+    profiles: ["tools"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://baltcare:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/baltcare
+    command: ["pnpm", "db:migrate"]
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: baltcare
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: baltcare
+    volumes:
+      - baltcare-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baltcare -d baltcare"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  baltcare-postgres-data:

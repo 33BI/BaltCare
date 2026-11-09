@@ -3,6 +3,8 @@ import type en from "../../../messages/en.json";
 import { locales } from "@/i18n/routing";
 import { countryCodes } from "@/lib/countries";
 
+z.config({ jitless: true });
+
 export type ValidationKey = keyof (typeof en)["Validation"];
 export type ValidationTranslator = (key: ValidationKey) => string;
 

@@ -23,7 +23,10 @@
     "account": "Minu konto",
     "signOut": "Logi välja",
     "workspace": "Kliiniku töökeskkond",
-    "admin": "Haldus"
+    "admin": "Haldus",
+    "howItWorks": "Kuidas see töötab",
+    "why": "Miks BaltCare",
+    "clinics": "Kliinikutele"
   },
   "LanguageSwitcher": {
     "label": "Keel",
@@ -162,7 +165,10 @@
     "appointments": "Broneerimine",
     "reviews": "Arvustused",
     "noReviews": "Kontrollitud arvustusi veel ei ole.",
-    "breadcrumbLabel": "Navigatsiooniteekond"
+    "breadcrumbLabel": "Navigatsiooniteekond",
+    "quickExperience": "Kogemus",
+    "quickLocation": "Asukoht",
+    "yearsValue": "{count, plural, one {# aasta} other {# aastat}}"
   },
   "Clinic": {
     "contact": "Kontakt",
@@ -182,7 +188,21 @@
   "Footer": {
     "disclaimer": "BaltCare aitab leida tervishoiuteenuse osutajaid ja aega broneerida. See ei paku meditsiinilist nõustamist ega kiirabi.",
     "emergency": "Hädaolukorras helista 112.",
-    "rights": "© {year} BaltCare. Kõik õigused kaitstud."
+    "rights": "© {year} BaltCare. Kõik õigused kaitstud.",
+    "explore": "Avasta",
+    "browse": "Sirvi teenusepakkujaid",
+    "areas": "Hoolduse valdkonnad",
+    "steps": "Broneerimise sammud",
+    "patients": "Patsientidele",
+    "register": "Registreeru patsiendina",
+    "login": "Logi sisse",
+    "bookings": "Teie broneeringud",
+    "forClinics": "Kliinikutele",
+    "partnerInfo": "Hakka partnerkliiniku",
+    "clinicLogin": "Kliiniku sisselogimine",
+    "languages": "Keeled",
+    "backToTop": "Tagasi üles",
+    "madeIn": "Loodud Balti regioonile"
   },
   "NotFound": {
     "title": "Lehte ei leitud",

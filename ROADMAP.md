@@ -9,7 +9,7 @@
 | 5     | Clinic management dashboard                                   | Done (with deferrals below) |
 | 6     | Platform administration                                       | Done (with deferrals below) |
 | 7     | Insurance, payments, reminders, reviews, map search           | Done (with deferrals below) |
-| 8     | Production hardening and deployment                           | Not started                 |
+| 8     | Production hardening and deployment                           | Done (with deferrals below) |
 
 ## Phase 1 acceptance
 
@@ -114,6 +114,28 @@
 - **Review replies, editing and reporting:** not built; reviews cannot be edited after submission.
 - **Search beyond 300 candidates for date/availability queries** (see ARCHITECTURE.md).
 - **Verified insurance coverage:** insurer data is declared by clinics only.
+
+## Phase 8 acceptance
+
+- Content-Security-Policy with nonces: verified by unit tests of the policy builder and E2E tests that read the header, check the nonce on scripts and assert no policy violations on key pages in every language, including the map.
+- Administrator sessions are limited to 12 hours: unit and E2E tested (an aged session is revoked and redirected to sign in; a recent one is kept).
+- Dependency audit: `pnpm audit` reports two moderate advisories in development-only tooling; CI now fails on high or critical findings in production dependencies.
+- Performance and accessibility (Lighthouse 12, production build, desktop emulation, run locally against the Docker image or `next start`): accessibility 100 and best practices 100 on the home, search, profile and specialties pages; performance 91 to 94; SEO 100 on indexable pages. Demo doctor and clinic pages score 66 on SEO because they are deliberately `noindex`. The home page layout shift was traced to streamed sections and fixed with reserved space. Scores vary by machine; they are measurements, not guarantees.
+- Regression: the full Vitest and Playwright suites (desktop and mobile, with axe checks) pass.
+- Backup and restore: `scripts/backup-restore-check.sh` restores a dump into a scratch database and verifies row counts and exclusion constraints; run successfully against the local database.
+- Deployment: the Docker image builds, starts as a non-root user and serves `/api/health`; deployment, monitoring and release steps are in DEPLOYMENT.md.
+- Links: a crawl of 400 internal URLs across all four languages found no broken links.
+
+### Deferred from Phase 8
+
+- **A real hosting target, TLS, DNS and a log or alert service:** not chosen, so none of it was exercised.
+- **Per-session two-factor step-up for administrators:** the 12 hour cap bounds exposure but a session opened before enrolment is not re-challenged. Revoking other sessions on enrolment is a follow-up.
+- **Rate limiting beyond sign in and related routes** (for example search and booking endpoints) and bot protection.
+- **Caching:** pages are dynamic by design (personalised header, live availability). HTTP caching for public pages needs a decision on freshness of availability.
+- **Automated off-site backups and a documented recovery time objective.**
+- **Lighthouse in CI:** measured manually; adding a budgeted CI job needs a stable runner.
+- **Privacy and legal pages** (privacy notice, terms, cookie statement): need legal review and are not linked because they do not exist.
+- **Real clinicians and real data:** all providers are fictional demo data, labelled as such.
 
 ## Notes for later phases
 

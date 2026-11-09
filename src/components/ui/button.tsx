@@ -4,12 +4,14 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 text-base font-semibold whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50",
+  "press inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 text-base font-semibold whitespace-nowrap transition-all disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary: "bg-navy text-white hover:bg-navy/90",
-        secondary: "border border-line bg-surface text-navy hover:bg-mint",
+        primary:
+          "gradient-brand text-white shadow-[0_6px_16px_rgb(7_59_86/0.28)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgb(7_59_86/0.34)]",
+        secondary:
+          "border border-line bg-surface text-navy shadow-sm hover:-translate-y-0.5 hover:border-teal/40 hover:bg-mint",
       },
     },
     defaultVariants: { variant: "primary" },

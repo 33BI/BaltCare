@@ -26,7 +26,7 @@ export function LanguageSwitcher() {
                 lang={locale}
                 hrefLang={locale}
                 aria-current={isActive ? "true" : undefined}
-                aria-label={t("switchTo", { language: t(`names.${locale}`) })}
+                aria-label={`${locale.toUpperCase()}: ${t("switchTo", { language: t(`names.${locale}`) })}`}
                 className={cn(
                   "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2 text-xs font-semibold uppercase transition-colors",
                   isActive ? "bg-navy text-white" : "text-navy hover:bg-white",

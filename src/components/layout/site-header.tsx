@@ -6,6 +6,14 @@ import { AuthNav } from "./auth-nav";
 import { Logo } from "./logo";
 import { PageContainer } from "../shared/page-container";
 
+const links = [
+  { href: "/doctors", key: "doctors", from: "" },
+  { href: "/specialties", key: "specialties", from: "" },
+  { href: "/#how-heading", key: "howItWorks", from: "xl:inline-flex" },
+  { href: "/#why-heading", key: "why", from: "xl:inline-flex" },
+  { href: "/#clinics", key: "clinics", from: "" },
+] as const;
+
 export async function SiteHeader() {
   const [navigation, accessibility] = await Promise.all([
     getTranslations("Navigation"),
@@ -13,36 +21,37 @@ export async function SiteHeader() {
   ]);
 
   return (
-    <header className="border-b border-line bg-surface">
-      <PageContainer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-        <Logo />
-        <nav
-          aria-label={accessibility("mainNavigation")}
-          className="order-last w-full sm:order-none sm:w-auto"
-        >
-          <ul className="flex items-center gap-1 text-sm font-semibold text-navy">
-            <li>
-              <Link
-                href="/doctors"
-                className="inline-flex min-h-11 items-center rounded-control px-3 hover:bg-mint"
-              >
-                {navigation("doctors")}
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/specialties"
-                className="inline-flex min-h-11 items-center rounded-control px-3 hover:bg-mint"
-              >
-                {navigation("specialties")}
-              </Link>
-            </li>
-          </ul>
-        </nav>
-        <div className="flex flex-wrap items-center gap-3">
+    <header className="surface-glass z-40 border-b border-line shadow-[0_1px_0_rgb(16_45_61/0.04)] lg:sticky lg:top-0">
+      <PageContainer className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-2 lg:grid-cols-[auto_1fr_auto_auto] lg:gap-x-6 lg:py-3">
+        <div className="min-w-0 lg:order-1">
+          <Logo />
+        </div>
+        <div className="flex items-center justify-end lg:order-3">
           <Suspense fallback={null}>
             <AuthNav />
           </Suspense>
+        </div>
+        <nav
+          aria-label={accessibility("mainNavigation")}
+          className="no-scrollbar -mx-1 min-w-0 overflow-x-auto px-1 lg:order-2 lg:mx-0 lg:overflow-visible lg:px-0"
+        >
+          <ul className="flex items-center gap-1 text-sm font-semibold whitespace-nowrap text-navy lg:justify-center">
+            {links.map((link) => (
+              <li
+                key={link.key}
+                className={link.from === "" ? "shrink-0" : "shrink-0 lg:hidden xl:block"}
+              >
+                <Link
+                  href={link.href}
+                  className="press inline-flex min-h-11 items-center rounded-control px-3 transition-colors hover:bg-mint"
+                >
+                  {navigation(link.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="flex justify-end lg:order-4">
           <Suspense fallback={null}>
             <LanguageSwitcher />
           </Suspense>

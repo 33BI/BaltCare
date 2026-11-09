@@ -23,7 +23,10 @@
     "account": "Mano paskyra",
     "signOut": "Atsijungti",
     "workspace": "Klinikos darbo erdvė",
-    "admin": "Administravimas"
+    "admin": "Administravimas",
+    "howItWorks": "Kaip tai veikia",
+    "why": "Kodėl BaltCare",
+    "clinics": "Klinikoms"
   },
   "LanguageSwitcher": {
     "label": "Kalba",
@@ -162,7 +165,10 @@
     "appointments": "Registracija",
     "reviews": "Atsiliepimai",
     "noReviews": "Patikrintų atsiliepimų dar nėra.",
-    "breadcrumbLabel": "Naršymo kelias"
+    "breadcrumbLabel": "Naršymo kelias",
+    "quickExperience": "Patirtis",
+    "quickLocation": "Vieta",
+    "yearsValue": "{count, plural, one {# metai} few {# metai} other {# metų}}"
   },
   "Clinic": {
     "contact": "Kontaktai",
@@ -182,7 +188,21 @@
   "Footer": {
     "disclaimer": "BaltCare padeda rasti sveikatos priežiūros paslaugų teikėjus ir užsiregistruoti vizitui. Platforma neteikia medicininių konsultacijų ar skubios pagalbos.",
     "emergency": "Skubiu atveju skambinkite 112.",
-    "rights": "© {year} BaltCare. Visos teisės saugomos."
+    "rights": "© {year} BaltCare. Visos teisės saugomos.",
+    "explore": "Naršyti",
+    "browse": "Naršyti paslaugų teikėjus",
+    "areas": "Priežiūros sritys",
+    "steps": "Rezervacijos žingsniai",
+    "patients": "Pacientams",
+    "register": "Registruotis kaip pacientui",
+    "login": "Prisijungti",
+    "bookings": "Jūsų rezervacijos",
+    "forClinics": "Klinikoms",
+    "partnerInfo": "Tapti partnere klinika",
+    "clinicLogin": "Klinikos prisijungimas",
+    "languages": "Kalbos",
+    "backToTop": "Į viršų",
+    "madeIn": "Sukurta Baltijos regionui"
   },
   "NotFound": {
     "title": "Puslapis nerastas",

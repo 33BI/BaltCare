@@ -18,6 +18,7 @@ import {
   patientProfiles,
   reviews,
   services,
+  session as sessions,
   specialties,
   user,
 } from "@/server/db/schema";
@@ -340,4 +341,16 @@ export async function insertAppointmentForEmail(
     })
     .returning();
   return row?.id ?? "";
+}
+
+export async function ageSessions(email: string, hours: number): Promise<void> {
+  const database = getDatabase();
+  const [account] = await database.select().from(user).where(eq(user.email, email));
+  if (!account) {
+    throw new Error("Account not found");
+  }
+  await database
+    .update(sessions)
+    .set({ createdAt: new Date(Date.now() - hours * 3_600_000) })
+    .where(eq(sessions.userId, account.id));
 }

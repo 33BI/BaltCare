@@ -21,10 +21,10 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <>
       <HeroSection />
-      <Suspense>
+      <Suspense fallback={<div aria-hidden="true" className="min-h-[34rem] sm:min-h-[28rem]" />}>
         <SpecialtiesSection locale={locale} />
       </Suspense>
-      <Suspense>
+      <Suspense fallback={<div aria-hidden="true" className="min-h-[96rem] lg:min-h-[52rem]" />}>
         <FeaturedDoctorsSection locale={locale} />
       </Suspense>
       <HowItWorksSection />

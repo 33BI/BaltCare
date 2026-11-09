@@ -23,7 +23,10 @@
     "account": "Mans konts",
     "signOut": "Iziet",
     "workspace": "Klīnikas darba vide",
-    "admin": "Administrēšana"
+    "admin": "Administrēšana",
+    "howItWorks": "Kā tas darbojas",
+    "why": "Kāpēc BaltCare",
+    "clinics": "Klīnikām"
   },
   "LanguageSwitcher": {
     "label": "Valoda",
@@ -162,7 +165,10 @@
     "appointments": "Pieraksts",
     "reviews": "Atsauksmes",
     "noReviews": "Pārbaudītu atsauksmju vēl nav.",
-    "breadcrumbLabel": "Navigācijas ceļš"
+    "breadcrumbLabel": "Navigācijas ceļš",
+    "quickExperience": "Pieredze",
+    "quickLocation": "Atrašanās vieta",
+    "yearsValue": "{count, plural, one {# gads} other {# gadi}}"
   },
   "Clinic": {
     "contact": "Kontakti",
@@ -182,7 +188,21 @@
   "Footer": {
     "disclaimer": "BaltCare palīdz atrast veselības aprūpes sniedzējus un pieteikties vizītei. Tas nesniedz medicīniskas konsultācijas vai neatliekamo palīdzību.",
     "emergency": "Neatliekamā situācijā zvaniet 112.",
-    "rights": "© {year} BaltCare. Visas tiesības aizsargātas."
+    "rights": "© {year} BaltCare. Visas tiesības aizsargātas.",
+    "explore": "Izpētīt",
+    "browse": "Pārlūkot pakalpojumu sniedzējus",
+    "areas": "Aprūpes jomas",
+    "steps": "Pieteikšanās soļi",
+    "patients": "Pacientiem",
+    "register": "Reģistrēties kā pacientam",
+    "login": "Pieslēgties",
+    "bookings": "Jūsu pieteikumi",
+    "forClinics": "Klīnikām",
+    "partnerInfo": "Kļūt par partneru klīniku",
+    "clinicLogin": "Klīnikas pieslēgšanās",
+    "languages": "Valodas",
+    "backToTop": "Uz augšu",
+    "madeIn": "Veidots Baltijas reģionam"
   },
   "NotFound": {
     "title": "Lapa nav atrasta",

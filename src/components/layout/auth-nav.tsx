@@ -12,11 +12,11 @@ export async function AuthNav() {
       <div className="flex items-center gap-2">
         <Link
           href="/login"
-          className="inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-navy hover:bg-mint"
+          className="inline-flex min-h-11 items-center rounded-control px-2 text-sm font-semibold text-navy hover:bg-mint sm:px-3"
         >
           {t("signIn")}
         </Link>
-        <Button asChild className="min-h-11 px-4 text-sm">
+        <Button asChild className="min-h-11 px-3 text-sm sm:px-4">
           <Link href="/register">{t("register")}</Link>
         </Button>
       </div>

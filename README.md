@@ -2,7 +2,7 @@
 
 Multilingual healthcare appointment marketplace for Latvia, Lithuania and Estonia. Patients find providers, compare prices and book appointments; clinics manage doctors, schedules and bookings; platform administrators verify clinics.
 
-Status: **Phase 7 (Product enhancements) complete.** On top of discovery, accounts, booking, clinic workspace and administration, BaltCare now has in-app and email notifications with settings and appointment reminders, patient reviews with moderation, insurer declarations with an insurance filter, search by date and earliest availability, an optional map, and a payment architecture that is prepared but deliberately not connected to any provider. See [ROADMAP.md](ROADMAP.md).
+Status: **Phase 8 (Production hardening) complete for what can be done without a hosting target.** The platform has discovery, accounts, booking, a clinic workspace, administration, notifications, reviews, insurance, date and availability search, an optional map, a polished responsive interface with motion that respects reduced-motion settings, an installable web app manifest, a strict Content-Security-Policy, a production Docker image and a tested backup/restore script. See [ROADMAP.md](ROADMAP.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Requirements
 
@@ -100,7 +100,7 @@ Integration tests need PostgreSQL and Mailpit running and the database migrated.
 
 ## Deployment
 
-Not yet documented; scheduled for Phase 8. CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, migrations, tests, build and E2E on every push and pull request.
+See [DEPLOYMENT.md](DEPLOYMENT.md). CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, migrations, tests, build and E2E on every push and pull request.
 
 ## Design reference
 

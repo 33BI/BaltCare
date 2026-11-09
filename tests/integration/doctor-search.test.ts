@@ -27,8 +27,8 @@ describe("doctor search", () => {
 
   it("lists every seeded doctor that has an active service", async () => {
     const result = await search({});
-    expect(result.total).toBe(18);
-    expect(result.items).toHaveLength(18);
+    expect(result.total).toBe(30);
+    expect(result.items).toHaveLength(30);
   });
 
   it("matches names regardless of diacritics and case", async () => {
@@ -37,8 +37,11 @@ describe("doctor search", () => {
   });
 
   it("matches by clinic, city and localized specialty name", async () => {
-    expect(names(await search({ q: "Demo Clinic Pärnu" }))).toEqual(["Maarja Rebane"]);
-    expect((await search({ q: "tartu" })).total).toBe(2);
+    expect(names(await search({ q: "Demo Clinic Pärnu" })).sort()).toEqual([
+      "Dr. Oliver Pärn",
+      "Maarja Rebane",
+    ]);
+    expect((await search({ q: "tartu" })).total).toBe(3);
     expect(names(await search({ q: "kardiologs" }))).toContain("Dr. Jānis Liepiņš");
   });
 
@@ -49,19 +52,23 @@ describe("doctor search", () => {
 
   it("filters by country and city", async () => {
     const lithuania = await search({ country: "LT" });
-    expect(lithuania.total).toBe(6);
+    expect(lithuania.total).toBe(10);
     expect(lithuania.items.every((item) => item.clinic?.countryCode === "LT")).toBe(true);
 
     const liepaja = await search({ city: "liepaja" });
-    expect(names(liepaja).sort()).toEqual(["Dr. Edgars Krūmiņš", "Dr. Jānis Liepiņš"]);
+    expect(names(liepaja).sort()).toEqual([
+      "Dr. Andris Sproģis",
+      "Dr. Edgars Krūmiņš",
+      "Dr. Jānis Liepiņš",
+    ]);
     expect(liepaja.items.every((item) => item.clinic?.cityName === "Liepāja")).toBe(true);
   });
 
   it("filters by specialty, language and consultation type", async () => {
     expect((await search({ specialty: "dermatologist" })).total).toBe(3);
-    expect((await search({ language: "ru", country: "LV" })).total).toBe(3);
+    expect((await search({ language: "ru", country: "LV" })).total).toBe(5);
     const video = await search({ type: "video" });
-    expect(video.total).toBe(6);
+    expect(video.total).toBe(12);
     expect(video.items.every((item) => item.consultationTypes.includes("video"))).toBe(true);
   });
 
@@ -71,6 +78,8 @@ describe("doctor search", () => {
       "Dr. Anna Ozola",
       "Dr. Darius Vaitkus",
       "Dr. Laima Zariņa",
+      "Dr. Monika Balčiūnaitė",
+      "Dr. Paulius Grigas",
     ]);
     expect(cheap.items.every((item) => item.fromPriceCents <= 4000)).toBe(true);
   });
@@ -97,13 +106,13 @@ describe("doctor search", () => {
 
   it("paginates with a stable total", async () => {
     const first = await search({ page: "1" }, 5);
-    const last = await search({ page: "4" }, 5);
-    const beyond = await search({ page: "5" }, 5);
+    const last = await search({ page: "6" }, 5);
+    const beyond = await search({ page: "7" }, 5);
     expect(first.items).toHaveLength(5);
-    expect(first.total).toBe(18);
-    expect(last.items).toHaveLength(3);
+    expect(first.total).toBe(30);
+    expect(last.items).toHaveLength(5);
     expect(beyond.items).toHaveLength(0);
-    expect(new Set([...first.items, ...last.items].map((item) => item.slug)).size).toBe(8);
+    expect(new Set([...first.items, ...last.items].map((item) => item.slug)).size).toBe(10);
   });
 });
 
@@ -126,7 +135,11 @@ describe("profiles", () => {
 
   it("returns a clinic profile with its doctors and prices", async () => {
     const clinic = await getClinicProfile("demo-clinic-tartu");
-    expect(clinic?.doctors.map((doctor) => doctor.slug)).toEqual(["andres-kuusk", "liisa-kask"]);
+    expect(clinic?.doctors.map((doctor) => doctor.slug)).toEqual([
+      "andres-kuusk",
+      "henri-kallas",
+      "liisa-kask",
+    ]);
     expect(clinic?.doctors[0]?.services[0]?.priceCents).toBe(5000);
   });
 });

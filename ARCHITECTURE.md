@@ -63,6 +63,14 @@ Provider data: `doctor`, `clinic`, `doctor_clinic`, `doctor_specialty`, `doctor_
 
 Appointment timestamps will be stored as `timestamptz` in UTC; money as integer cents.
 
+## Interface and motion (Phase 8)
+
+Design tokens live in `globals.css`. Motion is CSS only: entrance (`anim-rise`), floating illustration cards, a slow drifting background wallpaper, scroll-driven reveals (`animation-timeline: view()` where supported) and cross-document view transitions. Entrance animations move elements with `transform` only (never opacity) so contrast checks and layout are not disturbed, everything is disabled by `prefers-reduced-motion`, and heavy blur filters are avoided in favour of radial gradients because they are expensive on slower devices. Illustrations are original inline SVG, hidden from assistive technology. There are no photographs and no third-party image requests. A floating scroll-to-top button appears after scrolling. The header is a grid that stays on one row from 1024 px and uses two rows below, so longer Latvian, Lithuanian and Estonian labels never wrap; the manifest and icon make the site installable (there is deliberately no service worker, so signed-in pages are never served from a stale cache).
+
+## Security headers and content policy (Phase 8)
+
+`proxy.ts` creates a fresh nonce per request and sets a `Content-Security-Policy` built in `lib/csp.ts`: scripts only from the same origin with that nonce (`strict-dynamic`, no `unsafe-inline`, no `unsafe-eval` in production), no framing, no plugins, same-origin forms and base URI, workers from blobs for the map. Inline style attributes are allowed because React renders them; stylesheets need the nonce or the same origin. When `MAP_STYLE_URL` is set, HTTPS connections and images are allowed because the tile hosts are defined by the style. Zod's just-in-time compiler is disabled for client schemas so it does not probe `eval`.
+
 ## Notifications (Phase 7)
 
 `features/notifications`, `server/email` and `/api/jobs/reminders`.

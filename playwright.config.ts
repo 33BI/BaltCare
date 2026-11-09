@@ -10,28 +10,29 @@ export default defineConfig({
   retries: process.env["CI"] ? 2 : 0,
   reporter: process.env["CI"] ? "github" : "list",
   globalTeardown: "./tests/e2e/global-teardown.ts",
+  timeout: 90_000,
   expect: { timeout: 10_000 },
   use: { baseURL, trace: "on-first-retry" },
   projects: [
     {
       name: "desktop",
-      testIgnore: /(clinic|admin|engagement).spec.ts/,
+      testIgnore: /(clinic|admin|engagement|hardening).spec.ts/,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "mobile",
-      testIgnore: /(clinic|admin|engagement).spec.ts/,
+      testIgnore: /(clinic|admin|engagement|hardening).spec.ts/,
       use: { ...devices["Pixel 7"] },
     },
     {
       name: "clinic-desktop",
-      testMatch: /(clinic|admin|engagement).spec.ts/,
+      testMatch: /(clinic|admin|engagement|hardening).spec.ts/,
       dependencies: ["desktop", "mobile"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "clinic-mobile",
-      testMatch: /(clinic|admin|engagement).spec.ts/,
+      testMatch: /(clinic|admin|engagement|hardening).spec.ts/,
       dependencies: ["desktop", "mobile"],
       use: { ...devices["Pixel 7"] },
     },

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { LogoMark } from "./logo-mark";
 
 export async function Logo() {
   const [accessibility, brand] = await Promise.all([
@@ -11,12 +12,17 @@ export async function Logo() {
     <Link
       href="/"
       aria-label={accessibility("homeLink")}
-      className="inline-flex flex-col leading-none"
+      className="group inline-flex items-center gap-2.5 leading-none"
     >
-      <span className="text-2xl font-semibold tracking-tight text-navy">
-        Balt<span className="text-teal">Care</span>
+      <LogoMark className="size-10 shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6" />
+      <span className="flex flex-col">
+        <span className="text-2xl font-semibold tracking-tight text-navy">
+          Balt<span className="text-teal-strong">Care</span>
+        </span>
+        <span className="mt-1 hidden text-xs text-ink-muted sm:block lg:hidden xl:block">
+          {brand("tagline")}
+        </span>
       </span>
-      <span className="mt-1 hidden text-xs text-ink-muted sm:block">{brand("tagline")}</span>
     </Link>
   );
 }

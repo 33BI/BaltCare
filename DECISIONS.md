@@ -195,3 +195,23 @@ MapLibre is open source and needs a style URL, so the product does not commit to
 ## Payments prepared without a provider
 
 The status machine, interface and table are defined and tested, and the provider is explicitly disabled. This keeps the architecture ready while the provider, fee and compliance decisions are made by people. Hosted checkout would keep card data out of BaltCare.
+
+## Nonce-based CSP with relaxed style attributes
+
+Scripts are the XSS-relevant surface, so they get a strict nonce policy. React renders inline `style` attributes that cannot carry a nonce, so only `style-src-attr` allows inline. The map needs HTTPS access to whichever tile host the operator's style names, which cannot be listed in advance, so HTTPS is opened only when a style is configured.
+
+## Administrator session cap instead of full step-up
+
+A fixed 12 hour maximum is simple, enforced in one place (`getCurrentUser`) and bounds the exposure of a stolen session. Proper step-up (a fresh second factor for sensitive actions) is better and is listed as a follow-up.
+
+## Error logging without content
+
+Server errors are logged as one JSON line with class, route and digest. Messages, headers and query strings are excluded because they can contain personal data or tokens.
+
+## No service worker
+
+The site is installable through a manifest, but offline caching would risk serving stale appointments or signed-in pages. It can be added later with an explicit cache policy.
+
+## Motion is decorative, transform-only and optional
+
+Animations never carry information, respect reduced motion and avoid opacity changes during load so accessibility checks and layout stay stable. Illustrations are original SVG rather than stock photos, which avoids licensing and third-party requests.

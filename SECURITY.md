@@ -64,6 +64,14 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 - The map requests tiles only after the visitor opens it, from the operator-chosen style URL; no third-party request happens without it.
 - The payment provider is disabled; no card data is accepted or stored.
 
+## Phase 8 controls
+
+- Content-Security-Policy with a per-request nonce, no inline or eval scripts in production, no framing, same-origin forms; verified by tests in every language.
+- Platform administrator sessions expire after 12 hours (revoked server side).
+- Server errors are logged without messages, headers, cookies or query strings.
+- The production image runs as a non-root user with a health check; deployment secrets come only from the environment and the compose reference refuses to start without them.
+- CI fails on high or critical vulnerabilities in production dependencies.
+
 ## Checklist for upcoming phases
 
 - Content-Security-Policy with nonces (moved to Phase 8; requires dynamic rendering of every page, which public pages now mostly have).
@@ -82,7 +90,8 @@ The MVP stores no diagnoses, prescriptions, clinical notes or documents. Appoint
 - Map markers can overlap for nearby clinics (WCAG target size); the results list is the accessible equivalent.
 - Consent, terms and privacy notice pages do not exist; they need legal review.
 - The session cookie is only Secure when the configured base URL is https; production must use https.
-- Content-Security-Policy is not set yet.
+- Style attributes are allowed inline by the policy; scripts are not.
+- Administrators are not re-challenged for a second factor per session (12 hour cap only).
 - `pnpm audit` reports two moderate advisories in development-only tooling (esbuild via drizzle-kit, minimatch via ESLint). Neither is part of the production bundle; re-check when upstream releases patched versions.
 - Local PostgreSQL credentials in `docker-compose.yml` are for development only and must never be reused elsewhere.
 

@@ -22,10 +22,10 @@ export async function FeaturedDoctorsSection({ locale }: { locale: Locale }) {
   }
 
   return (
-    <section aria-labelledby="featured-heading" className="py-12">
+    <section aria-labelledby="featured-heading" className="py-16">
       <PageContainer className="space-y-6">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="featured-heading" className="text-2xl font-semibold text-navy">
+          <h2 id="featured-heading" className="text-3xl font-semibold tracking-tight text-navy">
             {home("featuredHeading")}
           </h2>
           <Link href="/doctors" className="text-sm font-semibold text-teal-strong hover:underline">
@@ -37,9 +37,9 @@ export async function FeaturedDoctorsSection({ locale }: { locale: Locale }) {
             {common("demoNotice")}
           </p>
         ) : null}
-        <ul className="grid gap-4 lg:grid-cols-2">
+        <ul className="grid items-stretch gap-4 lg:grid-cols-2">
           {result.items.map((doctor) => (
-            <li key={doctor.slug}>
+            <li key={doctor.slug} className="h-full">
               <DoctorCard
                 doctor={doctor}
                 favorite={{

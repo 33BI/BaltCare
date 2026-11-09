@@ -68,29 +68,78 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
         </Link>
       </nav>
 
-      <header className="flex flex-col gap-4 rounded-card border border-line bg-surface p-5 shadow-card sm:flex-row sm:items-center">
-        <DoctorAvatar name={profile.displayName} className="size-24 text-3xl" />
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold text-navy">{profile.displayName}</h1>
-          <p className="text-ink-muted">{profile.professionalTitle}</p>
-          <div className="flex flex-wrap gap-2">
-            <ProviderBadges isVerified={profile.isVerified} isDemo={profile.isDemo} />
-            {profile.isVerified ? null : <Badge>{common("notVerified")}</Badge>}
+      <header className="scroll-rise overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
+        <div className="gradient-brand relative h-28 sm:h-36">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 200"
+            className="absolute inset-0 size-full opacity-20"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            <circle cx="330" cy="40" r="120" fill="none" stroke="#ddf5ee" strokeWidth="2" />
+            <circle cx="330" cy="40" r="70" fill="none" stroke="#ddf5ee" strokeWidth="2" />
+            <path
+              d="M60 120h50l14-30 20 56 16-40 10 14h60"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="absolute top-4 right-4">
+            <FavoriteButton
+              doctorSlug={profile.slug}
+              doctorName={profile.displayName}
+              isSignedIn={favorites.isSignedIn}
+              isFavorite={favorites.favoriteSlugs.has(profile.slug)}
+              returnPath={`/doctors/${profile.slug}`}
+            />
           </div>
-          {profile.yearsOfExperience === null ? null : (
-            <p className="text-sm text-ink-muted">
-              {common("experience", { count: profile.yearsOfExperience })}
-            </p>
-          )}
         </div>
-        <div className="sm:ml-auto">
-          <FavoriteButton
-            doctorSlug={profile.slug}
-            doctorName={profile.displayName}
-            isSignedIn={favorites.isSignedIn}
-            isFavorite={favorites.favoriteSlugs.has(profile.slug)}
-            returnPath={`/doctors/${profile.slug}`}
+        <div className="relative px-5 pb-6 sm:px-8">
+          <DoctorAvatar
+            name={profile.displayName}
+            className="-mt-12 size-24 rounded-3xl text-3xl ring-4 sm:-mt-14 sm:size-28 sm:text-4xl"
           />
+          <div className="mt-3 space-y-2">
+            <h1 className="text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+              {profile.displayName}
+            </h1>
+            <p className="text-lg text-ink-muted">{profile.professionalTitle}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <ProviderBadges isVerified={profile.isVerified} isDemo={profile.isDemo} />
+              {profile.isVerified ? null : <Badge>{common("notVerified")}</Badge>}
+              {rating ? <RatingBadge rating={rating} /> : null}
+            </div>
+          </div>
+          <dl className="mt-5 grid gap-3 sm:grid-cols-3">
+            {profile.yearsOfExperience === null ? null : (
+              <div className="rounded-2xl bg-sky p-4">
+                <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
+                  {t("quickExperience")}
+                </dt>
+                <dd className="mt-1 text-lg font-semibold text-navy">
+                  {t("yearsValue", { count: profile.yearsOfExperience })}
+                </dd>
+              </div>
+            )}
+            <div className="rounded-2xl bg-sky p-4">
+              <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
+                {t("languages")}
+              </dt>
+              <dd className="mt-1 text-lg font-semibold text-navy">
+                {profile.languages.map((language) => common(`languages.${language}`)).join(", ")}
+              </dd>
+            </div>
+            <div className="rounded-2xl bg-sky p-4">
+              <dt className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
+                {t("quickLocation")}
+              </dt>
+              <dd className="mt-1 text-lg font-semibold text-navy">
+                {profile.clinics.map((clinic) => clinic.cityName).join(", ")}
+              </dd>
+            </div>
+          </dl>
         </div>
       </header>
 
@@ -102,7 +151,10 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
 
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-start">
         <div className="min-w-0 space-y-8">
-          <section aria-labelledby="about-heading" className="space-y-3">
+          <section
+            aria-labelledby="about-heading"
+            className="space-y-3 rounded-card border border-line bg-surface p-6 shadow-card"
+          >
             <h2 id="about-heading" className="text-xl font-semibold text-navy">
               {t("about")}
             </h2>
@@ -134,7 +186,7 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
             {profile.clinics.map((clinic) => (
               <article
                 key={clinic.slug}
-                className="rounded-card border border-line bg-surface p-5 shadow-card"
+                className="hover-lift rounded-card border border-line bg-surface p-5 shadow-card"
               >
                 <h3 className="text-lg font-semibold text-navy">
                   <Link href={`/clinics/${clinic.slug}`} className="hover:underline">
@@ -153,18 +205,20 @@ export default async function DoctorPage({ params, searchParams }: DoctorPagePro
             ))}
           </section>
 
-          <section aria-labelledby="reviews-heading" className="space-y-3">
+          <section
+            aria-labelledby="reviews-heading"
+            className="space-y-3 rounded-card border border-line bg-surface p-6 shadow-card"
+          >
             <h2 id="reviews-heading" className="text-xl font-semibold text-navy">
               {t("reviews")}
             </h2>
-            {rating ? <RatingBadge rating={rating} /> : null}
             <ReviewList reviews={reviews} />
           </section>
         </div>
 
         <aside
           aria-labelledby="appointments-heading"
-          className="min-w-0 space-y-4 rounded-card border border-line bg-surface p-5 shadow-card lg:sticky lg:top-4"
+          className="min-w-0 space-y-4 rounded-card border border-t-4 border-line border-t-teal bg-surface p-5 shadow-[0_18px_44px_rgb(7_59_86/0.12)] lg:sticky lg:top-24"
         >
           <h2 id="appointments-heading" className="text-xl font-semibold text-navy">
             {t("appointments")}

@@ -33,7 +33,7 @@ export async function SlotPicker({
     <div className="min-w-0 space-y-4">
       <div className="min-w-0">
         <h3 className="mb-2 text-sm font-semibold text-ink">{t("date")}</h3>
-        <ul className="flex gap-2 overflow-x-auto pb-1">
+        <ul className="no-scrollbar flex snap-x gap-2 overflow-x-auto pb-1">
           {days.map((day) => {
             const chip = formatDayChip(day.date, locale);
             const isActive = day.date === activeDay.date;

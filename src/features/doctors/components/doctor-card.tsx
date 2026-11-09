@@ -31,7 +31,7 @@ export async function DoctorCard({ doctor, favorite }: DoctorCardProps) {
   ]);
 
   return (
-    <article className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4 shadow-card sm:flex-row sm:items-start sm:p-5">
+    <article className="hover-lift flex h-full flex-col gap-4 rounded-card border border-line bg-surface p-4 shadow-card sm:flex-row sm:items-start sm:p-5">
       <DoctorAvatar name={doctor.displayName} />
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
@@ -84,7 +84,7 @@ export async function DoctorCard({ doctor, favorite }: DoctorCardProps) {
           </p>
         )}
       </div>
-      <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
+      <div className="flex items-center justify-between gap-3 sm:min-w-40 sm:flex-col sm:items-end sm:self-stretch">
         <FavoriteButton
           doctorSlug={doctor.slug}
           doctorName={doctor.displayName}
@@ -92,12 +92,14 @@ export async function DoctorCard({ doctor, favorite }: DoctorCardProps) {
           isFavorite={favorite.isFavorite}
           returnPath={favorite.returnPath}
         />
-        <p className="text-xl font-semibold text-navy">
-          {common("from", { price: formatEuroCents(doctor.fromPriceCents, locale) })}
-        </p>
-        <Button asChild variant="secondary">
-          <Link href={`/doctors/${doctor.slug}`}>{search("viewProfile")}</Link>
-        </Button>
+        <div className="flex items-center gap-3 sm:mt-auto sm:flex-col sm:items-end">
+          <p className="text-xl font-semibold whitespace-nowrap text-navy">
+            {common("from", { price: formatEuroCents(doctor.fromPriceCents, locale) })}
+          </p>
+          <Button asChild variant="secondary">
+            <Link href={`/doctors/${doctor.slug}`}>{search("viewProfile")}</Link>
+          </Button>
+        </div>
       </div>
     </article>
   );
