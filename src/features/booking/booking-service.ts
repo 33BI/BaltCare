@@ -121,7 +121,8 @@ export async function bookAppointment(
     return succeed({ appointmentId: row.id, replayed: false });
   } catch (error) {
     if (error instanceof RuleViolation) {
-      return fail(error.reason);
+      // A concurrent identical request may have committed first and taken the slot.
+      return (await replayOf(database, patientId, input)) ?? fail(error.reason);
     }
     const details = readDatabaseError(error);
     if (isConstraintViolation(details)) {
