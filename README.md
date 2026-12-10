@@ -29,17 +29,17 @@ A multilingual appointment marketplace: patients find providers, compare prices 
 
 ## ✨ Features
 
-| | |
-| --- | --- |
-| 🔎 **Discovery** | Search by specialty, name, date and availability, with price comparison and insurance filters |
-| 🗓️ **Booking** | Appointment booking, calendar, reminders and notifications |
-| 🌍 **Four languages** | English, Latvian, Lithuanian and Estonian |
-| 🗺️ **Near-you map** | Optional MapLibre or Google Maps view, loaded only when asked for |
-| 🏥 **Clinic workspace** | Doctors, schedules and bookings managed by clinic staff |
-| 🛡️ **Administration** | Clinic verification, audit log and mandatory two-factor sign in for admins |
-| ⭐ **Reviews** | Patient reviews and ratings for providers |
-| 🎨 **Polished interface** | Responsive, dark and high-contrast modes, motion that respects reduced-motion settings |
-| 📲 **Production ready** | Web app manifest, strict Content-Security-Policy, Docker image, tested backup and restore |
+|                           |                                                                                               |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| 🔎 **Discovery**          | Search by specialty, name, date and availability, with price comparison and insurance filters |
+| 🗓️ **Booking**            | Appointment booking, calendar, reminders and notifications                                    |
+| 🌍 **Four languages**     | English, Latvian, Lithuanian and Estonian                                                     |
+| 🗺️ **Near-you map**       | Optional MapLibre or Google Maps view, loaded only when asked for                             |
+| 🏥 **Clinic workspace**   | Doctors, schedules and bookings managed by clinic staff                                       |
+| 🛡️ **Administration**     | Clinic verification, audit log and mandatory two-factor sign in for admins                    |
+| ⭐ **Reviews**            | Patient reviews and ratings for providers                                                     |
+| 🎨 **Polished interface** | Responsive, dark and high-contrast modes, motion that respects reduced-motion settings        |
+| 📲 **Production ready**   | Web app manifest, strict Content-Security-Policy, Docker image, tested backup and restore     |
 
 ## 🖼️ Screens
 
