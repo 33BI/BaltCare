@@ -114,10 +114,13 @@
 
 html {
   scroll-padding-top: 6rem;
+  /* Scroll-reveal animations start shifted sideways; clip them so they never widen the page. */
+  overflow-x: clip;
 }
 
 body {
   position: relative;
+  overflow-x: clip;
 }
 
 ::selection {

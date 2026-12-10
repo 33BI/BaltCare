@@ -43,6 +43,8 @@ async function confirmBooking(page: Page): Promise<void> {
 }
 
 async function expectNoAccessibilityViolations(page: Page): Promise<void> {
+  // The title streams in after client-side navigation; audit only once it is present.
+  await expect(page).toHaveTitle(/.+/);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
     .analyze();
@@ -266,6 +268,7 @@ test.describe("accessibility and layout", () => {
     await checkPage();
     await page.getByRole("link", { name: /^Dr\./ }).first().click();
     await page.getByRole("link", { name: "Reschedule" }).click();
+    await expect(page).toHaveURL(/\/reschedule/);
     await page.waitForLoadState("networkidle");
     await checkPage();
   });
